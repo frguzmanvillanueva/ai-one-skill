@@ -21,7 +21,7 @@ Every place that says where something came from uses this object, never a bare l
 {"conector": "gmail", "cuenta": "gmail-trabajo", "id": "<message/event/chat id>", "enlace": "https://… or null", "fecha": "ISO"}
 ```
 
-`cuenta` matches a `permisos/{id}` document. `enlace` only if the connector returns a direct link (never invent one).
+`cuenta` matches the `cuenta` of the `permisos/{cuenta}.{tipo}` documents. `enlace` only if the connector returns a direct link (never invent one).
 
 ## Documents
 
@@ -37,10 +37,11 @@ Every place that says where something came from uses this object, never a bare l
 ### `ajustes/general` (0.1)
 `exclusiones: {personas[], cuentas[], temas[], chats[]}`, `historialInicial` (`2s`|`1m`|`2m`), `aprobaciones` (`todo` default), `avisos: {canal, cuenta, soloSiHayPendientes: true}`, `topes: {ventana5hPct, semanaPct}`, `respaldo: {tipo: git-local|github|descargable|ninguno, repo, privado}`, `gestorTareas` (`todoist`|…|null), `horario: {inicio, fin, zona}`, `pausas: {vacaciones: bool, desde, hasta, excepciones: {personas[], urgente: bool}}`, `revisionSemanal: {activa: false, dia, hora, duracionMin}`, `caducarInformativo: false`, `topePendientes: null`, `reglaCarpetas` (text, the confirmed folder pattern), `estancadoDias: 7`, `alarmaRetrasoMin: 5`.
 
-### `permisos/{conector-cuenta}` (0.1)
+### `permisos/{cuenta}.{tipo}` (0.1)
+One document per account **and** access type, e.g. `gmail-personal.leer` and `gmail-personal.enviar`: reading can be green while sending is refused.
 | field | meaning |
 |---|---|
-| `conector`, `cuenta` | e.g. `gmail`, `gmail-trabajo` (one doc per account) |
+| `conector`, `cuenta` | e.g. `gmail`, `gmail-trabajo` |
 | `tipo` | `leer` · `enviar` · `crear-eventos` · `escribir-artefacto` · `tareas-programadas` · `git` · `tareas` |
 | `para`, `siNoSeDa` | one plain line each, in the user's language |
 | `esencial` | bool. Essential: read at least one source, write the artifact |
@@ -50,10 +51,11 @@ Every place that says where something came from uses this object, never a bare l
 | `error` | short text of the last failure (no secrets) |
 | `arreglo`, `enlace` | how to fix it, per environment; https link to claude.ai connectors settings when it applies |
 | `compartido` | bool + `compartidoNota`: mailbox/drive that holds other people's data |
+| `fallasSeguidas` | consecutive failed rounds (reset to 0 on success); temporary failures turn red at 3 |
 | `reprobar` | set by the page ("I fixed it"): the next round tests this one first, then clears it |
 
 ### `registroPermisos/{id}` (0.1, append-only)
-`{cuando, conector, cuenta, que: "concedido"|"negado"|"perdido"|"recuperado"|"quitado", para, entorno}`.
+`{cuando, conector, cuenta, que: "concedido"|"negado"|"prueba-fallida"|"perdido"|"recuperado"|"quitado", para, entorno}`.
 
 ### `tarjetas/{id}` (0.1)
 | field | meaning |
@@ -86,7 +88,7 @@ Each **point** (`puntos[]`):
 ### `historial/{id}` (0.1)
 `{cuando, que, tarjetaId, puntoId, mocId, fuentes[], estadoAnterior, deshacible, estado: aplicado|revertido, deshacerPedido, externo: {tipo: evento|tarea|envio, id}|null}`. The page reverts what lives in the db; `deshacerPedido: true` asks the skill to revert what was mirrored outside.
 
-### `marcas/{conector-cuenta}` (0.1)
+### `marcas/{cuenta}` (0.1)
 `{hasta: ISO, cursor?: string, ultimaOk: ISO}`. Only advances when that source was read successfully.
 
 ### `loop/estado` (0.1 manual, 0.2 scheduled)

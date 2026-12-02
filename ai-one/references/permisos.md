@@ -28,7 +28,7 @@ Ask only for these. Never ask for broader access "just in case".
 
 ## 2. The real test (no side effects)
 
-Run each test with the exact tool the loop will use, so an approval prompt shows up now and not at 3 a.m. Write the result to `permisos/{conector-cuenta}` right after each test.
+Run each test with the exact tool the loop will use, so an approval prompt shows up now and not at 3 a.m. Write the result to `permisos/{cuenta}.{tipo}` (e.g. `gmail-personal.enviar`) right after each test.
 
 - **Read a source**: the smallest real read (one message header, one calendar list, one chat list entry, one task). Never read message bodies during the test, and never from excluded accounts.
 - **Write the artifact**: `set` `meta/sonda` `{probadoEn}`, read it back, `delete` it. All three must succeed.
@@ -82,11 +82,11 @@ Don't raise false alarms.
 
 | Signal | State | What to tell the user |
 |---|---|---|
-| HTTP 429, "rate limit", "usage limit", "try again later", quota messages | `limite-uso` | Nothing urgent: "Gmail limitó las lecturas un rato; reintento en la siguiente vuelta." Retry next round; red only after ~3 rounds |
+| HTTP 429, "rate limit", "usage limit", "try again later", quota messages | `limite-uso` | Nothing urgent: "Gmail limitó las lecturas un rato; reintento en la siguiente vuelta." Retry next round; raise `fallasSeguidas`; red at 3 |
 | 401, "unauthorized", "token expired", "reconnect", "re-authenticate" | `vencido` | "La conexión con X venció" + reconnect link (`https://claude.ai/customize/connectors`; in Claude Code CLI, `/mcp` → Re-authenticate) |
 | 403, "permission denied", "insufficient scope", tool missing from your tool list | `rojo` | What's missing and how to grant it |
 | Tool waits for an approval nobody gives / run ends without using it | `rojo` + note "pide aprobación en cada uso" | How to set "always allow" (section 5) |
-| Network errors, 5xx | keep state, count failures | Retry; after ~3 failed rounds, red with "X no responde" |
+| Network errors, 5xx | keep state, count failures | Retry; raise `fallasSeguidas`; at 3, red with "X no responde" |
 
 ## 8. Log, new versions, uninstall
 
