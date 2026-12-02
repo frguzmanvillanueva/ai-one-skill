@@ -1,17 +1,136 @@
-# Artifact templates
+# Artifact templates: the page contract
 
-Each `<id>/index.html` here is one of three templates the user can choose for their personal artifact. It is built from the chosen prototype variant and follows `references/esquema.md`.
-
-Contract for the template:
-- Top of the file: `<!-- ai-one plantilla: {"id":"…","nombre":"…","descripcion":"one line"} -->` and an HTML comment listing the capabilities to declare at publish, e.g. `<!-- ai-one capabilities: {"db":{},"user":{}} -->`.
-- State lives in `db` (read live with `onSnapshot`); works with an empty db; no seed data in the HTML.
-- Every value from the db is shown with `textContent` (it's third-party data).
-- Signature "por frguzman" next to the title and in Settings (fixed text in the HTML).
-- All templates share the same data, so users can switch without migrating.
-- A guided tour per page on first visit, with that page's preferences to confirm or change, and "Saltar por ahora" / "No volver a mostrar" (references/instalacion.md "Page tours"; state in `data/users/{id}/ui.tours`).
-- "En tu cancha": collapsible summary above the inbox plus its own tab, with "En cancha de otros" beside it. The inbox is grouped in sections by project; other views (person, source, date) only reorder.
-- Desktop first; approving, fixing and delegating must work on a phone.
-- Personas: a list (search, filter by relationship and project) and a wiki page per person: ficha, projects with their role, "Entre ustedes" (what each owes the other), datos with source, the user's notes, and a timeline (moc.md "People"). Names link to their page everywhere.
-- Mi cancha rows: Hecho (optional note and link), Ver detalle (sources, notes, history), Delegar a Ai-One (goal + borrador/resultado; row shows "esperando borrador"). Draft cards add "Pedir cambios". A notifications button reads `avisos`: warnings first and prominent, then the day's `ok` smaller; badge = unseen warnings. The project page shows a timeline from `historial` filtered by `mocId`.
+Each `<id>/index.html` here is one of the templates the user can choose for their personal artifact. All of them follow this contract and `references/esquema.md`, so users can switch without migrating. The template builder follows this file; where it and esquema.md disagree on a field, esquema.md wins.
 
 Status: **pending** — the templates come from the prototype session.
+
+## Contents
+1. File rules
+2. Owner guard
+3. Global bar and navigation
+4. Hoy (home)
+5. Bandeja
+6. Mi cancha
+7. Proyectos y áreas (and Personas)
+8. Colas
+9. Ajustes
+10. Shared pieces: Buscar, source panel, copy-this-phrase box, error screen, tour
+11. Visible vocabulary
+12. Accessibility and layout
+13. What the page writes
+
+## 1. File rules
+
+- Top of the file: `<!-- ai-one plantilla: {"id":"…","nombre":"…","descripcion":"one line"} -->` and `<!-- ai-one capabilities: {"db":{},"user":{}} -->` (plus the file-download capability for the backup ZIP if the platform needs it declared).
+- State lives in `db`, read live with `onSnapshot`. It works with an empty db; no seed data in the HTML. Only the tour's practice card is hard-coded (marked "ejemplo", never saved).
+- **Every value from the db is set with `textContent`** (it's third-party data). Never `innerHTML` with db values; build links only from `enlace` fields that start with `https://`.
+- Signature **"por frguzman"** next to the title and in Ajustes (fixed text in the HTML).
+- The page never sends mail, chat or push: only a skill run can. It shows the band, the bell and a count in the page title.
+- Every write pins `if_version` and follows "the user wins" (section 13).
+
+## 2. Owner guard
+
+- On load, read the viewer from the `user` capability. If `meta/app.duenoId` is empty and install is running, write it (first owner visit).
+- **Viewer ≠ `duenoId`**: show no data at all, only "Esta página es personal de <nombre>. Si buscas el estatus de un proyecto, pídele su enlace de estatus." Append the visit to `meta/visitas`.
+- **Owner**: if `meta/visitas.ultima > vistoPorDuenoEn`, a red alert "Tu artefacto personal está compartido" with the steps to stop sharing and "Ya lo dejé de compartir".
+- **Viewer unknown** (the capability can't tell): don't block.
+- A fixed line from install onward, in the footer and in Ajustes: "Este artefacto es personal: no lo compartas. Quien tenga acceso puede leer lo que guarda." Never say the data is "protected".
+
+## 3. Global bar and navigation
+
+Present on every screen. Desktop: bar at the top; phone: five icons with labels at the bottom (Ajustes in the overflow or as the fifth, the template decides), alert folded into one line.
+
+- **Tabs**: Hoy · Bandeja (with count) · Mi cancha · Proyectos (Personas inside) · Colas (delegations and outbox, with count) · Ajustes.
+- **Pill of the revisión automática**, text plus color, never color only: "próxima en 12 min", "corriendo", "atrasada · la compu estaba apagada", "trabada", "en pausa · fuera de horario", "tope alcanzado", "vacaciones", "manual: háblale a Ai-One". Tapping it opens the revisión automática screen (counter, log, settings). Computed from `loop/estado` (`proxima`, `alarmaRetrasoMin`, `motivo`; references/loop.md section 1).
+- **Buscar** (magnifier), **"Pedirle algo a Ai-One"** (a delegation with no origin) and, separate with another icon, **"Escribir un mensaje a alguien"** (the composer).
+- **Bell**: `avisos`, `problema` first, then `advertencia`, then the day's `ok` smaller; badge = unseen problems and warnings.
+- **One alert band** below the bar with the most serious open item, in this order: artifact shared (owner guard), version gate / update failed, permission lost, revisión automática late or stuck, the watcher not running, failed send, approved messages waiting over a day (manual mode), no backup, space, new version. "+N más" opens the list. The band uses `aria-live="polite"`.
+- **Back rule**: "Volver", "Cerrar", "Cancelar" and a final "Seguir"/"Listo" return to the screen the user came from, with what they had there (same card, same step). The written default is used only without an origin (direct link or reload). Screens opened from the uninstall checklist show "Volver a la lista de salida".
+- **Phone rule**: on a narrow screen, opening a card opens the one-card-at-a-time view, and Ajustes opens the short version (vacations and pauses, notices, state of the revisión automática and backup, the three fixed rows; the rest read-only). Both have "Abrir versión completa". Same page, another layout; no other URL.
+- **Deep link**: if the URL has `#t-…`, open that card (verify the platform passes anchors; otherwise open Hoy).
+
+## 4. Hoy (home)
+
+The landing page. On top, the focus of the week. Four blocks with their count and first 3 rows: **Por aprobar** (priority 3 first), **En tu cancha** (pending items of the focus projects), **Esperando a otros** (with days), **Por salir** (outbox with time). Below: **Lo último que hice** (the last 5 applied actions, `aplicadaSola` ones included, each with undo).
+
+States: first day ("tu primera revisión es a las HH:MM" + the tour); all clear ("nada te espera" + next review); back after days (`ultimaVisitaDueno` older than `diasSinAbrirParaResumen`: offer the summary of what happened); manual mode (the phrase to ask for a round); loading (skeleton); read error (section 10). Coming from a notice with cards to approve → open Bandeja directly. Each owner visit writes `meta/app.ultimaVisitaDueno`.
+
+## 5. Bandeja
+
+Contract details in `references/inbox.md` sections 1 and 5.
+- **List**: grouped by chat, person or project (switch; default `ajustes.vistaBandeja`), sorted by priority; each card shows state, sources, age, "resultado de tu encargo", "caduca en N días". Filters by state (Vencidas included). "+N en espera por el tope" footer. Band "revisión corriendo: tus cambios entran en la siguiente" while `loop/estado.corriendo`, and "tomada por la revisión" on cards with `tomadaPorVuelta`. Multi-select with "Aprobar seleccionadas" (internal points only) and "Descartar lo informativo de más de 7 días". Empty: "bandeja en cero". First visit: how to approve in three lines.
+- **Card detail**: title, why, priority, points (action, destination, sources, state). Actions and the blocks (sospechoso, esperando permiso, con error, conflicto, resultado) exactly as inbox.md section 5. "Aprobar todo" skips `sale` points and shows "falta ver el borrador (N)". After approving: "Aprobada · se aplica en la revisión de las HH:MM" and a 5-second "Deshacer"; "Deshacer aprobación" while `tomadaPorVuelta` is null.
+- **Event points** show date, time, zone, calendar, guests and clashes. **Attachment points** show name, size, summary, "Guardar copia" / "Solo el enlace" (over 100 MB: link only).
+- **Fix a point**: editable text and the destination selector (projects and areas, "Sin asignar", "Proyecto nuevo…").
+- **Discard**: optional reason chips, free text, or none; "Deshacer descarte".
+- **Conflict**: two columns (stacked on a phone), "Lo que aprobaste" / "Cómo está ahora el proyecto", differences highlighted, who changed it, the new proposal below.
+- **History**: everything applied, sent, discarded and reverted, with origin card and undo when possible; "no se pudo deshacer · Reintentar"; "archivado: ya no se puede deshacer aquí" with the link. **Confirm undo** lists what it drags (changes on top, event with guests, mirrored task, sent, mirror) and lets the user undo all or pick (inbox.md section 8).
+- **Phone**: one card at a time, points folded, big buttons (approve, fix, discard, delegate), next card.
+
+## 6. Mi cancha
+
+Keeps its design. Computed from `miCancha` and `canchaOtros` across all MoCs (esquema.md section 7). Rows of "Mi cancha" by `estado`, with **Hecho** (optional note and link), **Ver detalle** (sources, notes, history), **Delegar a Ai-One** (goal + borrador/resultado; the row shows "esperando borrador" or "Ai-One trabajando"), **Posponer** (`pospuestoHasta`) and **Pasar a otro** (moves it to "En cancha de otros"). Beside it, **"En cancha de otros"**, with days waiting and "Recordar" (the reminder draft in the outbox). "Esta semana" follows `ajustes.semanaTermina`; red permissions show here if `permisosRojosEnCancha`.
+
+## 7. Proyectos y áreas (and Personas)
+
+- **List**: areas with their projects, status, next step, flags (stalled, proposed, focus), the focus on top (3 projects + 1 area; a fourth asks which leaves), the unassigned counter, filters. A link to Personas.
+- **Project or area detail** (references/moc.md section 2): header with level (avisa / se adelanta) and, for areas, the Standard block with "Marcar cumplido"; sections; history filtered by this MoC. Phone: header and both courts first, the rest folded with counters.
+- **Edit by hand** in place, with "lo que edites gana" and "Guardado · Deshacer"; warning "Esto deja 1 propuesta en conflicto".
+- **Create or reorganize**: type, name, parent area, goal or standard, deadline, status; rename, move, pause, close, archive, reopen (moc.md section 3).
+- **Unassigned**: move, create project and move, discard, open source.
+- **Personas**: list (search, filter by relationship and project) and a wiki page per person (moc.md section 6), with "Es la misma que…", "Separar" and "Excluir a esta persona". Names link to their page everywhere.
+- **Mirror** ("página de estatus para compartir"): sections, with whom, updates itself, language, footer contact, preview, approve first publication, approve a new section, copy link, "Ya lo compartí con X", stop sharing (freeze or delete), periodic report (moc.md section 9).
+- **Weekly review** (when on): the blocks, journal, report draft; progress saved per block.
+- **Copy and sync** (if there's Git or a task manager): state of the Markdown copy, attachments, mirrored tasks, last sync.
+
+## 8. Colas
+
+- **Delegations**: priority, state ("en cola", "trabajando", "lista", error, waiting for permission), when the next round is; raise/lower priority, edit note, cancel, see result, "Pedir revisión ahora".
+- **Outbox**: each item with recipient, channel, text, project and when it goes out, then its state; the options per state in references/delegar.md section 4. Edits are blocked while `enviando`.
+- **Draft for approval**: the full draft (recipient, channel, text, attachments, project) with approve, edit, change recipient or channel, attachments, "Copiar y enviar yo", discard.
+- **Draft to copy** (no send permission): copy, "Ya lo envié yo", how to grant the permission, open the channel on a phone.
+- **Composer**: recipient and channel, text, attachments, project; "Mandar a la cola de salida"; "Pedírselo a Ai-One mejor".
+
+## 9. Ajustes
+
+- **Index**: every preference grouped (privacy, notices, approvals, revisión automática, usage, backup, tasks, weekly review, mirrors, folders, language) with its current value, plus the skill version and the signature. Badges: new version, no backup (fixed, not dismissable), space over 70 %, red permission. **Three fixed rows**: "Privacidad y exclusiones", "Revisión automática", "Cuentas conectadas".
+- **One preference**: a one-line explanation, current value, default, when it takes effect ("en la siguiente revisión"), "Volver al valor por defecto". Settings that live outside the artifact show "pendiente: se aplica en la revisión de las HH:MM" then "aplicado", or the steps and "Ya lo cambié" (`pendientesAplicar`). A preference that needs a new permission links to Cuentas conectadas. "Apagada por permiso" for `funcionesApagadasPorPermiso`.
+- **Approvals**: "Todo pide aprobación" (default) / "Lo que solo ordena se aplica solo" (`aprobaciones`), and "aprobar envíos sin abrir el borrador" per person (off).
+- **Revisión automática**: where it runs, schedule and pauses, frequency, delay alarm, vacations and exceptions, caps (5 h and week), connector retries, level per source or project, "Cambiar dónde corre" (the 4-step assistant is done in chat; show the steps and the phrase). The counter (running, next, last, where, usage) and the **rounds log** (time, duration, tokens or estimate, %, new and errors per source, read / excluded / filtered by rule) with "¿Falta algo?". "Liberar y reintentar" on a stuck round; "Correr igual una vez" when capped.
+- **Cuentas conectadas**: per connector and account: state (text + icon), last good read, fix in plain words for the user's environment and link ("hazlo desde la compu" on a phone if needed), "Reconectar", "Ya lo arreglé", "Ver tarjetas esperando permiso", "Dejar de usar", "Agregar cuenta o conector"; the permission log below.
+- **Rules**, **Writing-style guide** (with its change log and "Revertir"), **¿Está sirviendo?** (references/aprendizaje.md).
+- **Backup and export**: type, last backup, "Descargar ZIP" (the page builds it), date of last download, "Recordármelo cada mes", import or restore (the phrase for the chat assistant).
+- **Version**: notes, permissions it will ask for, the per-environment version table, the manual ZIP steps with "Ya lo subí", "Recordar después", "Omitir esta versión".
+- **Space**: percentage ("estimado"), what takes most per collection, archived items with links, the 90 % band "descarga el ZIP para liberar espacio".
+- **Privacidad y exclusiones**: the exclusion list, "Qué guarda Ai-One de mí", and the add-exclusion flow with match counts (references/operacion.md section 6).
+- **Uninstall**: the checklist in `meta/desinstalar` (operacion.md section 7).
+- **Ver el tour otra vez**; language (`idiomaPagina`, `idiomaEscritura`); template.
+
+## 10. Shared pieces
+
+- **Buscar**: one field over the data already loaded: cards, projects and areas, people, decisions, sent messages, rules. Results grouped by type with date and state; filter by type or date. Empty: recent people and projects. No results: say archived items live in the backup, and offer "Pedirle a Ai-One que lo busque en mis fuentes" (a search delegation). It never searches the sources itself.
+- **Source panel**: connector, account, date, the saved extract (decisions), "Abrir en su app" **only when `enlace` exists** — never invent a link; otherwise the data to find it (account, person, date, subject) with "Copiar datos". States: deleted message (the extract remains), account no longer connected, archived (link to the backup).
+- **Copy-this-phrase box** (manual mode, and wherever something waits for the next round without a scheduled loop): the exact phrase ("aplica lo aprobado", "haz una vuelta", "revisa permisos"), "Copiar", and a link to claude.ai.
+- **Error screen** (full screen when the page can't read or save): one sentence of what happened and what to do. Saving retries **3 times** automatically; then whatever the user typed stays on screen to copy (`ui.sinGuardar`). Cases: offline (read what's loaded, saving disabled), claude.ai session closed, no write permission (read-only), data from a newer schema (don't write; link to update), artifact deleted or moved, full (link to Space). Never lose a user decision silently.
+- **Tour**: one general tour of 5 steps over the real page: (1) this is a card and this is how you approve, (2) nothing goes out without your approval, (3) your projects, (4) the pill and what to do when it's red, (5) where to ask for help. It uses the practice card marked "ejemplo", never applied or saved. Next, Back, Skip, Finish; one step per screen on a phone. Shows when `ui.tourVistoVersion < meta/app.tourVersion`. The **novedades** tour shows only `meta/app.novedadesPasos` when `ui.novedadesVistaVersion < novedadesVersion`.
+
+## 11. Visible vocabulary
+
+Internal names never appear. Use: "Proyectos y áreas" (MoCs), "revisión" / "revisión automática" (round / loop), "Bandeja", "Mi cancha" and "En cancha de otros", "Colas", "cola de salida", "cuentas conectadas" (connectors), "página de estatus para compartir" (mirror), "Ai-One" for the assistant (never "Claude", except for products: Claude Code, claude.ai settings). User-facing strings follow `ajustes.idiomaPagina` (Spanish or English).
+
+## 12. Accessibility and layout
+
+- Contrast **WCAG AA**; every state has an icon and text, never color alone.
+- Everything reachable by keyboard, with visible focus.
+- Touch targets at least **44 px** on a phone.
+- The alert band and save confirmations use `aria-live`.
+- Light and **dark theme**; respect "reduce motion".
+- Desktop first; approving, fixing, delegating and pausing must work on a phone.
+
+## 13. What the page writes
+
+Always with `if_version`; on refusal re-read, keep the user's input on screen, and retry.
+- Cards: point `decision`, `estado` (`aprobada`, `descartada`, `nueva` on "Deshacer aprobación"), `decididaEn`, `nota`, `motivo`, `texto`/`cambios` + `editadoPorUsuario`, `destinoElegido`, `borradorVisto`, `marcadoImportante`, extra points with `origen: usuario`, card `motivoDescarte`.
+- MoCs and people: manual edits, Mi cancha changes, focus, mirror settings, merges requested — each with a `historial` entry `autor: usuario`.
+- `historial` undo of db-only changes, `deshacerPedido`; `reglas` by the user; `estilo/guia` edits and reverts; `delegadas` (new, priority, note, cancel); `colaSalida` (new from the composer, edit, cancel, "Ya lo envié yo", "Sí, salió", "Reenviar", "Reactivar"); `ajustes/general`; `permisos.reprobar`; `loop/solicitud`; `loop/estado.liberarPedido`; `avisos.visto`; `meta/app.duenoId` (once) and `ultimaVisitaDueno`; `meta/visitas`; `meta/desinstalar`; `revisiones`; `data/users/{viewerId}/ui`.
+- Never: `marcas`, `vueltas`, `permisos` states, `loop/estado` beyond `liberarPedido`, `loop/vigia`, or anything outside the artifact.

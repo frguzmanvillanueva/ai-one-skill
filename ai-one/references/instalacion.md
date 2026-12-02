@@ -1,92 +1,78 @@
 # Install (first time)
 
-Goal: by the end, the user has a working artifact, green essentials, their first projects and areas, and a first inbox with only what's new. Keep it conversational: one step at a time, short messages, questions with options. Tell the user up front it takes about 15 minutes and that everything is editable later.
+Goal: by the end, the user has a working artifact, green essentials, their first projects and areas, the revisión automática running (or manual mode explained), and a first inbox with only what's new. Keep it conversational: one step at a time, short messages, questions with options. Tell the user up front it takes about 15 minutes, that everything is editable later, and that it works from a phone except uploading the ZIP and creating scheduled tasks.
 
-If a step can't be done in this environment, say so, skip it, and note it in `ajustes` so a later session can finish it.
+## Contents
+- Before step 1: resume, cancel, phone
+- The 8 steps
+- After install: adding an account, non-technical users
 
-## 0. Before step 1
+## Before step 1
 
-- Detect the environment (entornos.md) and the user's language (answer in it from here on).
+- **Resume.** Look for an existing artifact first (SKILL.md "Find the artifact"). If `meta/app.instalacionPaso` is a number, offer "Seguir donde quedaste" (with `instalacionResumen` in two lines) or "Empezar de nuevo". Steps 1–4 run before the artifact exists and only the db holds state, so an interruption there restarts at step 1 (it's quick, and nothing was read yet); from step 5 on, write `instalacionPaso` and `instalacionResumen` after each step.
+- **Cancel**, at any step: confirm, then say exactly what was created (nothing; or the artifact and the permissions tested; or also projects) and how to remove each, set `instalacionResumen.cancelada: true` if the artifact exists, and stop.
+- **Phone**: the whole install is a conversation and works there, except uploading the ZIP and creating scheduled tasks. At those steps say "termina esto en la compu" and save the step to resume.
+- **Already installed in another environment**: don't reinstall. Reconnect to the artifact and test permissions here (permisos.md "First time in a new environment").
+
+## The 8 steps
+
+### 1. Welcome, environment and connectors
+- Detect the environment (entornos.md) and the user's language; answer in it from here on. Say where you think you are ("Creo que estás en Cowork"); if unsure, ask.
 - Check for a newer release (SKILL.md "New versions"). If there is one, suggest installing it first.
 - Ask how they'd like to be called.
+- List the connectors this environment exposes, grouped: mail, chat, calendar, tasks, files. Ask which account each one is (personal, work…) and give each an id (`gmail-personal`). Suggest missing ones in one line each, without pushing.
+- If something needed is missing (code execution, artifacts with storage, any read connector), say what and point to the README's install page; stop until it's fixed.
 
-## 1. Connectors and permissions
+### 2. Permissions
+- Run the full test in permisos.md section 2 for every access except the artifact (show it as "se prueba al crearlo", step 5) and scheduled tasks (step 8). Show the list (section 3).
+- Include the line **"Avisarte a ti"** (`avisar`): notices by mail to the user's own address, approved once here. If refused, offer a task in their manager or a calendar event; if neither, say "sin avisos: abre el artefacto" and the page will put the count in its title.
+- Detect shared access **from metadata only** (section 4) and carry it, already marked, to step 3.
+- Flag low-trust sources (inbox.md section 3). If Granola or another AI-summary source is connected, say so plainly ("Los resúmenes de Granola suelen inventar detalles; cada punto que salga de ahí te lo muestro para que lo revises antes de guardarlo") and ask what to record from it.
+- Essentials (one read source and, later, the artifact) must be green to continue. If one is red: "Arreglar ahora" or "Salir y volver luego".
 
-1. List the connectors this environment exposes (your own tool list). Group by kind: mail, chat, calendar, tasks, files. Ask which account each one is (personal, work…) and give each an id (`gmail-personal`).
-2. Suggest missing ones that would help, in one line each, without pushing ("Si usas Slack en el trabajo, conectarlo deja leer tus menciones").
-3. Detect scheduled tasks (entornos.md). If there are none, say now that the loop will be manual and mention Cowork's scheduled tasks as an option.
-4. Run the full test in permisos.md section 2 for everything except the artifact (it doesn't exist yet) and scheduled tasks (step 7). Show the list (section 3).
-5. Flag shared access (section 4). Don't continue until the user decides what to do with each shared account.
-6. Flag low-trust sources (inbox.md "Low-trust sources"). If Granola or another AI-summary source is connected, say so plainly ("Los resúmenes de Granola suelen inventar detalles; cada punto que salga de ahí te lo muestro para que lo revises y corrijas antes de guardarlo") and ask what to record from it (pending items, decisions, agreements, dates, summary). Save to `ajustes.fuentes.<cuenta>`; editable later in Settings.
+### 3. Exclusions, before reading anything
+Ask what Ai-One must never read: people, accounts, chats, topics. Offer examples ("chats familiares, tu cuenta de banco, temas de salud"). Show the shared accounts from step 2 already suggested. Keep them in memory until step 5 seeds `ajustes.exclusiones`. Repeat them back in one line.
 
-## 2. Exclusions, before reading anything
+### 4. How they organize files
+Don't skip it if Drive or OneDrive is connected. Look at top-level folder names only, infer the pattern (by client, year, project, mixed), show it with two real examples, and ask to confirm or correct ("No tengo un orden" is a valid answer). Save the text as `ajustes.reglaCarpetas` at step 5. No file source → skip and say so.
 
-Ask what Ai-One must never read: people, accounts, chats, topics. Offer examples ("chats familiares, tu cuenta de banco, temas de salud"). Save to `ajustes.exclusiones` once the artifact exists (keep them in memory until then). Repeat them back in one line.
+### 5. The personal artifact and the history sweep
+1. Explain in one line and ask permission: "Voy a crear tu artefacto personal de Ai-One. Es tuyo: no lo compartas, porque quien tenga acceso puede leer lo que guarda." Without the artifact there is no product: if the user says no, explain that and offer to create it or leave.
+2. Offer the templates: each `assets/artefacto/<id>/index.html` starts with `ai-one plantilla: {id, nombre, descripcion}`. Show name and description; recommend the first. Save in `meta/app.plantilla`.
+3. Publish it as a **new private artifact** titled `Ai-One · <nombre>`, with the capabilities in its `ai-one capabilities` comment (at least `db` and `user`). If this environment can't publish an artifact with storage, stop and say which environment can.
+4. Test `escribir-artefacto` (permisos.md section 2). Seed in one batch: `meta/app` (`plantilla`, `versionEsquema: 2`, `versionSkill`, `versionesPorEntorno`, `zona`, `nombre`, `artefactoUrl`, `tourVersion: 1`, `novedadesVersion: 1`, `instalacionPaso: 5`, `creado`), `ajustes/general` (exclusions, folder rule, `idiomaPagina`, the rest with defaults), every `permisos/*` tested so far, `registroPermisos`, and `loop/estado` `{estado: "manual", corriendo: false}`. Claude Code: also save the link (SKILL.md "Find the artifact").
+5. Ask the user to open the link once: the page writes `meta/app.duenoId` on the owner's first visit and shows the fixed warning "Este artefacto es personal". Read `duenoId` back before step 8.
+6. **History**: ask how far back — 2 weeks, 1 month or 2 months (`ajustes.historialInicial`). Before they choose, estimate each option from a cheap count of items in range per source: time (about one minute per 50 items per source, in parallel where subagents exist) and usage (say "estimado"). More history = slower and more usage.
+7. Sweep each green source back to that date, skipping exclusions; one subagent per source where available (loop.md "Reading sources"). Write a `vueltas` entry `tipo: instalacion` with `fuentes[].progreso`, so the page shows a progress bar per source. A source that fails halfway: "Seguir sin esta fuente" or "Reintentar".
+8. Don't create cards. Build a private working summary: recurring people (with their ids across sources), topics, threads with commitments, waiting-on-others, dates. Create `personas/*` for people who appear repeatedly (merge only obvious identities). Set every `marcas/*` to the newest item read.
 
-## 3. How they organize files
+### 6. Short interview with hypotheses
+Turn the summary into 3–8 hypotheses and ask them in batches, each with its evidence: "Veo mucho movimiento con Ana sobre la mudanza (12 mensajes en 3 semanas). ¿Es un proyecto?" Answers: project, area, fix the name or area, discard, or add one that was missed. Create the approved `mocs/*` (moc.md), with the evidence as `fuentes[]` and clear decisions with their `extracto` (`origen: null`, `instalacion: true`). What doesn't fit goes to `sinAsignar`. Little history → few or no hypotheses; say so and move on.
 
-If a file connector or local file system is available: look at top-level folder names only (Drive root, Documents, the folder the user points to). Infer the pattern (by client, by year, by project, mixed), show it with two real examples, and ask to confirm or correct. Save the confirmed text as `ajustes.reglaCarpetas`. No file source → skip and say so.
+### 7. Preferences
+Show blocks with the recommended value; "Aceptar recomendados" settles all of them, "Dejar para después" keeps defaults (all editable in Ajustes):
+1. **Where the revisión automática runs** (one place only): Claude Code Desktop (from every 15 min, computer on and app open), Cowork or cloud (every hour, computer can be off), or manual (entornos.md). **If the chosen place isn't this environment, check first that the skill is there** (skills don't sync): guide the ZIP upload before step 8. No scheduled tasks anywhere → manual, with "activarlas después".
+2. **Schedule and pauses** (`horario`, `pausas`).
+3. **Notices**: approval notices in blocks (default) or a morning summary; problem notices; optional daily heartbeat ("latido").
+4. **Approvals**: "Todo pide aprobación" (default) or "Lo que solo ordena se aplica solo" (`ordenar-solo`; inbox.md section 6).
+5. **Usage caps** (80 % / 85 %). Without real usage data, say they are estimates.
+6. **Backup**: private GitHub repo (recommended) or local Git; for non-technical users, the downloadable ZIP. None → say once that the artifact is not a backup; Ajustes keeps a fixed "Sin respaldo" state.
+7. **Task manager** they already use, if any.
+8. **Weekly review** (off by default), **mirrors and reports**, **writing-style guide** (which source shows how they really write).
 
-## 4. Create the personal artifact (with permission)
+Save to `ajustes/general` and `meta/app.dondeCorreLoop`. If the user picked Git, test `git` now.
 
-1. Explain in one line what it is and ask permission to create it ("Voy a crear tu artefacto privado de Ai-One; solo tú lo ves").
-2. Offer the templates: each `assets/artefacto/<id>/index.html` starts with a comment `ai-one plantilla: {id, nombre, descripcion}`. Show the name and one-line description of each and let the user pick (recommend the first if they don't care). All templates share the same data, so they can switch later (operacion.md "Changing template"). Save the choice in `meta/app.plantilla`.
-3. Publish the chosen `index.html` as a **new private artifact** titled `Ai-One · <nombre>`, with the capabilities listed in its `ai-one capabilities` comment (at least `db` and `user`). Use whatever artifact tool this environment has. If the environment can't publish an artifact with storage, stop: Ai-One can't run here; tell the user which environment can.
-4. Test `escribir-artefacto` (permisos.md section 2). Then seed, in one batch: `meta/app` (with `plantilla`, `versionEsquema`, `versionSkill`, `idioma`, `zona`, `nombre`, `tourVersion: 1`, `creado`), `ajustes/general` (exclusions and folder rule so far, the rest with defaults), every `permisos/*` row tested so far, `registroPermisos` entries, and `loop/estado` `{estado: "manual", corriendo: false}`.
-5. Claude Code only: save `~/.ai-one/config.json` `{artifactUrl}`.
-6. Give the user the link. Each page has its own guided tour on first visit (section "Page tours"), where the user sets that page's preferences; they can skip it for now or forever.
+### 8. Revisión automática, test, and first inbox
+1. **Scheduled task** (skip in manual mode): set "always allow" for the exact read tools the loop uses (permisos.md section 5), create the task in `dondeCorreLoop` with the artifact link in its prompt, then run the test: if you can trigger "Run now", do it; otherwise ask the user to press it and show where. Tell the user "probando en la tarea…" and wait up to 10 minutes for `loop/estado.tipo = "prueba"` and its `vueltas` entry. Result: green, or which connector asked for approval and how to set "always allow", with "Reintentar" and "Usar modo manual". Until you read it back, `tareas-programadas` stays `sin-probar` (entornos.md).
+2. **Watcher** (loop.md "The watcher"): where cloud scheduled tasks exist, create the hourly vigía with its own test, and test `avisar` there. Otherwise say plainly that a stopped loop will only show in the page.
+3. **Manual mode**: offer once, with approval, a daily calendar event "Revisar Ai-One" with the link.
+4. Run the first round (loop.md) so only items newer than the sweep become cards.
+5. **Empty first inbox**: say why (the sweep is an archive), show what was created (projects, people, next review at HH:MM) and offer "Pedir la primera revisión ahora". The tour uses a practice card marked "ejemplo" that is never saved.
+6. Give the link. Offer to pin it in the sidebar (unverified in claude.ai and Cowork: if it fails, "pega el enlace" somewhere they'll find it) and to mail it to them: **that is a send; ask first**.
+7. Explain approving in three lines (approve all with one tap, fix or remove a single point, discard with an optional reason) and that the general tour starts when they open the page. Mention the chat phrases "haz una vuelta" and "revisa permisos".
+8. Set `instalacionPaso: terminada`.
 
-## 5. Initial sweep, as an archive (never as inbox)
+## After install
 
-1. Ask how far back: 2 weeks, 1 month or 2 months (`ajustes.historialInicial`). More history = slower and more usage; say so.
-2. Read each green source back to that date, skipping exclusions. Use one subagent per source where subagents exist (loop.md "Reading sources"); otherwise one at a time.
-3. Don't create cards. Build a private working summary: recurring people (with their ids across sources), recurring topics, threads with commitments, waiting-on-others, dates.
-4. Create `personas/*` for people who appear repeatedly (merging identities only where it's obvious, like the same email address; anything doubtful becomes a point later).
-5. Set every `marcas/*` to the newest item read. From now on, only what's newer becomes cards.
-
-## 6. Short interview with hypotheses
-
-Turn the summary into 3–8 hypotheses and ask them in batches, with the evidence in a few words:
-"Veo mucho movimiento con Ana sobre la mudanza (12 mensajes en 3 semanas). ¿Es un proyecto?"
-For each yes: project or area? Which area does the project belong to? Goal and deadline, if they know. Create the approved `mocs/*` with the standard structure (moc.md), attaching the evidence as `fuentes[]` pointers and any clear decision with its `extracto`. What doesn't fit anywhere goes to `sinAsignar`.
-
-## 7. Preferences (all editable later in the artifact)
-
-In chat, ask only what needs a permission test or decides where things run: items 1 and 5 below (where the loop runs, backup). Everything else is seeded with its default and the user sets it in the page tours. If the user prefers to settle it all now in chat, ask the rest too and add each field to `ajustes.revisados`.
-
-The full list, with a recommended default each time:
-
-1. **Where the loop runs** (only one): Claude Code recommended (adaptive 15–30 min while the app is open), or Cowork (hourly, works with the computer asleep), or manual. In 0.1 every option starts manual; scheduling arrives in 0.2 — record the choice in `meta/app.dondeCorreLoop`. Daily hours and pauses.
-2. **Notices**: by mail when there's something to approve (default), or other channels their connectors allow. Active from 0.2 (manual mode doesn't need them).
-3. **Approvals**: everything goes through the user (default).
-4. **Usage caps** for the 5-hour window and the week (defaults 80 % / 85 %). In environments without real usage data, explain they'll be estimates.
-5. **Backup**: GitHub private repo (recommended) or local Git; for non-technical users, a downloadable backup. If none, warn once that the artifact isn't a backup.
-6. **Task manager** they already use, if any.
-7. **Weekly review**: optional, off by default (0.4).
-8. **Mirrors and external reports**: who, which projects, how often, what format (0.4; save answers now).
-9. **Writing-style guide**: suggest it and ask which source shows how they really write (0.4; save the answer).
-
-Save everything to `ajustes/general`. If the user picked Git, test `git` now (permisos.md).
-
-## 8. First inbox
-
-Run one round (loop.md) so only items newer than the sweep become cards. Then explain how to approve in three lines: approve all with one tap, remove or fix a single point without archiving the rest, discard with an optional reason. Mention "ai-one vuelta" to run a round by hand and "ai-one revisa permisos" after fixing a connector.
-
-## Page tours (the page does this; the skill seeds and respects it)
-
-Each page shows its own tour the first time the user visits it: what the page is for, then **that page's preferences**, each with its current value (default or what the install learned) to confirm or change in place. Buttons on every step: "Siguiente", "Saltar por ahora" (shows again next visit), "No volver a mostrar" (that page, forever). Unconfirmed preferences keep their default and appear as "sin revisar" in Settings. Confirming adds the field to `ajustes.revisados`.
-
-| Page | Preferences it walks through |
-|---|---|
-| Bandeja | default view (by project) and the other views, `aprobaciones`, `topePendientes`, `caducarInformativo`, discard reason chips |
-| Mi cancha | `diasRecordatorio`, what counts as "this week", whether red permissions show here |
-| Proyectos | areas, days before a project is flagged stalled, `revisionSemanal` (0.4) |
-| Fuentes y permisos | `exclusiones`, per-source `fuentes` (low-trust sources like Granola: what to record, review before approving), shared accounts |
-| Personas | relationship labels, which facts Ai-One may propose, hidden people |
-| Ajustes | `horario` and `pausas`, `avisos`, `topes`, `respaldo`, `gestorTareas`, template, language |
-
-When the skill adds something to a page in a new version, it raises that page in `meta/app.toursPorPagina`; the page shows only the new steps.
-
-## Non-technical users
-
-Signals: they don't know what Git or Claude Code are, or they're in claude.ai. Then: use only the artifact; skip Git and offer a downloadable backup (the page can export); say the loop is manual unless they use Cowork's scheduled tasks; avoid words like "JSON", "repo", "MCP".
+- **Adding an account or connector later**: same path as install for that account only: permission test, its exclusions, and "solo lo nuevo" or a history sweep as archive.
+- **Non-technical users** (they don't know Git or Claude Code, or they're in claude.ai): use only the artifact; skip Git and offer the downloadable ZIP; say the loop is manual unless they use scheduled tasks in Cowork or the cloud; avoid "JSON", "repo", "MCP", "loop", "MoC".
