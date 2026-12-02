@@ -32,9 +32,9 @@ A **card** groups related points by chat, person or project. A **point** is one 
 | `decision` | MoC | `{texto, fecha, extracto}` |
 | `hito` | MoC | `{texto, fecha}` or `{hitoId, hecho: true}` |
 | `estatus` | MoC | `{estatus}` or `{siguientePaso}` / `{fechaLimite}` |
-| `evento` | calendar | `{titulo, inicio, fin, mocId?}` (needs `crear-eventos`) |
+| `evento` | `null` (it goes to the calendar; `cambios.mocId` links the project) | `{titulo, inicio, fin, mocId?}` (needs `crear-eventos`) |
 | `proyecto` / `area` | null | `{nombre, areaId?, objetivo?, fechaLimite?}` |
-| `persona` | null or person | `{nombre, ids}` or `{unirCon: personaId}` (merging always needs approval) |
+| `persona` | `null` (new) or `{id: personaId, version: null}` (merge; people have no version) | `{nombre, ids}` or `{unirCon: personaId}` (merging always needs approval) |
 | `adjunto` | MoC | `{nombre, fuente, guardarEn: ajustes destination}` (0.4 full handling; 0.1 stores the link) |
 | `idea` | MoC | `{texto}` |
 | `sin-asignar` | null | `{texto}` |
@@ -75,7 +75,15 @@ For each point in `aprobada` (and not in a suspicious card):
 2. Check `permisoRequerido` is green. If not → `esperando-permiso`.
 3. Apply `cambios` to the MoC (one write, `if_version`), raise the MoC `version`, set `actualizado`. Add a `historial/{id}` entry with `estadoAnterior` (the exact fields before), `tarjetaId`, `puntoId`, `fuentes`. If the history already has an entry for this `puntoId`, skip: it was applied before.
 4. Set the point `aplicada` + `aplicadaEn`, or `con-error` + `error`.
-5. Recompute the card state: all applied → `aplicada`; some applied, some discarded → `aplicada`; some pending → `parcial`; any error → `con-error`; all discarded → `descartada`.
+5. Recompute the card state, first rule that matches wins:
+   1. any point `con-error` → `con-error`;
+   2. any point `esperando-permiso` → `esperando-permiso`;
+   3. no point decided yet → `nueva`;
+   4. some points still `nueva`, `aprobada` or `conflicto` → `parcial`;
+   5. all discarded → `descartada`;
+   6. otherwise (applied, or applied + discarded/expired) → `aplicada`.
+
+   A suspicious card follows the same rules; the flag is `sospechosa`, not a state. Its "Visto" button discards every point with `motivo: "sospechosa"`.
 
 Decisions get their `origen: {tarjetaId, puntoId, fuentes[]}` and `extracto`, so the chain decision → point → original message survives.
 
