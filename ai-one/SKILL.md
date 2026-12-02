@@ -41,16 +41,16 @@ Pick the mode from what the user asked or what the scheduled task's prompt says.
 | The user says / the task says | Mode | Read |
 |---|---|---|
 | "install / set up Ai-One", first use, no artifact found | **Install** | [instalacion.md](references/instalacion.md), [permisos.md](references/permisos.md), [esquema.md](references/esquema.md) |
-| "ai-one vuelta", "run a round", "what's new?", a scheduled task | **Round** | [loop.md](references/loop.md), then [inbox.md](references/inbox.md) and [moc.md](references/moc.md) only if there is work |
+| "ai-one vuelta", "run a round", "what's new?", a scheduled task | **Round** | [loop.md](references/loop.md), then [inbox.md](references/inbox.md), [moc.md](references/moc.md) and [delegar.md](references/delegar.md) only if there is work |
 | "check permissions", "ai-one revisa permisos", "I fixed X" | **Permissions** | [permisos.md](references/permisos.md) |
-| "approve…", "what's pending?", questions about a project | **Chat** | [inbox.md](references/inbox.md), [moc.md](references/moc.md) |
+| "approve…", "what's pending?", "delega…", questions about a project | **Chat** | [inbox.md](references/inbox.md), [moc.md](references/moc.md), [delegar.md](references/delegar.md) |
 | "update", a new version notice, "uninstall", backups, space | **Operation** | [operacion.md](references/operacion.md) |
 
 Every mode that touches data starts by re-checking the permissions it will use (a quick probe, not the full install test) and ends by writing what happened to `loop/estado` or `vueltas`.
 
 ## Stages
 
-This is version 0.1: permissions, install, the artifact with inbox and MoCs, and the **manual** loop (a round runs when the user asks). Scheduled rounds, the round counter and the connector panel arrive in 0.2; delegating, the outbox and undo in 0.3; rules, writing style, mirrors, weekly review and metrics in 0.4. If the user asks for something from a later stage, say it's coming and what they can do now.
+This is version 0.1: permissions, install, the artifact with inbox and MoCs, the **manual** loop (a round runs when the user asks), and delegating to Claude from "Mi cancha" or a card (references/delegar.md) with a notifications panel. Scheduled rounds, the round counter and the connector panel arrive in 0.2; the outbox and undo in 0.3; rules, writing style, mirrors, weekly review and metrics in 0.4. If the user asks for something from a later stage, say it's coming and what they can do now.
 
 ## New versions
 

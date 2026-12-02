@@ -30,6 +30,12 @@ Lista para probar a mano en una cuenta real (de preferencia, una cuenta de prueb
 | I7 | Editar un MoC en la página mientras hay un punto aprobado sobre ese campo | El punto queda en conflicto y se vuelve a proponer; tu edición se respeta |
 | I8 | Correr "ai-one vuelta" dos veces sin nada nuevo | Termina rápido con "sin novedades"; se registra la vuelta |
 | I9 | Correr dos vueltas a la vez | La segunda ve el candado y no hace nada |
+| D1 | Delegar un pendiente con meta "redacta respuesta a Ana" y entrega borrador; correr vuelta | Llega tarjeta con el borrador en la sección del proyecto; nada se envía; el pendiente dice "esperando borrador" |
+| D2 | En esa tarjeta, "Pedir cambios" con nota; correr vuelta | Nuevo borrador con la nota aplicada; queda en el historial |
+| D3 | Delegar con entrega resultado "investiga precios de X" | Doc privado con liga; aviso ok; línea en la línea de tiempo del proyecto |
+| D4 | Delegar resultado que implique enviar a alguien | Se convierte en borrador y la tarjeta explica por qué |
+| D5 | Delegar algo que necesita un permiso en rojo | Queda "esperando permiso"; aviso de advertencia con el arreglo |
+| D6 | Abrir notificaciones tras una vuelta con 1 falla y 3 éxitos | La falla arriba y destacada; los éxitos abajo en pequeño; el contador marca 1 |
 
 ## v0.2 · Loop programado (pendiente)
 

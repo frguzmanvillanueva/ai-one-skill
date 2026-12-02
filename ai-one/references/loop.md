@@ -15,6 +15,7 @@ A round must be cheap when there's nothing to do. Read only this file until you 
    - `loop/solicitud` exists → full round.
    - `tarjetas` with points in `aprobada` (query by card `estado` in `nueva`, `parcial`; then check points).
    - `permisos` with `reprobar: true`.
+   - `delegadas` in `pedida` or `cambios-pedidos`.
    - `historial` with `deshacerPedido: true` (0.3; ignore in 0.1 beyond telling the user it's coming).
    - Each green read source: the cheapest "anything newer than my mark?" call (one result, newest first).
 5. Nothing found → go to step 4 with "nothing new". In a manual round, tell the user in one line.
@@ -51,8 +52,10 @@ A source that fails: keep going with the others, record it (`ok: false`), classi
 1. Merge findings across sources (same matter in mail and chat = one point with both pointers, higher `importancia`).
 2. Turn findings into cards following inbox.md. Don't re-propose what's already pending, approved or discarded (learn from discard reasons).
 3. Apply approved points (inbox.md "Applying").
-4. Advance `marcas/{cuenta}` **only** for sources with `ok: true`.
-5. Clear `loop/solicitud` if it existed.
+4. Work delegations (delegar.md "In each round").
+5. Advance `marcas/{cuenta}` **only** for sources with `ok: true`.
+6. Clear `loop/solicitud` if it existed.
+7. Write `avisos`: a warning for everything that could not be completed (with what to do), an `ok` for what got done.
 
 ## 4. Close (always)
 
