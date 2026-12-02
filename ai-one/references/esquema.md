@@ -46,7 +46,7 @@ The artifact is personal, but the owner may give **edit** access to someone they
 ```json
 {"db": {"rules": [{"path": "", "read": "view", "write": "admin"},
                   {"path": "visitas", "read": "admin", "write": "interact"},
-                  {"path": "visitas/{self}", "write": "interact"}]},
+                  {"path": "visitas/{self}", "read": "interact", "write": "interact"}]},
  "user": {"scopes": ["profile"]}, "downloads": true}
 ```
 
