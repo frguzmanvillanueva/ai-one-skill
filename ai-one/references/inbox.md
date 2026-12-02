@@ -15,9 +15,11 @@ A **card** groups related points by chat, person or project. A **point** is one 
 | tipo | destino | cambios |
 |---|---|---|
 | `pendiente` | MoC | `{texto, vence?, cancha: "mia"|"otros", personaId?}` |
-| `cerrar-pendiente` | MoC | `{pendienteId, nota?}` |
+| `cerrar-pendiente` | MoC | `{pendienteId, nota?}` (propose it when a round sees evidence the user already did it; never close on your own) |
+| `estado-pendiente` | MoC | `{pendienteId, estado, bloqueadoPor?}` |
 | `esperando` | MoC | `{personaId, que, desde}` (someone owes the user something) |
 | `cerrar-espera` | MoC | `{esperaId}` |
+| `recordatorio` | MoC | `{esperaId, borrador}` (after `ajustes.diasRecordatorio` days of waiting; a draft the user sends or approves) |
 | `decision` | MoC | `{texto, fecha, extracto}` |
 | `hito` | MoC | `{texto, fecha}` or `{hitoId, hecho: true}` |
 | `estatus` | MoC | `{estatus}` or `{siguientePaso}` / `{fechaLimite}` |
