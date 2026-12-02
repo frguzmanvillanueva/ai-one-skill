@@ -78,11 +78,12 @@ For each point in `aprobada` (and not in a suspicious card):
 4. Set the point `aplicada` + `aplicadaEn`, or `con-error` + `error`.
 5. Recompute the card state, first rule that matches wins:
    1. any point `con-error` → `con-error`;
-   2. any point `esperando-permiso` → `esperando-permiso`;
-   3. no point decided yet → `nueva`;
-   4. some points still `nueva`, `aprobada` or `conflicto` → `parcial`;
-   5. all discarded → `descartada`;
-   6. otherwise (applied, or applied + discarded/expired) → `aplicada`.
+   2. every applied point was reverted (none left applied) → `revertida`;
+   3. any point `esperando-permiso` → `esperando-permiso`;
+   4. no point decided yet → `nueva`;
+   5. some points still `nueva`, `aprobada`, `conflicto`, `delegada` or `cambios-pedidos` → `parcial`;
+   6. all discarded → `descartada`;
+   7. otherwise (applied, or applied + discarded/expired) → `aplicada`.
 
    A suspicious card follows the same rules; the flag is `sospechosa`, not a state. Its "Visto" button discards every point with `motivo: "sospechosa"`.
 
