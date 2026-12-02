@@ -43,7 +43,7 @@ The page groups cards **by chat, person or project** (`ajustes.vistaBandeja`, sw
 | `estado-pendiente` | MoC | `{pendienteId, estado, bloqueadoPor?}` | no |
 | `esperando` | MoC | `{personaId, que, desde}` (someone owes the user something) | no |
 | `cerrar-espera` | MoC | `{esperaId}` | no |
-| `recordatorio` | MoC | `{esperaId, para, canal, texto}` (after `diasRecordatorio` days of waiting) | **yes** |
+| `recordatorio` | MoC | `{esperaId, para (personaId; the draft view resolves the address), canal, texto}` (after `diasRecordatorio` days of waiting) | **yes** |
 | `decision` | MoC | `{texto, fecha, extracto}` | no |
 | `hito` | MoC | `{texto, fecha}` or `{hitoId, hecho: true}` | no |
 | `estatus` | MoC | `{estatus}` or `{siguientePaso}` / `{fechaLimite}` | no |
