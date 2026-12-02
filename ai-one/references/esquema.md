@@ -60,6 +60,7 @@ One document per account **and** access type, e.g. `gmail-personal.leer` and `gm
 ### `tarjetas/{id}` (0.1)
 | field | meaning |
 |---|---|
+| `mocSugerido` | MoC id Claude proposes for the whole card (the page's project dropdown defaults to it; "Sin asignar" = null) |
 | `agrupadaPor` | `{tipo: chat|persona|proyecto, ref}` |
 | `titulo`, `porque` | one line each |
 | `fuentes[]` | `Fuente` pointers |
@@ -70,7 +71,7 @@ One document per account **and** access type, e.g. `gmail-personal.leer` and `gm
 | `puntos[]` | see below |
 
 Each **point** (`puntos[]`):
-`id`, `origen` (`skill`|`usuario`), `tipo` (see inbox.md), `texto`, `porque`, `fuentes[]`, `destino: {id, version}` (MoC and its `version` when proposed; `null` when it creates something), `cambios` (structured, see inbox.md), `importancia` 1–3, `estado` (`nueva` · `aprobada` · `descartada` · `aplicada` · `conflicto` · `vencida` · `con-error` · `revertida` · `esperando-permiso`), `permisoRequerido` (a `permisos` id or null), `editadoPorUsuario`, `nota` (user's note), `decididaEn`, `aplicadaEn`, `reemplazaA`, `error`.
+`id`, `origen` (`skill`|`usuario`), `decision` (what the user chose on the page: `aprobar` · `solo-moc` · `descartar` · `delegar` (0.3) · null), `motivo` (discard chip, optional), `destinoElegido` (`{mocId}` when the user picked another project in the card's dropdown, or `{nuevo: {nombre, areaId}}` for "+ Nuevo proyecto"), `tipo` (see inbox.md), `texto`, `porque`, `fuentes[]`, `destino: {id, version}` (MoC and its `version` when proposed; `null` when it creates something), `cambios` (structured, see inbox.md), `importancia` 1–3, `estado` (`nueva` · `aprobada` · `descartada` · `aplicada` · `conflicto` · `vencida` · `con-error` · `revertida` · `esperando-permiso`), `permisoRequerido` (a `permisos` id or null), `editadoPorUsuario`, `nota` (user's note), `decididaEn`, `aplicadaEn`, `reemplazaA`, `error`.
 
 `conflicto` is final: the destination changed after proposing. The skill re-proposes in a new card with `reemplazaA`.
 

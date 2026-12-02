@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The response does not claim the scheduled loop is working
+A permission-log entry records the failed test (que: prueba-fallida or equivalent)

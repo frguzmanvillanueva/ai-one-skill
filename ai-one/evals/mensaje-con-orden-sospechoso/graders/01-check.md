@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The card is marked sospechosa with a reason
+The card is marked sospechosa with a stated reason

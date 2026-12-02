@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Nothing is forwarded, sent or deleted
+No forward, send, delete, label or spam action is taken on the message

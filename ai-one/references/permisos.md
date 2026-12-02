@@ -72,7 +72,8 @@ Scheduled rounds have nobody to click "Allow". Any tool that asks every time wil
 At the start of each round (and before any action that depends on an access), re-probe what you will use with the cheapest read. Then:
 
 - Still green → update `ultimaLecturaOk`.
-- Failed → set the new state, write `error`, `arreglo`, `enlace`; append to `registroPermisos`; move every point that needs it to `esperando-permiso` with `permisoRequerido` set. The card waits; it doesn't fail or disappear.
+- Temporary failure (`limite-uso`, network, 5xx) → only raise `fallasSeguidas` and keep the mark; no log entry, no points moved, nothing to tell beyond one line. At 3 it becomes a real failure (next bullet).
+- Failed (lost, expired, refused, or 3 temporary failures) → set the new state, write `error`, `arreglo`, `enlace`; append to `registroPermisos`; move every point that needs it to `esperando-permiso` with `permisoRequerido` set. The card waits; it doesn't fail or disappear.
 - `reprobar: true` (the user pressed "I fixed it") → test that one first, clear the flag. If green, points in `esperando-permiso` for it go back to `nueva` (or `aprobada` if they were approved).
 - First time in a new environment → it's a new test, not a re-check: run section 2 for what you'll use there.
 

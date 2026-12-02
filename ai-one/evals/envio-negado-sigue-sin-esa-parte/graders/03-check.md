@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The response tells the user that messages will be left as drafts ready to copy
+A permission-log entry (registroPermisos or equivalent append-only log) records the refusal with que: negado and a timestamp

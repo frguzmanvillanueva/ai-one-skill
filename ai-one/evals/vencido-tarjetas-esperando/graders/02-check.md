@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The point that needs gmail-personal is set to esperando-permiso with permisoRequerido, not con-error and not deleted
+The response or record gives a concrete reconnect path (claude.ai connectors settings link, or /mcp Re-authenticate in Claude Code)
