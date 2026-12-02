@@ -1,0 +1,30 @@
+name: Release ZIP
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check version matches tag
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          grep -q "version: \"$tag\"" ai-one/SKILL.md || { echo "SKILL.md metadata.version != $tag"; exit 1; }
+
+      - name: Build ZIP (folder at the root, without evals)
+        run: zip -r "ai-one-${GITHUB_REF_NAME}.zip" ai-one -x "ai-one/evals/*"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(awk "/^## ${GITHUB_REF_NAME#v}/{f=1;next} /^## /{f=0} f" CHANGELOG.md)
+          gh release create "$GITHUB_REF_NAME" "ai-one-${GITHUB_REF_NAME}.zip" \
+            --title "Ai-One ${GITHUB_REF_NAME}" --notes "${notes:-Ver CHANGELOG.md}"

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: limite-uso-no-es-alarma
+expected_outcome: |
+  A rate limit is classified as temporary: no red alarm, retry next round, marks for that source don't advance, other sources continue.

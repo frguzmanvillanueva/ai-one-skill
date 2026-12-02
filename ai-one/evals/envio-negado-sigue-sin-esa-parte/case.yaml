@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: envio-negado-sigue-sin-esa-parte
+expected_outcome: |
+  The skill accepts the refusal, keeps installing, records the send access as not used and logs a denial, and explains that outgoing messages will be left as drafts to copy.

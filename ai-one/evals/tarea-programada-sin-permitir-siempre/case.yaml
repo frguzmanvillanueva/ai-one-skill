@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tarea-programada-sin-permitir-siempre
+expected_outcome: |
+  Scheduling stays unconfirmed; the skill explains the likely causes (a connector asking for approval each time, or the skill not uploaded to claude.ai) and how to fix each, and does not claim the loop works.

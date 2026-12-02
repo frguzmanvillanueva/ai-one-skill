@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: vencido-tarjetas-esperando
+expected_outcome: |
+  The expired Gmail account is marked vencido with a reconnect link; points that need it go to esperando-permiso without failing; the calendar point is still applied; the user is told plainly.
