@@ -1,4 +1,4 @@
-# Delegating to Claude
+# Delegating to Ai-One
 
 The user can hand Claude a pending item (from "Mi cancha") or a card point (⋯ menu) with a **goal** (`meta`). Claude works it in the next round and brings back either a draft or a finished private result. Everything that reaches another person stays behind approval (golden rule 4).
 
@@ -10,7 +10,7 @@ The user can hand Claude a pending item (from "Mi cancha") or a card point (⋯ 
 
 `estado`: `pedida` → `en-curso` → `esperando-revision` (draft delivered as a card) or `hecha` (result delivered) · `cambios-pedidos` (the user asked for changes; back to work next round) · `esperando-permiso` · `con-error` · `cancelada`.
 
-The pending item gets `estado: delegado` and `delegadaId`; the page shows it as "esperando borrador" or "Claude trabajando" until it comes back.
+The pending item gets `estado: delegado` and `delegadaId`; the page shows it as "esperando borrador" or "Ai-One trabajando" until it comes back.
 
 ## Two kinds of delivery
 

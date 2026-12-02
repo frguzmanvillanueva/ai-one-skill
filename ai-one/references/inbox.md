@@ -62,7 +62,7 @@ The page shows three buttons and a menu, the same on every card:
 - **Aprobar** (primary): apply Claude's suggestion → `decision: aprobar`, `estado: aprobada`.
 - **Solo registrar en el MoC**: record it in the MoC's history with the user's optional note, and create nothing else (no pending item, event or task) → `decision: solo-moc`, `estado: aprobada`. When applying, write only a history line with the point's text, sources and note.
 - **Descartar**: one button; quick reason chips and an optional note appear without an extra step → `decision: descartar`, `motivo`, `nota`.
-- **⋯ Delegar a Claude**: the user writes a goal and picks *borrador* or *resultado* (delegar.md). Draft cards add **Pedir cambios** (`decision: pedir-cambios`, `nota`).
+- **⋯ Delegar a Ai-One**: the user writes a goal and picks *borrador* or *resultado* (delegar.md). Draft cards add **Pedir cambios** (`decision: pedir-cambios`, `nota`).
 - **Project dropdown** per card (per point on demand): defaults to `mocSugerido`; options are the user's MoCs, "Sin asignar" and "+ Nuevo proyecto…" (name and area). The choice goes to `destinoElegido`. A new project is created **when the card is approved**, as a `proyecto` point of `origen: usuario` (already approved), and the card's points land in it.
 
 `destinoElegido` always wins over Claude's `destino`. If it points to a new project, create that MoC first, then apply the points to it.

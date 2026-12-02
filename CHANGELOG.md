@@ -6,7 +6,7 @@
 - Instalación en 8 pasos: conectores, exclusiones, organización de archivos, artefacto personal, barrido inicial como archivo, entrevista, preferencias y primer inbox.
 - Artefacto con inbox (tarjetas con puntos) y MoCs. Esquema de datos versión 1.
 - Loop manual ("ai-one vuelta") con candado, marcas por fuente y registro de consumo.
-- Mi cancha con Hecho, Ver detalle y Delegar a Claude (meta → borrador o resultado privado), y botón de notificaciones con advertencias primero.
+- Mi cancha con Hecho, Ver detalle y Delegar a Ai-One (meta → borrador o resultado privado), y botón de notificaciones con advertencias primero.
 
 ## Próximas versiones
 
