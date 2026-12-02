@@ -42,7 +42,7 @@ The page turns the pill red ("atrasado", text plus color) when `now > proxima + 
    - cards with points in `aprobada` or a `decision` the skill acts on (`delegar`, `volver-a-delegar`, `escribir-yo`, `lo-hago-yo`, `reintentar`, `no-sospechoso`) — query by card `estado` in `nueva`, `parcial`, `aprobada`, `con-error`, `esperando-permiso`, `conflicto`.
    - `colaSalida` in `aprobado` with `saleDespuesDe` ≤ now, or in `por-verificar`.
    - `historial` with `deshacerPedido: true`; `permisos` with `reprobar: true`; `delegadas` in `pedida` or `cambios-pedidos`.
-   - `ajustes.pendientesAplicar` or `borradosPedidos` in `pendiente`; mirrors to publish or freeze (moc.md "Mirrors").
+   - `pedidos` in `pendiente`; `ajustes.pendientesAplicar` or `borradosPedidos` in `pendiente`; mirrors to publish or freeze (moc.md "Mirrors").
    - Each green read source: the cheapest "anything newer than my mark?" call.
 6. Nothing found → close (section 5) with "nothing new"; raise `vueltasSinNada`. In chat, say so in one line.
 
@@ -77,7 +77,7 @@ A source that fails: keep going with the others, record it (`ok: false`), classi
 1. Merge findings across sources; turn them into cards (inbox.md section 1). Don't re-propose what's already pending, approved or discarded; apply `destino`, `prioridad` and `ignorar` rules (aprendizaje.md).
 2. For MoCs or sources with `nivel: se-adelanta`, add a ready `borrador` point where a reply or follow-up is needed (moc.md). Never send it.
 3. Act on user decisions (inbox.md sections 5–7): apply approved points (setting `tomadaPorVuelta` first), `ordenar-solo` points, `lo-hago-yo`, `reintentar`, `no-sospechoso`.
-4. Undo requests (inbox.md section 8).
+4. Undo requests (inbox.md section 8) and `pedidos` in `pendiente` (esquema.md `pedidos`): do each, then `hecho` or `con-error` with the reason in plain words.
 5. Outbox: send what's due (delegar.md "Outbox").
 6. Delegations (delegar.md "In each round"), within `delegacionesPorVuelta`.
 7. Mirrors and the task manager (moc.md): publish or freeze mirrors, push new pending items, read back completions, edits and deletions as proposals.
@@ -89,7 +89,7 @@ A source that fails: keep going with the others, record it (`ok: false`), classi
 
 1. `update` `loop/estado` `{corriendo: false, fin, ultima: fin, estado, motivo, proxima, frecuenciaMin, alarmaRetrasoMin, vueltasSinNada, trabadaDesde, mensaje}` with `if_version` (re-read if it changed). `estado` is `esperando` (scheduled), `manual`, `pausado` or `vacaciones`.
 2. Write `vueltas/{id}`: `tipo`, duration, tokens and usage percentages if known (else `estimado: true` with your best estimate), new cards, applied points (`aplicadosSolos` apart), sent messages, errors, per-source counters (read, excluded, filtered by rule, cards). Counts only, never content.
-3. First round of the day: estimate `meta/espacio` and apply the space rules (operacion.md); backup (operacion.md); delete resolved or seen notices older than 30 days; check for a new release (SKILL.md).
+3. First round of the day: estimate `meta/espacio` and apply the space rules (operacion.md); backup (operacion.md); delete resolved or seen notices older than 30 days; keep only the 20 most recent `visitas`; check for a new release (SKILL.md).
 4. First round of the week: write `metricas` for the week that ended (aprendizaje.md); if the weekly review is off, ask the focus question (a `foco` point; moc.md).
 5. Approval notices (section 9).
 6. In chat: one or two lines — new cards, applied points, what went out, anything red — and the artifact link.

@@ -75,7 +75,7 @@ Every place that says where something came from uses this object, never a bare l
 | `duenoId` | viewer id of the owner, written on the owner's first visit and confirmed at install. A **record only**: the page's guard uses `user.isOwner()` and `user.canEdit()` (README section 2), because ids compare only within one organization |
 | `dondeCorreLoop` | `claude-code` · `cowork` · `nube` (cloud scheduled task) · `manual` |
 | `artefactoUrl` | this artifact's link, so other environments and the scheduled task prompt can reconnect |
-| `creado` | ISO |
+| `creado` | ISO; also the install date (Hoy's "primer día" state) |
 | `instalacionPaso` | `5`–`8` while installing (steps 1–4 run before the artifact exists), `terminada` after. Resuming starts here (instalacion.md) |
 | `instalacionResumen` | `{creado[]: short lines of what exists (artifact, permissions, projects…), pendiente[]: steps left, cancelada: bool}` |
 | `tourVersion` | version of the general tour |
@@ -97,7 +97,7 @@ One document per visitor who is not the owner: `{puedeEditar: bool, primera, ult
 `{copiadoEn, versionEsquema, documentos: {<id>: {...}}}`: copy of the collections a migration changes, made before migrating when there's no Git (operacion.md). Deleted after a successful migration.
 
 ### `data/users/{viewerId}/ui` (page only)
-`{tourVistoVersion, novedadesVistaVersion, vista: {bandeja: chat|persona|proyecto, filtros}, sinGuardar: {<pantalla>: text the page could not save}}`. Private per viewer; the skill never writes it. The general tour shows when `tourVistoVersion < meta/app.tourVersion`; the "novedades" tour when `novedadesVistaVersion < novedadesVersion`. Settings has "Ver el tour otra vez".
+`{tourVistoVersion, novedadesVistaVersion, vista: {bandeja: chat|persona|proyecto, filtros}, sinGuardar: {<pantalla>: text the page could not save}, ayudas: {<id>: true} (dismissed help), recordarVersionDespues: ISO|null}`. Private per viewer; the skill never writes it. The page writes it with `update` outside `guardar()` (one writer per viewer). Never `localStorage`. The general tour shows when `tourVistoVersion < meta/app.tourVersion`; the "novedades" tour when `novedadesVistaVersion < novedadesVersion`. Settings has "Ver el tour otra vez".
 
 ## 4. Settings: `ajustes/general`
 
@@ -241,9 +241,13 @@ The page's Mi cancha tab is computed from `miCancha` and `canchaOtros` across al
 | `deshacible` | false for things already sent or published |
 | `estado` | `aplicado` · `revertido` · `deshacer-fallido` (with `error`) · `archivado` (moved to the backup; `archivoEnlace`) |
 | `deshacerPedido` | true asks the skill to revert what was mirrored outside |
+| `aplicadaSola` | true when the point applied without approval under `ordenar-solo` (Hoy's "Lo último que hice") |
 | `externo` | `{tipo: evento|tarea|envio|espejo|archivo, id, enlace, conInvitados: bool}` or null |
 
 The page reverts what lives in the db at once; `deshacerPedido: true` asks the next round for what lives outside (inbox.md "History and undo").
+
+### `pedidos/{id}` (written by the page, worked by the skill)
+`{tipo: dejar-de-usar|separar|leer-anterior|no-es-proyecto, datos, pedidoEn, porId, estado: pendiente|hecho|con-error, error, hechoEn, version}`. Requests from the page that only the skill can do: `dejar-de-usar` `{cuenta}` (stop reading it, `permisos` → `no-se-usa`, keep what was saved); `separar` `{personaId, de}` (undo a people merge with `unidaCon`); `leer-anterior` `{exclusion, desde}` (after removing an exclusion, read what it hid since `desde`); `no-es-proyecto` `{mocId}` (archive it: move to the backup and leave a stub). The next round works each `pendiente` one after applying approved points (loop.md section 4) and writes `historial`.
 
 ## 9. Loop
 

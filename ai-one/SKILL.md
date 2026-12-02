@@ -47,11 +47,11 @@ Pick the mode from what the user asked or what the scheduled task's prompt says.
 | The user says / the task says | Mode | Read |
 |---|---|---|
 | "Instala Ai-One", first use, no artifact found, or `meta/app.instalacionPaso` is a number | **Install** | [instalacion.md](references/instalacion.md), [permisos.md](references/permisos.md), [esquema.md](references/esquema.md) |
-| "ai-one vuelta" (scheduled), "haz una vuelta", "aplica lo aprobado" | **Round** | [loop.md](references/loop.md); then [inbox.md](references/inbox.md), [moc.md](references/moc.md), [delegar.md](references/delegar.md) only if there is work |
+| "ai-one vuelta" (scheduled), "haz una revisión", "haz una vuelta", "aplica lo aprobado", "run a review", "apply what I approved" | **Round** | [loop.md](references/loop.md); then [inbox.md](references/inbox.md), [moc.md](references/moc.md), [delegar.md](references/delegar.md) only if there is work |
 | "ai-one vigía" (scheduled) | **Watcher** | [loop.md](references/loop.md) "The watcher" only |
-| "revisa permisos", "ya lo arreglé", a new environment | **Permissions** | [permisos.md](references/permisos.md) |
+| "revisa permisos", "ya lo arreglé", "agrega una cuenta", "deja de usar una cuenta", a new environment | **Permissions** | [permisos.md](references/permisos.md) |
 | Anything else about the inbox, projects, people, the outbox or delegations | **Chat** | below; then the reference for the topic |
-| "actualiza", a new version, "desinstala", backups, restore, space, privacy | **Operation** | [operacion.md](references/operacion.md) |
+| "actualiza", a new version, "desinstala", "restaura mi página desde un respaldo", "cambia la plantilla de mi página", "revisa mi página", backups, space, privacy | **Operation** | [operacion.md](references/operacion.md) |
 | Rules, writing style, "¿está sirviendo?" | **Learning** | [aprendizaje.md](references/aprendizaje.md) |
 
 Every mode that touches data starts with the version gate and a quick re-check of the permissions it will use (not the full install test), and ends by writing what happened to `loop/estado` or `vueltas`.
@@ -62,7 +62,7 @@ When the owner writes to you with Ai-One installed, start with the state in thre
 
 | The user says | What you do |
 |---|---|
-| "haz una vuelta", "¿qué hay de nuevo?" | A full round (loop.md), with progress per source; cancelable |
+| "haz una revisión", "haz una vuelta", "¿qué hay de nuevo?" | A full round (loop.md), with progress per source; cancelable |
 | "aplica lo aprobado" | A round of `tipo: aplicar`: apply approved points, send what's due, process undo; no reading |
 | "¿qué pasó?" | The summary since the user's last visit: what came in, was worked, went out, failed, waits for a decision |
 | "agrega esto al proyecto X" | A point with `origen: usuario`, already approved; apply it now |
