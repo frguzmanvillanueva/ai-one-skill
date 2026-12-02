@@ -29,10 +29,11 @@ If a file connector or local file system is available: look at top-level folder 
 ## 4. Create the personal artifact (with permission)
 
 1. Explain in one line what it is and ask permission to create it ("Voy a crear tu artefacto privado de Ai-One; solo tú lo ves").
-2. Publish `assets/artefacto/index.html` from this skill as a **new private artifact** titled `Ai-One · <nombre>`, with the capabilities listed in the comment at the top of that file (at least `db` and `user`). Use whatever artifact tool this environment has. If the environment can't publish an artifact with storage, stop: Ai-One can't run here; tell the user which environment can.
-3. Test `escribir-artefacto` (permisos.md section 2). Then seed, in one batch: `meta/app` (with `versionEsquema`, `versionSkill`, `idioma`, `zona`, `nombre`, `tourVersion: 1`, `creado`), `ajustes/general` (exclusions and folder rule so far, the rest with defaults), every `permisos/*` row tested so far, `registroPermisos` entries, and `loop/estado` `{estado: "manual", corriendo: false}`.
-4. Claude Code only: save `~/.ai-one/config.json` `{artifactUrl}`.
-5. Give the user the link. The page shows a short tour the first time they open it.
+2. Offer the templates: each `assets/artefacto/<id>/index.html` starts with a comment `ai-one plantilla: {id, nombre, descripcion}`. Show the name and one-line description of each and let the user pick (recommend the first if they don't care). All templates share the same data, so they can switch later (operacion.md "Changing template"). Save the choice in `meta/app.plantilla`.
+3. Publish the chosen `index.html` as a **new private artifact** titled `Ai-One · <nombre>`, with the capabilities listed in its `ai-one capabilities` comment (at least `db` and `user`). Use whatever artifact tool this environment has. If the environment can't publish an artifact with storage, stop: Ai-One can't run here; tell the user which environment can.
+4. Test `escribir-artefacto` (permisos.md section 2). Then seed, in one batch: `meta/app` (with `plantilla`, `versionEsquema`, `versionSkill`, `idioma`, `zona`, `nombre`, `tourVersion: 1`, `creado`), `ajustes/general` (exclusions and folder rule so far, the rest with defaults), every `permisos/*` row tested so far, `registroPermisos` entries, and `loop/estado` `{estado: "manual", corriendo: false}`.
+5. Claude Code only: save `~/.ai-one/config.json` `{artifactUrl}`.
+6. Give the user the link. The page shows a short tour the first time they open it.
 
 ## 5. Initial sweep, as an archive (never as inbox)
 

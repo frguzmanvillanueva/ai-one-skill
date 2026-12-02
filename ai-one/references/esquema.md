@@ -26,7 +26,7 @@ Every place that says where something came from uses this object, never a bare l
 ## Documents
 
 ### `meta/app` (stage 0.1)
-`versionEsquema`, `versionSkill`, `idioma` (`es`|`en`), `zona` (IANA), `nombre` (how the user wants to be called), `dondeCorreLoop` (`claude-code`|`cowork`|`manual`), `creado`, `tourVersion` (raise it when the skill adds something worth a new tour), `ultimaVersionVista` (latest release the user was told about).
+`plantilla` (template id from `assets/artefacto/<id>/`), `versionEsquema`, `versionSkill`, `idioma` (`es`|`en`), `zona` (IANA), `nombre` (how the user wants to be called), `dondeCorreLoop` (`claude-code`|`cowork`|`manual`), `creado`, `tourVersion` (raise it when the skill adds something worth a new tour), `ultimaVersionVista` (latest release the user was told about).
 
 ### `meta/espacio` (0.1, written once a day)
 `{bytesEstimados, limiteSupuesto, pct, estimado: true, medidoEn, porColeccion: {tarjetas: n, …}}`. There is no quota API: add up the JSON size of listed documents. `limiteSupuesto` defaults to 2 000 000 bytes until the platform documents a real limit; it is editable in settings.

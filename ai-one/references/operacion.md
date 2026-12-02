@@ -25,6 +25,10 @@
 
 Where to get it: Claude Code users pull the repo (README); everyone else downloads the release ZIP and uploads it in claude.ai (Settings → Capabilities → Skills). If the loop runs in Cowork or the cloud, the ZIP must be updated there too.
 
+## Changing template
+
+All templates read the same schema, so switching needs no migration: publish the new template's `index.html` as a new version of the **same** artifact (same URL, so the data stays), with its declared capabilities, and update `meta/app.plantilla`. Ask first; tell the user the page will reload.
+
 ## Uninstall
 
 When the user asks, list everything that stays active and how to remove each (permisos.md section 8): connector settings, allow rules, scheduled tasks, the artifact, the backup repo, the uploaded ZIP. Delete nothing yourself unless the user asks for that specific item, and confirm permanent deletions first.
