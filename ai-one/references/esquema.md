@@ -26,16 +26,16 @@ Every place that says where something came from uses this object, never a bare l
 ## Documents
 
 ### `meta/app` (stage 0.1)
-`plantilla` (template id from `assets/artefacto/<id>/`), `versionEsquema`, `versionSkill`, `idioma` (`es`|`en`), `zona` (IANA), `nombre` (how the user wants to be called), `dondeCorreLoop` (`claude-code`|`cowork`|`manual`), `creado`, `tourVersion` (raise it when the skill adds something worth a new tour), `ultimaVersionVista` (latest release the user was told about).
+`plantilla` (template id from `assets/artefacto/<id>/`), `versionEsquema`, `versionSkill`, `idioma` (`es`|`en`), `zona` (IANA), `nombre` (how the user wants to be called), `dondeCorreLoop` (`claude-code`|`cowork`|`manual`), `creado`, `tourVersion` (raise it when the skill adds something worth a new tour), `toursPorPagina: {bandeja, cancha, proyectos, fuentes, ajustes}` (version of each page's tour; raising one re-shows only that page's tour), `ultimaVersionVista` (latest release the user was told about).
 
 ### `meta/espacio` (0.1, written once a day)
 `{bytesEstimados, limiteSupuesto, pct, estimado: true, medidoEn, porColeccion: {tarjetas: n, …}}`. There is no quota API: add up the JSON size of listed documents. `limiteSupuesto` defaults to 2 000 000 bytes until the platform documents a real limit; it is editable in settings.
 
 ### `data/users/{viewerId}/ui` (page only)
-`tourVistoVersion`. Private per viewer; the skill never writes it.
+`tourVistoVersion`, `tours: {<pagina>: {estado: visto|saltado-ahora|nunca, version}}`. Private per viewer; the skill never writes it. `saltado-ahora` shows the tour again on the next visit; `nunca` never again, even if that page's tour version rises (Settings has "Ver tours otra vez").
 
 ### `ajustes/general` (0.1)
-`exclusiones: {personas[], cuentas[], temas[], chats[]}`, `historialInicial` (`2s`|`1m`|`2m`), `aprobaciones` (`todo` default), `avisos: {canal, cuenta, soloSiHayPendientes: true}`, `topes: {ventana5hPct, semanaPct}`, `respaldo: {tipo: git-local|github|descargable|ninguno, repo, privado}`, `gestorTareas` (`todoist`|…|null), `horario: {inicio, fin, zona}`, `pausas: {vacaciones: bool, desde, hasta, excepciones: {personas[], urgente: bool}}`, `revisionSemanal: {activa: false, dia, hora, duracionMin}`, `caducarInformativo: false`, `topePendientes: null`, `diasRecordatorio: 5`, `reglaCarpetas` (text, the confirmed folder pattern), `estancadoDias: 7`, `alarmaRetrasoMin: 5`.
+`revisados: [<campo>]` (preferences the user has seen and confirmed in a tour or in Settings; the rest run on defaults and show "sin revisar" in Settings), `exclusiones: {personas[], cuentas[], temas[], chats[]}`, `historialInicial` (`2s`|`1m`|`2m`), `aprobaciones` (`todo` default), `avisos: {canal, cuenta, soloSiHayPendientes: true}`, `topes: {ventana5hPct, semanaPct}`, `respaldo: {tipo: git-local|github|descargable|ninguno, repo, privado}`, `gestorTareas` (`todoist`|…|null), `horario: {inicio, fin, zona}`, `pausas: {vacaciones: bool, desde, hasta, excepciones: {personas[], urgente: bool}}`, `revisionSemanal: {activa: false, dia, hora, duracionMin}`, `caducarInformativo: false`, `topePendientes: null`, `fuentes: {<cuenta>: {confianza: alta|baja, revisarAntes: bool, registrar: [pendientes, decisiones, acuerdos, fechas, resumen], nota}}` (per source; page-editable; Granola defaults to `baja`, `revisarAntes: true`), `diasRecordatorio: 5`, `reglaCarpetas` (text, the confirmed folder pattern), `estancadoDias: 7`, `alarmaRetrasoMin: 5`.
 
 ### `permisos/{cuenta}.{tipo}` (0.1)
 One document per account **and** access type, e.g. `gmail-personal.leer` and `gmail-personal.enviar`: reading can be green while sending is refused.
@@ -61,7 +61,8 @@ One document per account **and** access type, e.g. `gmail-personal.leer` and `gm
 | field | meaning |
 |---|---|
 | `mocSugerido` | MoC id Claude proposes for the whole card (the page's project dropdown defaults to it; "Sin asignar" = null) |
-| `agrupadaPor` | `{tipo: chat|persona|proyecto, ref}` |
+| `agrupadaPor` | `{mocId|null, asunto, seccion: proyecto|nuevos|sin-asignar|sospechosa}` (always by matter within a project; inbox.md) |
+| `sigueA` / `parte` | previous card on the same matter, if it was already decided · `{n, de}` when a large matter was split |
 | `titulo`, `porque` | one line each |
 | `fuentes[]` | `Fuente` pointers |
 | `prioridad` | 1–3 (3 = several sources or near date) |
@@ -71,7 +72,7 @@ One document per account **and** access type, e.g. `gmail-personal.leer` and `gm
 | `puntos[]` | see below |
 
 Each **point** (`puntos[]`):
-`id`, `origen` (`skill`|`usuario`), `decision` (what the user chose on the page: `aprobar` · `solo-moc` · `descartar` · `delegar` (0.3) · null), `motivo` (discard chip, optional), `destinoElegido` (`{mocId}` when the user picked another project in the card's dropdown, or `{nuevo: {nombre, areaId}}` for "+ Nuevo proyecto"), `tipo` (see inbox.md), `texto`, `porque`, `fuentes[]`, `destino: {id, version}` (MoC and its `version` when proposed; `null` when it creates something), `cambios` (structured, see inbox.md), `importancia` 1–3, `estado` (`nueva` · `aprobada` · `descartada` · `aplicada` · `conflicto` · `vencida` · `con-error` · `revertida` · `esperando-permiso`), `permisoRequerido` (a `permisos` id or null), `editadoPorUsuario`, `nota` (user's note), `decididaEn`, `aplicadaEn`, `reemplazaA`, `error`.
+`id`, `origen` (`skill`|`usuario`), `confianzaBaja` (true when every source behind it is low-trust, e.g. an AI meeting summary), `decision` (what the user chose on the page: `aprobar` · `solo-moc` · `descartar` · `delegar` (0.3) · null), `motivo` (discard chip, optional), `destinoElegido` (`{mocId}` when the user picked another project in the card's dropdown, or `{nuevo: {nombre, areaId}}` for "+ Nuevo proyecto"), `tipo` (see inbox.md), `texto`, `porque`, `fuentes[]`, `destino: {id, version}` (MoC and its `version` when proposed; `null` when it creates something), `cambios` (structured, see inbox.md), `importancia` 1–3, `estado` (`nueva` · `aprobada` · `descartada` · `aplicada` · `conflicto` · `vencida` · `con-error` · `revertida` · `esperando-permiso`), `permisoRequerido` (a `permisos` id or null), `editadoPorUsuario`, `nota` (user's note), `decididaEn`, `aplicadaEn`, `reemplazaA`, `error`.
 
 `conflicto` is final: the destination changed after proposing. The skill re-proposes in a new card with `reemplazaA`.
 

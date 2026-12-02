@@ -4,7 +4,16 @@ A **card** groups related points by chat, person or project. A **point** is one 
 
 ## Building cards
 
-- Group findings by the most natural handle: one chat thread, one person, or one MoC. A card with 1–5 points reads well; split larger ones.
+- **One card = one matter (asunto) within one project.** Always the same rule, in this order:
+  1. Suspicious content → its own locked card, alone (even if the rest of its thread is fine).
+  2. Same matter as an open card (`nueva`/`parcial`) → add points to that card; don't open another. If the earlier card was already decided, open a new one with `sigueA: <tarjetaId>`.
+  3. Otherwise → a new card in the suggested project (`mocSugerido`).
+  4. No project fits → section "Nuevos proyectos" (a `proyecto` point plus its items) if it looks like one, else "Sin asignar". Loose messages from one group chat go together in one "Sin asignar · <chat>" card, not one card per message.
+- One message touching two projects → two cards, both pointing to the same source.
+- The same matter in mail and chat → one card with both pointers, higher `importancia`.
+- One person writing about several matters → several cards; the page's "por persona" view brings them together.
+- More than 5 points → split by date or topic into cards with `parte: {n, de}` ("Acuerdos 1/2").
+- The user moving a card to another project moves all its points; moving one point splits it into its own card there.
 - Every point has: `tipo`, `texto` (one line, what would change), `porque` (what was seen and where, no long quotes), `fuentes[]` (pointers, esquema.md), `destino` (`{id, version}` of the target MoC, or `null` when creating), `cambios` (structured, below), `importancia` 1–3.
 - Card `prioridad` = highest point importance. 3 = several sources, a date within 3 days, or someone waiting on the user.
 - Respect `ajustes.topePendientes`: cards beyond it get `estado: "cola"` and move up as others close.
@@ -30,6 +39,16 @@ A **card** groups related points by chat, person or project. A **point** is one 
 | `idea` | MoC | `{texto}` |
 | `sin-asignar` | null | `{texto}` |
 | `info` | null | `{}` (just so the user knows) |
+
+## Low-trust sources (AI summaries)
+
+Some sources are already a model's output, not what people said. **Granola meeting summaries hallucinate often** (attendees, dates, agreements that never happened). For a source with `ajustes.fuentes.<cuenta>.confianza: baja`:
+
+- Prefer the transcript or the user's own notes when the connector returns them; use the summary only to find where to look.
+- Only record what `ajustes.fuentes.<cuenta>.registrar` allows (the user picks in Settings: pending items, decisions, agreements, dates, summary).
+- Mark the point `confianzaBaja: true`. The page shows "Resumen generado por IA · verifica" and, with `revisarAntes`, opens the text for editing before Aprobar. What the user edits is what gets recorded (`editadoPorUsuario`).
+- Never quote an AI summary as `extracto` of a decision; write "según el resumen de <reunión>" instead.
+- A point backed by a low-trust source plus a reliable one (a follow-up mail) is not `confianzaBaja`.
 
 ## Suspicious content
 

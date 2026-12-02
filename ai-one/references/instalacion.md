@@ -17,6 +17,7 @@ If a step can't be done in this environment, say so, skip it, and note it in `aj
 3. Detect scheduled tasks (entornos.md). If there are none, say now that the loop will be manual and mention Cowork's scheduled tasks as an option.
 4. Run the full test in permisos.md section 2 for everything except the artifact (it doesn't exist yet) and scheduled tasks (step 7). Show the list (section 3).
 5. Flag shared access (section 4). Don't continue until the user decides what to do with each shared account.
+6. Flag low-trust sources (inbox.md "Low-trust sources"). If Granola or another AI-summary source is connected, say so plainly ("Los resúmenes de Granola suelen inventar detalles; cada punto que salga de ahí te lo muestro para que lo revises y corrijas antes de guardarlo") and ask what to record from it (pending items, decisions, agreements, dates, summary). Save to `ajustes.fuentes.<cuenta>`; editable later in Settings.
 
 ## 2. Exclusions, before reading anything
 
@@ -33,7 +34,7 @@ If a file connector or local file system is available: look at top-level folder 
 3. Publish the chosen `index.html` as a **new private artifact** titled `Ai-One · <nombre>`, with the capabilities listed in its `ai-one capabilities` comment (at least `db` and `user`). Use whatever artifact tool this environment has. If the environment can't publish an artifact with storage, stop: Ai-One can't run here; tell the user which environment can.
 4. Test `escribir-artefacto` (permisos.md section 2). Then seed, in one batch: `meta/app` (with `plantilla`, `versionEsquema`, `versionSkill`, `idioma`, `zona`, `nombre`, `tourVersion: 1`, `creado`), `ajustes/general` (exclusions and folder rule so far, the rest with defaults), every `permisos/*` row tested so far, `registroPermisos` entries, and `loop/estado` `{estado: "manual", corriendo: false}`.
 5. Claude Code only: save `~/.ai-one/config.json` `{artifactUrl}`.
-6. Give the user the link. The page shows a short tour the first time they open it.
+6. Give the user the link. Each page has its own guided tour on first visit (section "Page tours"), where the user sets that page's preferences; they can skip it for now or forever.
 
 ## 5. Initial sweep, as an archive (never as inbox)
 
@@ -51,7 +52,9 @@ For each yes: project or area? Which area does the project belong to? Goal and d
 
 ## 7. Preferences (all editable later in the artifact)
 
-Ask in this order, with a recommended default each time:
+In chat, ask only what needs a permission test or decides where things run: items 1 and 5 below (where the loop runs, backup). Everything else is seeded with its default and the user sets it in the page tours. If the user prefers to settle it all now in chat, ask the rest too and add each field to `ajustes.revisados`.
+
+The full list, with a recommended default each time:
 
 1. **Where the loop runs** (only one): Claude Code recommended (adaptive 15–30 min while the app is open), or Cowork (hourly, works with the computer asleep), or manual. In 0.1 every option starts manual; scheduling arrives in 0.2 — record the choice in `meta/app.dondeCorreLoop`. Daily hours and pauses.
 2. **Notices**: by mail when there's something to approve (default), or other channels their connectors allow. Active from 0.2 (manual mode doesn't need them).
@@ -68,6 +71,20 @@ Save everything to `ajustes/general`. If the user picked Git, test `git` now (pe
 ## 8. First inbox
 
 Run one round (loop.md) so only items newer than the sweep become cards. Then explain how to approve in three lines: approve all with one tap, remove or fix a single point without archiving the rest, discard with an optional reason. Mention "ai-one vuelta" to run a round by hand and "ai-one revisa permisos" after fixing a connector.
+
+## Page tours (the page does this; the skill seeds and respects it)
+
+Each page shows its own tour the first time the user visits it: what the page is for, then **that page's preferences**, each with its current value (default or what the install learned) to confirm or change in place. Buttons on every step: "Siguiente", "Saltar por ahora" (shows again next visit), "No volver a mostrar" (that page, forever). Unconfirmed preferences keep their default and appear as "sin revisar" in Settings. Confirming adds the field to `ajustes.revisados`.
+
+| Page | Preferences it walks through |
+|---|---|
+| Bandeja | default view (by project) and the other views, `aprobaciones`, `topePendientes`, `caducarInformativo`, discard reason chips |
+| Mi cancha | `diasRecordatorio`, what counts as "this week", whether red permissions show here |
+| Proyectos | areas, days before a project is flagged stalled, `revisionSemanal` (0.4) |
+| Fuentes y permisos | `exclusiones`, per-source `fuentes` (low-trust sources like Granola: what to record, review before approving), shared accounts |
+| Ajustes | `horario` and `pausas`, `avisos`, `topes`, `respaldo`, `gestorTareas`, template, language |
+
+When the skill adds something to a page in a new version, it raises that page in `meta/app.toursPorPagina`; the page shows only the new steps.
 
 ## Non-technical users
 

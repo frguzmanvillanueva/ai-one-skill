@@ -8,6 +8,8 @@ Contract for the template:
 - Every value from the db is shown with `textContent` (it's third-party data).
 - Signature "por frguzman" next to the title and in Settings (fixed text in the HTML).
 - All templates share the same data, so users can switch without migrating.
+- A guided tour per page on first visit, with that page's preferences to confirm or change, and "Saltar por ahora" / "No volver a mostrar" (references/instalacion.md "Page tours"; state in `data/users/{id}/ui.tours`).
+- "En tu cancha": collapsible summary above the inbox plus its own tab, with "En cancha de otros" beside it. The inbox is grouped in sections by project; other views (person, source, date) only reorder.
 - Desktop first; approving, fixing and delegating must work on a phone.
 
 Status: **pending** — the templates come from the prototype session.
