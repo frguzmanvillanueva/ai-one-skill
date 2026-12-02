@@ -82,6 +82,7 @@ Each page shows its own tour the first time the user visits it: what the page is
 | Mi cancha | `diasRecordatorio`, what counts as "this week", whether red permissions show here |
 | Proyectos | areas, days before a project is flagged stalled, `revisionSemanal` (0.4) |
 | Fuentes y permisos | `exclusiones`, per-source `fuentes` (low-trust sources like Granola: what to record, review before approving), shared accounts |
+| Personas | relationship labels, which facts Ai-One may propose, hidden people |
 | Ajustes | `horario` and `pausas`, `avisos`, `topes`, `respaldo`, `gestorTareas`, template, language |
 
 When the skill adds something to a page in a new version, it raises that page in `meta/app.toursPorPagina`; the page shows only the new steps.

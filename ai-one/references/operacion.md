@@ -3,7 +3,7 @@
 ## Backup (Git)
 
 - The artifact is not a backup. If the user has no Git, say so once at install and offer the page's downloadable export.
-- Backup repo: **private**, separate from the public skill repo. Layout: `mocs/<area>/<project>.md` (moc.md), `archivo/AAAA-MM/<tarjetaId>.json` (archived cards with their sources and extracts), `ajustes.json`, `personas.json`.
+- Backup repo: **private**, separate from the public skill repo. Layout: `mocs/<area>/<project>.md` (moc.md), `archivo/AAAA-MM/<tarjetaId>.json` (archived cards with their sources and extracts), `ajustes.json`, `personas.json`, and `personas/<nombre>.md` (one note per person: ficha, projects as `[[wikilinks]]`, facts with sources, the user's notes).
 - When: at most one commit a day plus after important changes (a new project, a decision). Message: `Ai-One AAAA-MM-DD`. If push fails, record it in `loop/estado.mensaje` and keep going.
 - Claude Code: use the shell (`git -C <repo> …`). Elsewhere: a GitHub write connector if the user has one; otherwise skip Git and use the export.
 - Attachments: the user chooses where (Drive, OneDrive or Git). Only important documents go to Git; respect GitHub limits (files under 100 MB, repo under 1 GB). The rest stays as a link to its origin with a summary.

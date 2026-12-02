@@ -34,6 +34,7 @@ A **card** groups related points by chat, person or project. A **point** is one 
 | `estatus` | MoC | `{estatus}` or `{siguientePaso}` / `{fechaLimite}` |
 | `evento` | `null` (it goes to the calendar; `cambios.mocId` links the project) | `{titulo, inicio, fin, mocId?}` (needs `crear-eventos`) |
 | `proyecto` / `area` | null | `{nombre, areaId?, objetivo?, fechaLimite?}` |
+| `persona-dato` | `{id: personaId, version}` | `{texto, reemplazaDato?: datoId}` (a fact about a person; never sensitive data, moc.md) |
 | `persona` | `null` (new) or `{id: personaId, version: null}` (merge; people have no version) | `{nombre, ids}` or `{unirCon: personaId}` (merging always needs approval) |
 | `adjunto` | MoC | `{nombre, fuente, guardarEn: ajustes destination}` (0.4 full handling; 0.1 stores the link) |
 | `idea` | MoC | `{texto}` |

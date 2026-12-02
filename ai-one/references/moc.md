@@ -21,7 +21,21 @@ A project with no movement for `ajustes.estancadoDias` (default 7), or an area p
 
 ## People
 
-One card per person with all their identifiers (phone, emails, Slack user). When two seem to be the same person, propose a merge as a point; never merge on your own. In MoCs refer to people by id.
+Each person has a **wiki page** (`personas/{id}`), the people counterpart of a MoC. One per person with all their identifiers (phone, emails, Slack user). When two seem to be the same person, propose a merge as a point; never merge on your own. In MoCs refer to people by id.
+
+What the page shows:
+- **Ficha**: name, role and organization, relationship (work, client, supplier, family, friend…), preferred channel, last contact.
+- **Proyectos**: every MoC that lists them, with their role there (derived from `mocs.personas` and `rolesPersonas`; nothing duplicated).
+- **Entre ustedes**: what you owe them (`miCancha` with their `personaId`) and what they owe you (`canchaOtros`), across all projects, with days waiting.
+- **Datos**: facts Ai-One learned (`datos[]`), each with its source and date: birthday, assistant's name, preferences ("prefiere llamada a correo"), working hours. New facts arrive as `persona-dato` points to approve; the user can edit or delete any.
+- **Notas**: the user's own free text. Ai-One never rewrites it.
+- **Línea de tiempo**: decisions, applied points and delegations that involve them (from `historial` and `decisiones`), newest first.
+
+Rules:
+- **Never record sensitive data** about a person: health, religion, politics, sexuality, finances, legal trouble, or anything the person said in confidence. If a message contains it, the card can mention that there's something to read, not the content.
+- Facts come only from non-excluded sources; excluded people get no page at all.
+- `ultimoContacto` and project links update on their own (no approval); facts and merges always need approval.
+- People pages are private like everything else; mirrors (0.4) never include them.
 
 ## Times and tasks
 
