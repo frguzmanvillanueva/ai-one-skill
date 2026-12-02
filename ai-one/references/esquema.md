@@ -209,7 +209,7 @@ Plus `cola` (over `topePendientes`; the page shows "+N en espera por el tope"), 
 | `siguientePaso`, `fechaLimite`, `actualizado` | the next milestone is not stored: the page takes the first undone `hitos[]` by date |
 | `objetivo` | project goal |
 | `estandar`, `revision` | area: `{texto, fuente: Fuente|null, actual, meta, unidad, periodo, cumplidoEn (ISO of the last "Marcar cumplido")}` · date of the next review |
-| `miCancha[]` | `{id, texto, vence, estado: sin-empezar|en-curso|bloqueado|delegado|hecho, delegadaId, notaHecho, enlaceHecho, bloqueadoPor (free text; who is personaId), pospuestoHasta, personaId (who waits on the user), desde, actualizado, fuentes[], espejoTarea: {gestor, id, estado: espejada|sin-espejar|borrada-fuera, ultimaSync}|null}` |
+| `miCancha[]` | `{id, texto, vence, origen: {tarjetaId, puntoId}|null ("Hacer a mano" from "Lo hago yo"), estado: sin-empezar|en-curso|bloqueado|delegado|hecho, delegadaId, notaHecho, enlaceHecho, bloqueadoPor (free text; who is personaId), pospuestoHasta, personaId (who waits on the user), desde, actualizado, fuentes[], espejoTarea: {gestor, id, estado: espejada|sin-espejar|borrada-fuera, ultimaSync}|null}` |
 | `canchaOtros[]` | `{id, personaId, que, desde, recordatorio (ISO of the last reminder sent; the next is due `diasRecordatorio` days later), estado: esperando|recibido}` |
 | `hitos[]` | `{id, texto, fecha, hecho}` |
 | `decisiones[]` | `{id, fecha, texto, origen: {tarjetaId, puntoId, fuentes[]}|null, instalacion: bool (true for decisions recorded at install, with `origen: null`), extracto, archivo}` |

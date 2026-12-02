@@ -46,12 +46,12 @@ Pick the mode from what the user asked or what the scheduled task's prompt says.
 
 | The user says / the task says | Mode | Read |
 |---|---|---|
-| "Instala Ai-One", "Install Ai-One", first use, no artifact found, or `meta/app.instalacionPaso` is a number | **Install** | [instalacion.md](references/instalacion.md), [permisos.md](references/permisos.md), [esquema.md](references/esquema.md) |
+| "Instala Ai-One", "Install Ai-One", "termina de instalar", first use, no artifact found, or `meta/app.instalacionPaso` is a number | **Install** | [instalacion.md](references/instalacion.md), [permisos.md](references/permisos.md), [esquema.md](references/esquema.md) |
 | "ai-one vuelta" (scheduled), "haz una revisión", "haz una vuelta", "aplica lo aprobado", "run a review", "apply what I approved" | **Round** | [loop.md](references/loop.md); then [inbox.md](references/inbox.md), [moc.md](references/moc.md), [delegar.md](references/delegar.md) only if there is work |
 | "ai-one vigía" (scheduled) | **Watcher** | [loop.md](references/loop.md) "The watcher" only |
 | "revisa permisos", "ya lo arreglé", "agrega una cuenta", "deja de usar una cuenta", "check permissions", "I fixed it", "add an account", "stop using an account", a new environment | **Permissions** | [permisos.md](references/permisos.md) |
 | Anything else about the inbox, projects, people, the outbox or delegations | **Chat** | below; then the reference for the topic |
-| "actualiza", a new version, "desinstala", "restaura mi página desde un respaldo", "cambia la plantilla de mi página", "revisa mi página", "update", "uninstall", "restore my page from a backup", "change my page template", "check my page", backups, space, privacy | **Operation** | [operacion.md](references/operacion.md) |
+| "actualiza", a new version, "desinstala", "restaura mi página desde un respaldo", "cambia la plantilla de mi página", "revisa mi página", "configura mi respaldo", "desinstala Ai-One", "ya subí la versión nueva", "cambia dónde corre la revisión", "restaura el proyecto X", "update", "uninstall", "restore my page from a backup", "change my page template", "check my page", backups, space, privacy | **Operation** | [operacion.md](references/operacion.md) |
 | Rules, writing style, "¿está sirviendo?" | **Learning** | [aprendizaje.md](references/aprendizaje.md) |
 
 Every mode that touches data starts with the version gate and a quick re-check of the permissions it will use (not the full install test), and ends by writing what happened to `loop/estado` or `vueltas`.
