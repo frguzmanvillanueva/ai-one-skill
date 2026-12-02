@@ -26,15 +26,15 @@ Status: **pending** — the templates come from the prototype session.
 - **Every value from the db is set with `textContent`** (it's third-party data). Never `innerHTML` with db values; build links only from `enlace` fields that start with `https://`.
 - Signature **"por frguzman"** next to the title and in Ajustes (fixed text in the HTML).
 - The page never sends mail, chat or push: only a skill run can. It shows the band, the bell and a count in the page title.
-- Every write goes through one `guardar()` layer (esquema.md section 1: lease, re-read, only touched fields, `version + 1`) and follows "the user wins" (section 13). The page has no `if_version`.
+- Every write goes through one `guardar()` layer (esquema.md section 1: 1-second lease that expires on its own, re-read, only touched fields as nested objects, `version + 1`) and follows "the user wins" (section 13). The page has no `if_version`.
 - Light and dark theme from `prefers-color-scheme` **and** a `data-theme` attribute on `<html>` if present.
 
 ## 2. Owner guard
 
 - On load, ask the `user` capability: `isOwner()` and `canEdit()`. If `meta/app.duenoId` is empty and the owner is here during install, write `user.id()` there (a record; the guard never compares ids).
-- **Owner, or someone with edit access** (`canEdit()`): the full page. An editor sees a small line "Estás usando la página de <nombre>"; their decisions carry `porId`. Their visit goes to `meta/visitas` with `puedeEditar: true`.
-- **Anyone else**: show no data at all, only "Esta página es personal de <nombre>. Si buscas el estatus de un proyecto, pídele su enlace de estatus." Append the visit to `meta/visitas` (`puedeEditar: false`, sets `ultimaSinEdicion`).
-- **Owner**: if `meta/visitas.ultimaSinEdicion > vistoPorDuenoEn` (`Date.parse`), a red alert "Tu artefacto personal está compartido", naming who (`user.profiles`), with the steps to stop sharing and "Ya lo dejé de compartir". Ajustes lists who else used the page with edit access.
+- **Owner, or someone with edit access** (`canEdit()`): the full page. An editor sees a small line "Estás usando la página de <nombre>"; their decisions carry `porId`. Their visit goes to `visitas/{viewerId}` with `puedeEditar: true`.
+- **Anyone else**: show no data at all, only "Esta página es personal de <nombre>. Si buscas el estatus de un proyecto, pídele su enlace de estatus." `set` their own `visitas/{viewerId}` (`puedeEditar: false`); if the write is refused (a view-only visitor), do nothing else.
+- **Owner**: if any `visitas` document with `puedeEditar: false` has `ultima > meta/app.visitasVistasEn` (`Date.parse`), a red alert "Tu artefacto personal está compartido", naming who (`user.profiles`), with the steps to stop sharing and "Ya lo dejé de compartir". Ajustes lists who else used the page with edit access, and says "Si compartes la página solo para ver, no me entero".
 - **Viewer unknown** (the capability can't tell): don't block.
 - A fixed line from install onward, in the footer and in Ajustes: "Este artefacto es personal: no lo compartas. Quien tenga acceso puede leer lo que guarda." Never say the data is "protected".
 
@@ -134,5 +134,5 @@ Internal names never appear. Use: "Proyectos y áreas" (MoCs), "revisión" / "re
 Always through `guardar()`: lease, re-read, only the touched fields, `version + 1`; if what the user touched changed underneath, keep their input on screen and say "Cambió mientras decidías". New ids: `<prefix>-f-AAAAMMDD-<random>`.
 - Cards: one point at a time in `puntos.{id}`, plus the recomputed card `estado` (esquema.md precedence; never `cola`, that's the skill's). Point `decision`, `porId`, `estado` (`aprobada`, `descartada`, `nueva` on "Deshacer aprobación"), `decididaEn`, `nota`, `motivo`, `texto`/`cambios` + `editadoPorUsuario`, `destinoElegido`, `borradorVisto`, `marcadoImportante`, extra points with `origen: usuario`, card `motivoDescarte`.
 - MoCs and people: manual edits, Mi cancha changes, focus, mirror settings, merges requested — each with a `historial` entry `autor: usuario`.
-- `historial` undo of db-only changes, `deshacerPedido`; `reglas` by the user; `estilo/guia` edits and reverts; `delegadas` (new, priority, note, cancel); `colaSalida` (new from the composer, edit, cancel, "Ya lo envié yo", "Sí, salió", "Reenviar", "Reactivar"); `ajustes/general`; `permisos.reprobar`; `loop/solicitud`; `loop/estado.liberarPedido`; `avisos.visto`; `meta/app.duenoId` (once) and `ultimaVisitaDueno`; `meta/visitas`; `meta/desinstalar`; `revisiones`; `data/users/{viewerId}/ui`.
+- `historial` undo of db-only changes, `deshacerPedido`; `reglas` by the user; `estilo/guia` edits and reverts; `delegadas` (new, priority, note, cancel); `colaSalida` (new from the composer, edit, cancel, "Ya lo envié yo", "Sí, salió", "Reenviar", "Reactivar"); `ajustes/general`; `permisos.reprobar`; `loop/solicitud`; `loop/estado.liberarPedido`; `avisos.visto`; `meta/app.duenoId` (once), `ultimaVisitaDueno` and `visitasVistasEn`; `visitas/{viewerId}` (the visitor's own); `meta/desinstalar`; `revisiones`; `data/users/{viewerId}/ui`.
 - Never: `marcas`, `vueltas`, `permisos` states, `loop/estado` beyond `liberarPedido`, `loop/vigia`, or anything outside the artifact.

@@ -14,7 +14,7 @@
 The artifact is not a backup. Ajustes shows a fixed "Sin respaldo" state (not dismissable) while `ajustes.respaldo.tipo` is `ninguno`.
 
 **What a backup holds** (Git and ZIP alike):
-- `datos/<coleccion>.json`: every document of every collection, with its id — this is what a full restore uses. Exclude `data/users/*` (per-viewer UI) and `meta/visitas`.
+- `datos/<coleccion>.json`: every document of every collection, with its id — this is what a full restore uses. Exclude `data/users/*` (per-viewer UI) and `visitas`.
 - The readable copy: `mocs/<area>/<project>.md` (moc.md section 8), `personas/<nombre>.md` (ficha, projects as `[[wikilinks]]`, facts with sources, the user's notes), `ajustes.json`, `estilo.md`.
 - `archivo/AAAA-MM/…`: archived cards, history and projects (section 2).
 - `version.json`: `{versionEsquema, versionSkill, fecha}`.
