@@ -54,7 +54,7 @@ Present on every screen. Desktop: bar at the top; phone: five icons with labels 
 
 ## 4. Hoy (home)
 
-The landing page. On top, the focus of the week. Four blocks with their count and first 3 rows: **Por aprobar** (priority 3 first), **En tu cancha** (pending items of the focus projects), **Esperando a otros** (with days), **Por salir** (outbox with time). Below: **Lo último que hice** (the last 5 applied actions, `aplicadaSola` ones included, each with undo).
+The landing page. On top, the focus of the week. Four blocks with their count and first 3 rows: **Por aprobar** (priority 3 first), **En tu cancha** (pending items of the focus projects), **Esperando a otros** (with days), **Por salir** (outbox with time). Below: **Lo último que hice** (may be folded behind one link; open, the last 5 applied actions, `aplicadaSola` ones included, each with undo).
 
 States: first day ("tu primera revisión es a las HH:MM" + the tour); all clear ("nada te espera" + next review); back after days (`ultimaVisitaDueno` older than `diasSinAbrirParaResumen`: offer the summary of what happened); manual mode (the phrase to ask for a round); loading (skeleton); read error (section 10). Coming from a notice with cards to approve → open Bandeja directly. Each owner visit writes `meta/app.ultimaVisitaDueno`.
 

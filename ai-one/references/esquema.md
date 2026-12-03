@@ -237,8 +237,8 @@ The page's Mi cancha tab is computed from `miCancha` and `canchaOtros` across al
 | `error`, `archivoEnlace` | why an undo failed · where an archived entry went in the backup |
 | `tarjetaId`, `puntoId`, `mocId`, `personaId`, `reglaId`, `salidaId` | what it touched or came from |
 | `fuentes[]` | pointers |
-| `estadoAnterior` | always a list `[{campo, id, antes}]`: `id: null` for a scalar field with its exact previous value; for array items the item's id and the whole previous item, `null` if it was added. Only what was touched |
-| `deshacible` | false for things already sent or published |
+| `estadoAnterior` | always a list `[{campo, id, antes}]`: `id: null` for a scalar field with its exact previous value; for array items the item's id and the whole previous item, `null` if it was added. Only what was touched. Optional `despues` (e.g. `{estado, decididaEn}`): the value written, so undo can tell whether the item changed again since (then undo says so instead of overwriting) |
+| `deshacible` | false for things already sent or published, and for point changes that created something living elsewhere (`en-salida`, `delegada`, `a-mano`): those are undone where they live (Colas, Mi cancha) |
 | `estado` | `aplicado` · `revertido` · `deshacer-fallido` (with `error`) · `archivado` (moved to the backup; `archivoEnlace`) |
 | `deshacerPedido` | true asks the skill to revert what was mirrored outside |
 | `aplicadaSola` | true when the point applied without approval under `ordenar-solo` (Hoy's "Lo último que hice") |
