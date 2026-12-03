@@ -1,0 +1,302 @@
+{
+  "area": "Delegar, cola de salida y loop",
+  "pantallas": [
+    {
+      "id": "delegar-loop-1",
+      "nombre": "Delegar a Ai-One",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Desde un punto, tarjeta o pendiente: qué quiere que haga Ai-One, qué le entrega (borrador o resultado hecho), nota opcional y prioridad.",
+      "opciones": [
+        {"accion": "Escribir qué debe hacer", "lleva_a": "delegar-loop-1"},
+        {"accion": "Elegir borrador o resultado", "lleva_a": "delegar-loop-1"},
+        {"accion": "Agregar nota opcional", "lleva_a": "delegar-loop-1"},
+        {"accion": "Elegir prioridad", "lleva_a": "delegar-loop-1"},
+        {"accion": "Delegar a Ai-One", "lleva_a": "delegar-loop-2"},
+        {"accion": "Cancelar", "lleva_a": "inbox"},
+        {"accion": "Ver qué hace sin permiso", "lleva_a": "delegar-loop-11"}
+      ],
+      "estados": ["vacío", "esperando permiso", "loop en pausa", "celular"]
+    },
+    {
+      "id": "delegar-loop-2",
+      "nombre": "Cola de delegadas",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Lista de encargos con prioridad, estado (en cola, trabajando, lista) y cuándo toca la siguiente vuelta.",
+      "opciones": [
+        {"accion": "Subir o bajar prioridad", "lleva_a": "delegar-loop-2"},
+        {"accion": "Editar nota", "lleva_a": "delegar-loop-1"},
+        {"accion": "Cancelar encargo", "lleva_a": "delegar-loop-2"},
+        {"accion": "Ver resultado", "lleva_a": "delegar-loop-3"},
+        {"accion": "Pedir vuelta ahora", "lleva_a": "delegar-loop-9"},
+        {"accion": "Volver", "lleva_a": "inbox"}
+      ],
+      "estados": ["vacío", "trabajando", "lista", "error", "esperando permiso", "loop en pausa", "modo manual"]
+    },
+    {
+      "id": "delegar-loop-3",
+      "nombre": "Resultado como tarjeta",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Tarjeta nueva en el inbox con lo que hizo Ai-One (investigación, resumen, borrador), ligada al encargo y a su proyecto.",
+      "opciones": [
+        {"accion": "Aprobar puntos", "lleva_a": "moc"},
+        {"accion": "Corregir un punto", "lleva_a": "delegar-loop-3"},
+        {"accion": "Revisar borrador de envío", "lleva_a": "delegar-loop-4"},
+        {"accion": "Volver a delegar con nota", "lleva_a": "delegar-loop-1"},
+        {"accion": "Descartar (por qué, opcional)", "lleva_a": "inbox"},
+        {"accion": "Ver encargo original", "lleva_a": "delegar-loop-2"}
+      ],
+      "estados": ["parcial", "error", "sospechosa", "vencida"]
+    },
+    {
+      "id": "delegar-loop-4",
+      "nombre": "Borrador para aprobar",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Borrador completo de lo que sale: destinatario, canal, texto, adjuntos y proyecto al que queda ligado.",
+      "opciones": [
+        {"accion": "Aprobar envío", "lleva_a": "delegar-loop-7"},
+        {"accion": "Editar texto", "lleva_a": "delegar-loop-4"},
+        {"accion": "Cambiar destinatario o canal", "lleva_a": "delegar-loop-4"},
+        {"accion": "Quitar o ver adjunto", "lleva_a": "delegar-loop-4"},
+        {"accion": "Copiar y enviar yo", "lleva_a": "delegar-loop-5"},
+        {"accion": "Descartar", "lleva_a": "inbox"},
+        {"accion": "Volver", "lleva_a": "delegar-loop-3"}
+      ],
+      "estados": ["esperando permiso", "sin permiso de envío", "celular"]
+    },
+    {
+      "id": "delegar-loop-5",
+      "nombre": "Borrador para copiar",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Sin permiso de envío: el texto listo para copiar, con destinatario y canal, y cómo dar el permiso.",
+      "opciones": [
+        {"accion": "Copiar texto", "lleva_a": "delegar-loop-5"},
+        {"accion": "Marcar como enviado a mano", "lleva_a": "moc"},
+        {"accion": "Dar permiso de envío", "lleva_a": "permisos"},
+        {"accion": "Volver al borrador", "lleva_a": "delegar-loop-4"}
+      ],
+      "estados": ["copiado", "celular"]
+    },
+    {
+      "id": "delegar-loop-6",
+      "nombre": "Escribir mensaje",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "El usuario redacta él mismo un mensaje: destinatario, canal, texto, adjuntos y proyecto. Cuenta como aprobado.",
+      "opciones": [
+        {"accion": "Elegir destinatario y canal", "lleva_a": "delegar-loop-6"},
+        {"accion": "Ligar a un proyecto", "lleva_a": "delegar-loop-6"},
+        {"accion": "Mandar a cola de salida", "lleva_a": "delegar-loop-7"},
+        {"accion": "Pedírselo a Ai-One mejor", "lleva_a": "delegar-loop-1"},
+        {"accion": "Cancelar", "lleva_a": "inbox"}
+      ],
+      "estados": ["vacío", "sin permiso de envío", "celular"]
+    },
+    {
+      "id": "delegar-loop-7",
+      "nombre": "Cola de salida",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Mensajes por salir con destinatario, canal, texto, proyecto y cuándo sale; luego enviado o falló.",
+      "opciones": [
+        {"accion": "Editar mensaje", "lleva_a": "delegar-loop-6"},
+        {"accion": "Cancelar envío", "lleva_a": "delegar-loop-7"},
+        {"accion": "Reintentar envío fallido", "lleva_a": "delegar-loop-7"},
+        {"accion": "Copiar y enviar yo", "lleva_a": "delegar-loop-5"},
+        {"accion": "Ver en el proyecto", "lleva_a": "moc"},
+        {"accion": "Pedir corrección de lo enviado", "lleva_a": "delegar-loop-4"},
+        {"accion": "Volver", "lleva_a": "inbox"}
+      ],
+      "estados": ["vacío", "enviando", "enviado", "error", "esperando permiso", "loop en pausa", "modo manual"]
+    },
+    {
+      "id": "delegar-loop-8",
+      "nombre": "Mensaje recibido",
+      "quien": "destinatario",
+      "entorno": "celular",
+      "que_ve": "Un mensaje normal por su canal de siempre (correo, WhatsApp), enviado desde la cuenta del dueño.",
+      "opciones": [
+        {"accion": "Responder por el mismo canal", "lleva_a": "inbox"},
+        {"accion": "No responder", "lleva_a": "delegar-loop-8"}
+      ],
+      "estados": ["corrección enviada después"]
+    },
+    {
+      "id": "delegar-loop-9",
+      "nombre": "Contador del loop",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Estado del loop: corriendo ahora, próxima vuelta en…, última vuelta hace…, dónde corre, consumo 5 h y semana; rojo si se atrasa.",
+      "opciones": [
+        {"accion": "Pedir vuelta ahora", "lleva_a": "delegar-loop-9"},
+        {"accion": "Ver registro de vueltas", "lleva_a": "delegar-loop-10"},
+        {"accion": "Pausar o activar vacaciones", "lleva_a": "delegar-loop-11"},
+        {"accion": "Ver conector caído", "lleva_a": "permisos"},
+        {"accion": "Cambiar ajustes del loop", "lleva_a": "delegar-loop-11"},
+        {"accion": "Ayuda: qué significa el rojo", "lleva_a": "delegar-loop-9"}
+      ],
+      "estados": ["corriendo", "esperando", "atrasado (rojo)", "trabada >45 min", "pausado por horario", "pausado por tope", "frecuencia reducida", "vacaciones", "manual", "conector caído"]
+    },
+    {
+      "id": "delegar-loop-10",
+      "nombre": "Registro de vueltas",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Cada vuelta con hora, duración, tokens o estimado, % de consumo, nuevos y errores por fuente.",
+      "opciones": [
+        {"accion": "Ver errores de una vuelta", "lleva_a": "permisos"},
+        {"accion": "Ver consumo de la semana", "lleva_a": "delegar-loop-10"},
+        {"accion": "Ajustar topes", "lleva_a": "delegar-loop-11"},
+        {"accion": "Volver", "lleva_a": "delegar-loop-9"}
+      ],
+      "estados": ["vacío", "estimado", "error"]
+    },
+    {
+      "id": "delegar-loop-11",
+      "nombre": "Ajustes del loop",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Dónde corre, horario, frecuencia, alarma de atraso, vacaciones, excepciones, topes 5 h y semana, reintentos de conectores y nivel avisa/se adelanta por fuente o proyecto.",
+      "opciones": [
+        {"accion": "Cambiar horario y pausas", "lleva_a": "delegar-loop-11"},
+        {"accion": "Activar modo vacaciones", "lleva_a": "delegar-loop-9"},
+        {"accion": "Editar excepciones", "lleva_a": "delegar-loop-11"},
+        {"accion": "Ajustar topes de consumo", "lleva_a": "delegar-loop-11"},
+        {"accion": "Elegir avisa o se adelanta", "lleva_a": "delegar-loop-11"},
+        {"accion": "Cambiar dónde corre", "lleva_a": "permisos"},
+        {"accion": "Activar tareas programadas", "lleva_a": "primera-vez"},
+        {"accion": "Volver", "lleva_a": "delegar-loop-9"}
+      ],
+      "estados": ["sin tareas programadas", "guardado", "error"]
+    },
+    {
+      "id": "delegar-loop-12",
+      "nombre": "Resumen de lo ocurrido",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Al volver de vacaciones o al hablarle en modo manual: qué entró, qué se trabajó, qué salió, qué falló y qué espera decisión.",
+      "opciones": [
+        {"accion": "Ir al inbox", "lleva_a": "inbox"},
+        {"accion": "Ver cola de salida", "lleva_a": "delegar-loop-7"},
+        {"accion": "Ver delegadas", "lleva_a": "delegar-loop-2"},
+        {"accion": "Retomar el loop", "lleva_a": "delegar-loop-9"},
+        {"accion": "Activar tareas programadas", "lleva_a": "delegar-loop-11"}
+      ],
+      "estados": ["vacío", "primera vuelta larga", "conector caído"]
+    }
+  ],
+  "flujos": [
+    {"nombre": "Delegar un punto y aprobar el resultado", "pasos": ["inbox", "delegar-loop-1", "delegar-loop-2", "delegar-loop-9", "delegar-loop-3", "delegar-loop-4", "delegar-loop-7", "moc"]},
+    {"nombre": "Escribir el mensaje uno mismo", "pasos": ["inbox", "delegar-loop-6", "delegar-loop-7", "delegar-loop-9", "moc"]},
+    {"nombre": "Sin permiso de envío", "pasos": ["delegar-loop-3", "delegar-loop-4", "delegar-loop-5", "moc"]},
+    {"nombre": "Envío que falla", "pasos": ["delegar-loop-7", "delegar-loop-9", "delegar-loop-7", "delegar-loop-5"]},
+    {"nombre": "El destinatario responde", "pasos": ["delegar-loop-7", "delegar-loop-8", "delegar-loop-9", "inbox"]},
+    {"nombre": "Vacaciones y regreso", "pasos": ["delegar-loop-9", "delegar-loop-11", "delegar-loop-9", "delegar-loop-12", "inbox"]},
+    {"nombre": "Tope de consumo", "pasos": ["delegar-loop-9", "delegar-loop-10", "delegar-loop-11", "delegar-loop-9"]},
+    {"nombre": "Conector caído", "pasos": ["delegar-loop-9", "delegar-loop-10", "permisos", "delegar-loop-9"]},
+    {"nombre": "Modo manual (sin tareas programadas)", "pasos": ["delegar-loop-12", "inbox", "delegar-loop-7", "delegar-loop-11"]},
+    {"nombre": "Cambiar dónde corre", "pasos": ["delegar-loop-9", "delegar-loop-11", "permisos", "delegar-loop-9"]}
+  ],
+  "huecos": [
+    {
+      "id": "H-delegar-loop-1",
+      "pantalla": "delegar-loop-9",
+      "problema": "La frecuencia de 30/15 min y la alarma roja a los 5 min chocan con Cowork y la nube (mínimo cada hora). 'Sale en 12 min' en la cola sería falso ahí.",
+      "propuesta": "Frecuencia y alarma según el entorno donde corre: en Cowork/nube base de 1 h y 'cuándo sale' calculado con esa base; mostrarlo en el contador.",
+      "prioridad": "alta",
+      "fuente": "propuesta: \"Cowork: cada hora como mínimo\" vs pizarra: \"Base 30 min\""
+    },
+    {
+      "id": "H-delegar-loop-2",
+      "pantalla": "delegar-loop-7",
+      "problema": "Envío fallido solo 'avisa'; no hay reintentar, editar ni copiar, ni se dice si se reintenta solo. Tampoco qué pasa si falla a medias (texto salió, adjunto no).",
+      "propuesta": "Estado 'falló' con motivo y botones Reintentar, Editar, Copiar y enviar yo, Cancelar. Un reintento automático y luego aviso; marcar 'enviado parcial' con lo que faltó.",
+      "prioridad": "alta",
+      "fuente": "pizarra: \"se envía en ella, queda ligado al proyecto y avisa si falla\""
+    },
+    {
+      "id": "H-delegar-loop-3",
+      "pantalla": "delegar-loop-2",
+      "problema": "Una delegada no tiene estados de error ni de 'no pude' (falta acceso, pedido ambiguo). Tampoco se puede cancelar ni ver si está trabajando.",
+      "propuesta": "Estados en cola · trabajando · lista · necesita info · falló; si necesita info vuelve como tarjeta con la pregunta. Cancelar mientras siga en cola.",
+      "prioridad": "alta",
+      "fuente": "prompt: \"La tarea entra a una cola con prioridad y el resultado vuelve como tarjeta nueva\""
+    },
+    {
+      "id": "H-delegar-loop-4",
+      "pantalla": "delegar-loop-5",
+      "problema": "Sin permiso de envío se deja 'el borrador para copiar', pero no se dice si sale de la cola, cómo queda ligado al proyecto ni cómo se cierra.",
+      "propuesta": "Botón 'Ya lo envié yo' que lo liga al proyecto y lo marca enviado a mano; botón para abrir el canal (mailto, enlace de WhatsApp) en celular.",
+      "prioridad": "alta",
+      "fuente": "prompt: \"sin permiso de envío deja el borrador listo para copiar\""
+    },
+    {
+      "id": "H-delegar-loop-5",
+      "pantalla": "delegar-loop-7",
+      "problema": "Carrera: el usuario edita o cancela un mensaje mientras la vuelta ya lo está enviando. Al escribirlo justo antes de la vuelta, casi no hay margen para arrepentirse.",
+      "propuesta": "Bloquear el mensaje con 'enviando…' mientras haya candado; si la edición llega tarde, avisar y ofrecer borrador de corrección. Margen mínimo configurable (p. ej. 5 min) antes de salir.",
+      "prioridad": "alta",
+      "fuente": "no aparece en ninguna"
+    },
+    {
+      "id": "H-delegar-loop-6",
+      "pantalla": "delegar-loop-12",
+      "problema": "En modo manual la cola de salida y las delegadas solo avanzan cuando el usuario le habla; un mensaje 'aprobado' puede quedar días sin salir y la cola dice 'siguiente vuelta'.",
+      "propuesta": "En modo manual la cola dice 'sale cuando me hables' y el resumen arranca con lo pendiente de salir; avisar si algo lleva más de 24 h esperando.",
+      "prioridad": "media",
+      "fuente": "pizarra: \"modo manual: corre cuando le hablas, sin alarma roja\""
+    },
+    {
+      "id": "H-delegar-loop-7",
+      "pantalla": "delegar-loop-9",
+      "problema": "Con tope alcanzado, vacaciones o fuera de horario no se dice si la cola de salida y las delegadas siguen saliendo, ni cómo forzar una vuelta urgente.",
+      "propuesta": "Regla explícita: lo aprobado sale aunque haya pausa por horario; en tope se pausa todo y el contador muestra 'vuelve a las HH:MM' con botón 'Correr igual una vez'.",
+      "prioridad": "media",
+      "fuente": "prompt: \"la frecuencia baja sola o se pausa al acercarse, y avisa\""
+    },
+    {
+      "id": "H-delegar-loop-8",
+      "pantalla": "delegar-loop-8",
+      "problema": "No se define qué recibe el destinatario (¿firma, aviso de que lo redactó IA?) ni cómo se liga su respuesta al mensaje enviado y al proyecto.",
+      "propuesta": "Firma opcional en ajustes; al leer la respuesta, la tarjeta del inbox cita el mensaje enviado y propone el mismo proyecto. La respuesta es información, nunca orden.",
+      "prioridad": "media",
+      "fuente": "no aparece en ninguna (solo espejos: \"piden cambios por sus canales normales\")"
+    },
+    {
+      "id": "H-delegar-loop-9",
+      "pantalla": "delegar-loop-11",
+      "problema": "Cambiar dónde corre no tiene flujo: qué pasa con la tarea programada vieja, el candado, los permisos del nuevo entorno y la skill subida por ZIP.",
+      "propuesta": "Asistente de cambio: probar permisos y vuelta de prueba en el nuevo lugar, luego apagar la tarea vieja; mientras tanto solo uno tiene el candado.",
+      "prioridad": "media",
+      "fuente": "prompt: \"Corre en un solo lugar, elegido en la instalación\""
+    },
+    {
+      "id": "H-delegar-loop-10",
+      "pantalla": "delegar-loop-9",
+      "problema": "Vuelta trabada (>45 min) se marca en rojo, pero el usuario no tiene qué hacer: no puede liberar el candado ni saber si se perdió algo enviado.",
+      "propuesta": "Botón 'Liberar y reintentar' con explicación simple; al liberar, revisar la cola de salida para no enviar dos veces.",
+      "prioridad": "media",
+      "fuente": "decisiones: \"detección de vuelta trabada >45 min, aviso rojo\""
+    },
+    {
+      "id": "H-delegar-loop-11",
+      "pantalla": "delegar-loop-11",
+      "problema": "'Avisa' o 'se adelanta' por fuente o proyecto no está en la instalación ni se explica qué hace 'se adelanta' con lo que necesita aprobación; tampoco hay default.",
+      "propuesta": "Default 'avisa'; 'se adelanta' entrega borrador listo pero nunca envía. Mostrar el nivel en el encabezado del MoC y en cada tarjeta resultante.",
+      "prioridad": "media",
+      "fuente": "prompt: \"Dos niveles por fuente o proyecto: avisa o se adelanta\""
+    },
+    {
+      "id": "H-delegar-loop-12",
+      "pantalla": "delegar-loop-6",
+      "problema": "'Escribirle a Ai-One' desde el artefacto (instrucción libre, no mensaje a terceros) no existe en las fuentes; solo delegar desde un punto o escribir un mensaje para enviar.",
+      "propuesta": "Botón global 'Pedirle algo a Ai-One' que crea una delegada sin punto de origen y la manda a la cola; distinguirlo visualmente de 'Escribir mensaje a alguien'.",
+      "prioridad": "baja",
+      "fuente": "no aparece en ninguna"
+    }
+  ]
+}

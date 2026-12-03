@@ -1,0 +1,36 @@
+{
+ "completo": true,
+ "veredicto": "Completo. La ronda 3 quedó aplicada entera (4 correcciones, 4 enlaces, 15 flujos reescritos, 1 borrado) y la comprobación se confirma: 69 pantallas, ningún destino roto, ningún hueco colgado y los 78 huecos altos y medios tienen propuesta concreta. Los 13 recorridos globales se terminan de punta a punta; los únicos pasos sin botón son los que da el sistema, el cambio de persona o la regla de regreso, y solo quedan dos detalles bajos que no impiden cerrar.",
+ "nuevas_pantallas": [],
+ "nuevos_huecos": [
+  {
+   "id": "H-adv4-1",
+   "pantalla": "global-10",
+   "prioridad": "baja",
+   "problema": "Dos recorridos globales terminan un paso antes de su cierre real. «Mover la revisión automática» pasa de probar permisos (instalacion-2) directo al contador, sin volver al asistente para crear la tarea y apagar la vieja. «Salir» acaba en exportar (ajustes-6) y no en la lista de salida terminada.",
+   "propuesta": "Solo cambia la lista de pasos, no las pantallas. «Mover la revisión automática»: delegar-loop-11, delegar-loop-13, instalacion-2, delegar-loop-13, delegar-loop-9. «Salir»: ajustes-1, ajustes-13, ajustes-10, ajustes-6, ajustes-10."
+  }
+ ],
+ "correcciones": [
+  {
+   "hueco_id": "H-adv3-1",
+   "nueva_propuesta": "Regla de regreso, que al construir se escribe en el texto de global-1 junto a la regla de celular: «Volver», «Cerrar», «Cancelar» y el «Seguir» o «Listo» final regresan a la pantalla desde la que se abrió, con lo que el usuario tenía ahí (misma tarjeta, mismo paso del asistente). El destino escrito en el mapa es solo el de respaldo, cuando no hay origen (enlace directo o recarga). Aplica a: instalacion-2, instalacion-10, instalacion-11, inbox-3, inbox-4, inbox-5, inbox-10, mocs-6, delegar-loop-1, delegar-loop-2, delegar-loop-4, delegar-loop-6, delegar-loop-7, global-2 y global-5. En instalacion-2, «Listo: volver a lo que estaba haciendo» regresa al origen (instalacion-11, delegar-loop-13, ajustes-6 o instalacion-10); instalacion-10 es solo su respaldo, por eso el mapa lo apunta ahí. El estado «ya instalada» no pasa por exclusiones. En instalacion-11, tras dar o rechazar el permiso nuevo durante una actualización, «Seguir» regresa a ajustes-8. Las pantallas que se abren desde ajustes-10 muestran arriba «Volver a la lista de salida»."
+  }
+ ],
+ "enlaces_rotos": [],
+ "descartar": [],
+ "notas_resueltas": {
+  "a": "Aceptable: la regla de regreso es un hueco medio con propuesta concreta, igual que el resto de reglas por construir. La corrección solo precisa dónde se escribe y suma instalacion-11.",
+  "b": "Correcto como quedó: instalacion-10 es el destino de respaldo; el regreso real es al origen según H-adv3-1. No es un enlace roto."
+ },
+ "recorridos_globales": {
+  "revisados": 13,
+  "terminan": 13,
+  "pasos_sin_boton_permitidos": [
+   "Día normal en celular: regla de celular y regreso",
+   "Otro entorno: regreso desde instalacion-2",
+   "Otras personas (espejo): cambia la persona y aparece tarjeta",
+   "Otras personas (mensajes): cambia la persona y aparece tarjeta"
+  ]
+ }
+}

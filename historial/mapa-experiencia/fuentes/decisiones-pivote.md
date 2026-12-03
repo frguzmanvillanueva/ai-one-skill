@@ -1,0 +1,8 @@
+# Decisiones tomadas en la sesión "Pivote de Ai-one" (aprobadas por Francisco)
+- Ai-One es una skill general y portátil; repo propio frguzmanvillanueva/ai-one-skill. No depende del dashboard personal de Francisco.
+- El esquema de datos lo define la sesión de la skill; el prototipo se alinea.
+- Reusa del dashboard: loop barato (candado + consultas baratas; detección de vuelta trabada >45 min, aviso rojo), lectura por fuente (marcas por fuente-cuenta; subagente por fuente; en claude.ai se lee una por una), modelo de propuestas como puntos de tarjeta (versión del MoC al proponer; estados conflicto, vencida, con error, revertida, esperando permiso; "parcial" calculado).
+- Rastreo de fuentes: cada fuente = {conector, cuenta, id, enlace, fecha}. decision.origen = {tarjetaId, puntoId, fuentes[]}. Historial lleva puntoId y fuentes. Extracto corto (1–2 líneas citadas) solo para decisiones, nunca de lo excluido. Al archivar en Git (>~3 meses) fuentes y extractos viajan con la tarjeta; el MoC conserva decisión + origen + enlace al archivo. En la copia Markdown, cada decisión muestra su fuente y el extracto como cita.
+- Tour de primera vez: marca tourVisto con versión del tour en el store del artefacto (vuelve a salir si la skill añade algo importante); botón "Ver el tour otra vez" en Ajustes. Va después de "abre su artefacto y ve su primer inbox".
+- Consumo: en Claude Code Desktop se lee el % real; en Cowork y claude.ai es estimación.
+- El mapa de experiencia es independiente de la variante visual del prototipo; incluye carril para otras personas (lector de espejo, destinatario de envíos, usuario no técnico solo con claude.ai).

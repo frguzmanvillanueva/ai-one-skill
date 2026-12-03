@@ -1,0 +1,4746 @@
+{
+ "areas": {
+  "instalacion": {
+   "area": "Instalación, permisos y primera vez",
+   "pantallas": [
+    {
+     "id": "instalacion-1",
+     "nombre": "Bienvenida y entorno",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Claude saluda en su idioma, dice en qué entorno cree estar (Claude Code, Cowork o claude.ai) y qué conectores encontró, y sugiere los que faltan.",
+     "opciones": [
+      {
+       "accion": "Confirmar entorno y seguir",
+       "lleva_a": "instalacion-2"
+      },
+      {
+       "accion": "Corregir el entorno",
+       "lleva_a": "instalacion-1"
+      },
+      {
+       "accion": "Conectar un conector sugerido",
+       "lleva_a": "instalacion-1"
+      },
+      {
+       "accion": "Retomar instalación a medias",
+       "lleva_a": "instalacion-2"
+      },
+      {
+       "accion": "Preguntar qué hace Ai-One",
+       "lleva_a": "instalacion-1"
+      },
+      {
+       "accion": "Cancelar",
+       "lleva_a": "instalacion-1"
+      },
+      {
+       "accion": "Me falta algo para instalar",
+       "lleva_a": "instalacion-13",
+       "corregido": 2
+      }
+     ],
+     "estados": [
+      "entorno dudoso (pregunta)",
+      "sin conectores",
+      "sin tareas programadas (modo manual)",
+      "skill ya instalada en otro entorno"
+     ]
+    },
+    {
+     "id": "instalacion-2",
+     "nombre": "Prueba de permisos",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Lista por conector y cuenta (dos Gmail van separados) en verde, rojo o «no se usará»; cada línea dice para qué sirve, qué pasa si no se da y cómo arreglar el rojo.",
+     "opciones": [
+      {
+       "accion": "Arreglar un rojo (abre enlace)",
+       "lleva_a": "instalacion-2"
+      },
+      {
+       "accion": "Volver a probar",
+       "lleva_a": "instalacion-2"
+      },
+      {
+       "accion": "Rechazar un permiso",
+       "lleva_a": "instalacion-2"
+      },
+      {
+       "accion": "Marcar cuenta como «no se usará»",
+       "lleva_a": "instalacion-2"
+      },
+      {
+       "accion": "Excluir acceso compartido",
+       "lleva_a": "instalacion-3"
+      },
+      {
+       "accion": "Seguir (esencial en verde)",
+       "lleva_a": "instalacion-3"
+      },
+      {
+       "accion": "Ver por qué pide cada permiso",
+       "lleva_a": "instalacion-2"
+      },
+      {
+       "accion": "Volver",
+       "lleva_a": "instalacion-1"
+      },
+      {
+       "accion": "Listo: volver a lo que estaba haciendo",
+       "lleva_a": "instalacion-10",
+       "corregido": 3
+      }
+     ],
+     "estados": [
+      "probando",
+      "todo verde",
+      "rojo esencial (bloquea seguir)",
+      "rojo no esencial (sigue sin esa parte)",
+      "acceso compartido detectado",
+      "límite de uso (temporal)",
+      "vencido",
+      "ya instalada (no pasa por exclusiones)"
+     ]
+    },
+    {
+     "id": "instalacion-3",
+     "nombre": "Qué excluir",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Antes de leer nada, pide personas, cuentas, chats y temas a excluir; muestra marcados los buzones o Drives compartidos detectados.",
+     "opciones": [
+      {
+       "accion": "Agregar exclusión",
+       "lleva_a": "instalacion-3"
+      },
+      {
+       "accion": "Quitar exclusión",
+       "lleva_a": "instalacion-3"
+      },
+      {
+       "accion": "Aceptar exclusión sugerida",
+       "lleva_a": "instalacion-3"
+      },
+      {
+       "accion": "No excluir nada",
+       "lleva_a": "instalacion-4"
+      },
+      {
+       "accion": "Seguir",
+       "lleva_a": "instalacion-4"
+      },
+      {
+       "accion": "Volver",
+       "lleva_a": "instalacion-2"
+      }
+     ],
+     "estados": [
+      "vacío (nada excluido)",
+      "compartido sugerido"
+     ]
+    },
+    {
+     "id": "instalacion-4",
+     "nombre": "Regla de carpetas",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "El patrón que detectó en sus archivos (por cliente, año o proyecto) con ejemplos, para confirmarlo y guardarlo como regla editable.",
+     "opciones": [
+      {
+       "accion": "Confirmar el patrón",
+       "lleva_a": "instalacion-5"
+      },
+      {
+       "accion": "Corregir el patrón",
+       "lleva_a": "instalacion-4"
+      },
+      {
+       "accion": "No tengo un orden",
+       "lleva_a": "instalacion-5"
+      },
+      {
+       "accion": "Saltar",
+       "lleva_a": "instalacion-5"
+      },
+      {
+       "accion": "Volver",
+       "lleva_a": "instalacion-3"
+      }
+     ],
+     "estados": [
+      "sin archivos que revisar",
+      "patrón ambiguo",
+      "esperando permiso (Drive/OneDrive)"
+     ]
+    },
+    {
+     "id": "instalacion-5",
+     "nombre": "Artefacto e historial",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Pide permiso para crear el artefacto personal (prueba escribir y borrar una marca); luego elige historial de 2 semanas, 1 mes o 2 meses y ve el avance del barrido como archivo.",
+     "opciones": [
+      {
+       "accion": "Crear el artefacto",
+       "lleva_a": "instalacion-5"
+      },
+      {
+       "accion": "No crear artefacto",
+       "lleva_a": "instalacion-5"
+      },
+      {
+       "accion": "Elegir 2 semanas / 1 mes / 2 meses",
+       "lleva_a": "instalacion-5"
+      },
+      {
+       "accion": "Ver avance del barrido",
+       "lleva_a": "instalacion-5"
+      },
+      {
+       "accion": "Seguir a la entrevista",
+       "lleva_a": "instalacion-6"
+      },
+      {
+       "accion": "Volver",
+       "lleva_a": "instalacion-4"
+      }
+     ],
+     "estados": [
+      "creando",
+      "error al crear",
+      "esperando permiso (escritura del artefacto)",
+      "barrido en curso",
+      "fuente falló a medias",
+      "barrido terminado"
+     ]
+    },
+    {
+     "id": "instalacion-6",
+     "nombre": "Entrevista con hipótesis",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Hipótesis una a una («Veo mucho movimiento con Ana sobre la mudanza, ¿es un proyecto?») con su fuente; de ahí nacen proyectos, áreas y MoCs.",
+     "opciones": [
+      {
+       "accion": "Sí, es proyecto",
+       "lleva_a": "instalacion-6"
+      },
+      {
+       "accion": "Es un área",
+       "lleva_a": "instalacion-6"
+      },
+      {
+       "accion": "Corregir nombre o área",
+       "lleva_a": "instalacion-6"
+      },
+      {
+       "accion": "No, descartar",
+       "lleva_a": "instalacion-6"
+      },
+      {
+       "accion": "Agregar uno que faltó",
+       "lleva_a": "instalacion-6"
+      },
+      {
+       "accion": "Terminar entrevista",
+       "lleva_a": "instalacion-7"
+      },
+      {
+       "accion": "Volver",
+       "lleva_a": "instalacion-5"
+      }
+     ],
+     "estados": [
+      "sin hipótesis (poco historial)",
+      "muchas hipótesis"
+     ]
+    },
+    {
+     "id": "instalacion-7",
+     "nombre": "Preferencias",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Bloques con valor recomendado: dónde corre el loop (uno solo), horario y pausas, avisos, aprobaciones, topes de consumo, respaldo, gestor de tareas, revisión semanal, espejos y guía de estilo.",
+     "opciones": [
+      {
+       "accion": "Aceptar recomendados",
+       "lleva_a": "instalacion-8"
+      },
+      {
+       "accion": "Cambiar un bloque",
+       "lleva_a": "instalacion-7"
+      },
+      {
+       "accion": "Elegir dónde corre el loop",
+       "lleva_a": "instalacion-8"
+      },
+      {
+       "accion": "Elegir respaldo (Git/descargable)",
+       "lleva_a": "instalacion-7"
+      },
+      {
+       "accion": "Dejar para después",
+       "lleva_a": "instalacion-9"
+      },
+      {
+       "accion": "Volver",
+       "lleva_a": "instalacion-6"
+      }
+     ],
+     "estados": [
+      "sin tareas programadas (loop manual)",
+      "sin Git (aviso una vez)",
+      "sin gestor de tareas"
+     ]
+    },
+    {
+     "id": "instalacion-8",
+     "nombre": "Tarea programada y prueba",
+     "quien": "dueño",
+     "entorno": "claude-code",
+     "que_ve": "Pide marcar conectores como «permitir siempre» (en Claude Code ya preconfigurado), explica el riesgo, crea la tarea y muestra el resultado de la vuelta de prueba corrida dentro de la tarea.",
+     "opciones": [
+      {
+       "accion": "Marcar «permitir siempre»",
+       "lleva_a": "instalacion-8"
+      },
+      {
+       "accion": "Crear tarea y probar",
+       "lleva_a": "instalacion-8"
+      },
+      {
+       "accion": "Ver resultado de la prueba",
+       "lleva_a": "instalacion-8"
+      },
+      {
+       "accion": "Reintentar prueba",
+       "lleva_a": "instalacion-8"
+      },
+      {
+       "accion": "Usar modo manual",
+       "lleva_a": "instalacion-9"
+      },
+      {
+       "accion": "Seguir",
+       "lleva_a": "instalacion-9"
+      },
+      {
+       "accion": "Volver",
+       "lleva_a": "instalacion-7"
+      }
+     ],
+     "estados": [
+      "prueba en curso",
+      "prueba verde",
+      "prueba se quedó esperando aprobación",
+      "esperando permiso",
+      "skill no subida al otro entorno"
+     ]
+    },
+    {
+     "id": "instalacion-9",
+     "nombre": "Primer inbox y tour",
+     "quien": "dueño",
+     "entorno": "claude.ai",
+     "que_ve": "Abre su artefacto: primer inbox solo con lo nuevo, una explicación breve de cómo aprobar y el tour de primera vez.",
+     "opciones": [
+      {
+       "accion": "Seguir el tour",
+       "lleva_a": "global-3",
+       "corregido": 1
+      },
+      {
+       "accion": "Saltar el tour",
+       "lleva_a": "inbox-2",
+       "corregido": 1
+      },
+      {
+       "accion": "Aprobar primera tarjeta",
+       "lleva_a": "inbox-3",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver mis MoCs",
+       "lleva_a": "mocs-1",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver el tour otra vez",
+       "lleva_a": "global-3",
+       "corregido": 1
+      },
+      {
+       "accion": "Guardar el enlace de mi artefacto",
+       "lleva_a": "global-7",
+       "corregido": 2
+      }
+     ],
+     "estados": [
+      "vacío (nada nuevo aún)",
+      "modo manual (sin contador rojo)",
+      "celular"
+     ]
+    },
+    {
+     "id": "instalacion-10",
+     "nombre": "Permisos (día a día)",
+     "quien": "dueño",
+     "entorno": "claude.ai",
+     "que_ve": "Panel en el artefacto con cada conector y cuenta: estado (verde, rojo, vencido, límite de uso, no se usa), última lectura correcta, arreglo y enlace; debajo, el registro de permisos.",
+     "opciones": [
+      {
+       "accion": "Reconectar (enlace)",
+       "lleva_a": "instalacion-10"
+      },
+      {
+       "accion": "Ya lo arreglé",
+       "lleva_a": "instalacion-10"
+      },
+      {
+       "accion": "Ver tarjetas esperando permiso",
+       "lleva_a": "inbox-2",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver registro de permisos",
+       "lleva_a": "instalacion-10"
+      },
+      {
+       "accion": "Dejar de usar un conector",
+       "lleva_a": "instalacion-10"
+      },
+      {
+       "accion": "Agregar cuenta o conector",
+       "lleva_a": "instalacion-2"
+      },
+      {
+       "accion": "Desinstalar",
+       "lleva_a": "ajustes-10",
+       "corregido": 1
+      },
+      {
+       "accion": "Volver",
+       "lleva_a": "ajustes-1",
+       "corregido": 1
+      }
+     ],
+     "estados": [
+      "todo verde",
+      "permiso caído",
+      "vencido",
+      "límite de uso (temporal)",
+      "re-prueba pendiente",
+      "celular"
+     ]
+    },
+    {
+     "id": "instalacion-11",
+     "nombre": "Revisar en nuevo contexto",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Al abrir la skill en otro entorno o tras una versión nueva que usa una herramienta nueva, muestra solo los permisos por probar y qué cambia.",
+     "opciones": [
+      {
+       "accion": "Probar permisos aquí",
+       "lleva_a": "instalacion-2"
+      },
+      {
+       "accion": "Dar el permiso nuevo",
+       "lleva_a": "instalacion-11"
+      },
+      {
+       "accion": "Rechazar y seguir sin eso",
+       "lleva_a": "instalacion-11"
+      },
+      {
+       "accion": "Ver notas de la versión",
+       "lleva_a": "ajustes-7",
+       "corregido": 1
+      },
+      {
+       "accion": "Seguir",
+       "lleva_a": "global-10",
+       "corregido": 1
+      }
+     ],
+     "estados": [
+      "permiso nuevo por probar (tras actualizar)",
+      "loop en otro entorno"
+     ]
+    },
+    {
+     "id": "instalacion-13",
+     "nombre": "Obtener e instalar la skill",
+     "quien": "no-tecnico",
+     "entorno": "navegador y claude.ai",
+     "que_ve": "Página del README (es/en) a la que llega quien recibe la recomendación: qué es en 3 frases, qué necesita (plan de Claude con skills y conectores), y pasos con capturas por entorno: Claude Code (un comando), claude.ai y Cowork (bajar ZIP, subirlo en Ajustes > Skills, activarla) y la frase exacta para empezar: «Instala Ai-One».",
+     "opciones": [
+      {
+       "accion": "Elegir mi entorno",
+       "lleva_a": "instalacion-13"
+      },
+      {
+       "accion": "Bajar el ZIP",
+       "lleva_a": "instalacion-13"
+      },
+      {
+       "accion": "Ya la subí: empezar",
+       "lleva_a": "instalacion-1"
+      },
+      {
+       "accion": "No me aparece la skill",
+       "lleva_a": "instalacion-13"
+      },
+      {
+       "accion": "Ver qué permisos pedirá",
+       "lleva_a": "instalacion-13"
+      }
+     ],
+     "estados": [
+      "ZIP rechazado (nombre o tamaño)",
+      "skill subida pero apagada",
+      "plan sin skills o sin ejecución de código (dice que no se puede y por qué)",
+      "en celular (subir el ZIP se hace desde la compu)",
+      "ya instalada (lleva a actualizar)"
+     ],
+     "nuevo": 1
+    }
+   ],
+   "flujos": [
+    {
+     "nombre": "Primera vez (técnico, Claude Code)",
+     "pasos": [
+      "instalacion-1",
+      "instalacion-2",
+      "instalacion-3",
+      "instalacion-4",
+      "instalacion-5",
+      "instalacion-6",
+      "instalacion-7",
+      "instalacion-8",
+      "instalacion-9",
+      "inbox-2"
+     ]
+    },
+    {
+     "nombre": "Primera vez (no técnico, solo claude.ai)",
+     "pasos": [
+      "instalacion-1",
+      "instalacion-2",
+      "instalacion-3",
+      "instalacion-4",
+      "instalacion-5",
+      "instalacion-6",
+      "instalacion-7",
+      "instalacion-9",
+      "inbox-2"
+     ],
+     "corregido": 3
+    },
+    {
+     "nombre": "Rechaza un permiso no esencial",
+     "pasos": [
+      "instalacion-2",
+      "instalacion-2",
+      "instalacion-3"
+     ],
+     "corregido": 3
+    },
+    {
+     "nombre": "Permiso vence en el día a día",
+     "pasos": [
+      "inbox-2",
+      "instalacion-10",
+      "instalacion-10",
+      "inbox-2"
+     ]
+    },
+    {
+     "nombre": "Abre en otro entorno o llega versión nueva",
+     "pasos": [
+      "instalacion-11",
+      "instalacion-2",
+      "instalacion-11",
+      "global-10"
+     ],
+     "corregido": 3
+    }
+   ],
+   "huecos": [
+    {
+     "id": "H-instalacion-1",
+     "pantalla": "instalacion-8",
+     "problema": "La vuelta de prueba dentro de la tarea no existe documentada; no se define qué ve el usuario mientras espera ni qué pasa si nunca termina o se queda esperando aprobación.",
+     "propuesta": "Si la skill puede lanzar la tarea, lanza «Ejecutar ahora»; si no, pide al usuario tocar «Ejecutar ahora» y le muestra dónde. La corrida escribe su resultado en vueltas/{id}; el chat lo espera hasta 10 min con «probando en la tarea…». Resultado: verde, o qué conector pidió aprobación y cómo marcarlo «permitir siempre», con «Reintentar» y «Usar modo manual».",
+     "prioridad": "alta",
+     "fuente": "propuesta: «No existe \"vuelta de prueba dentro de la tarea\" documentada»",
+     "historial": [
+      {
+       "ronda": 1,
+       "antes": "Lanzar «Ejecutar ahora», mostrar «probando en la tarea…» con límite de espera, y dar resultado claro: verde, o qué conector pidió aprobación y cómo arreglarlo."
+      }
+     ],
+     "corregido": 1
+    },
+    {
+     "id": "H-instalacion-2",
+     "pantalla": "instalacion-8",
+     "problema": "En Cowork «permitir siempre» podría no persistir y en claude.ai no se puede preconfigurar; el loop puede quedarse colgado aunque la instalación haya dado verde.",
+     "propuesta": "Repetir la prueba en la primera vuelta real y, si se atora, poner el contador en rojo con el conector culpable y el arreglo, no solo «atrasado».",
+     "prioridad": "alta",
+     "fuente": "propuesta: «reportes (sin confirmar) de que \"permitir siempre\" no persiste»"
+    },
+    {
+     "id": "H-instalacion-3",
+     "pantalla": "instalacion-1",
+     "problema": "No hay cómo retomar una instalación interrumpida (cerró el chat en la entrevista o falló el barrido a medias); al volver a invocar no se sabe si empieza de cero ni qué quedó guardado.",
+     "propuesta": "Guardar el paso actual en meta/app y, al invocar, ofrecer «Seguir donde quedaste» o «Empezar de nuevo», con resumen de lo ya hecho.",
+     "prioridad": "alta",
+     "fuente": "no aparece en ninguna"
+    },
+    {
+     "id": "H-instalacion-4",
+     "pantalla": "instalacion-2",
+     "problema": "Se pide probar «escribir en el artefacto» antes de crearlo, y las fuentes no coinciden en el orden: el prompt pone carpetas y artefacto como pasos 3 y 4, la pizarra no incluye carpetas.",
+     "propuesta": "Mostrar el permiso del artefacto como «se prueba al crearlo» en la lista y probarlo en instalacion-5; fijar un orden único de 8 pasos en instalacion.md.",
+     "prioridad": "alta",
+     "fuente": "prompt: «escribir en el artefacto» en la prueba; pizarra «Primera vez» sin paso de carpetas"
+    },
+    {
+     "id": "H-instalacion-5",
+     "pantalla": "instalacion-8",
+     "problema": "Las skills no se sincronizan entre entornos: si instala en Claude Code y elige Cowork o la nube para el loop, la tarea falla porque la skill no está subida.",
+     "propuesta": "Al elegir dónde corre el loop, detectar si la skill falta allí y guiar a subir el ZIP antes de crear la tarea.",
+     "prioridad": "alta",
+     "fuente": "propuesta: «Las skills no se sincronizan entre entornos»"
+    },
+    {
+     "id": "H-instalacion-6",
+     "pantalla": "instalacion-2",
+     "problema": "No se define qué es «lo esencial» ni qué pasa si el usuario rechaza uno esencial (por ejemplo, el artefacto o todas las fuentes); queda en un callejón sin salida.",
+     "propuesta": "Esenciales: leer al menos una fuente y escribir el artefacto. Si falta uno: «Arreglar ahora» o «Salir y volver luego» (guarda el paso). Sin Obsidian como plan B: la skill es portátil. Solo donde hay archivos (Claude Code), una sesión sin acceso al artefacto deja una cola en un archivo local que la siguiente sesión vuelca; en claude.ai no hay plan B.",
+     "prioridad": "media",
+     "fuente": "prompt: «El loop no arranca hasta que lo esencial esté en verde»",
+     "historial": [
+      {
+       "ronda": 1,
+       "antes": "Definir esenciales (leer al menos una fuente y escribir el artefacto) y, si falta uno, ofrecer «arreglar», «plan B en Obsidian» o «salir y volver luego»."
+      }
+     ],
+     "corregido": 1
+    },
+    {
+     "id": "H-instalacion-7",
+     "pantalla": "instalacion-10",
+     "problema": "Los arreglos usan jerga y rutas de Claude Code («Reautoriza Slack en /mcp») que no sirven al usuario no técnico ni en el celular.",
+     "propuesta": "Texto de arreglo por entorno y en lenguaje simple; en celular mostrar el problema y «hazlo desde la compu» si el enlace no funciona ahí.",
+     "prioridad": "media",
+     "fuente": "prototipo datos.js: arreglo «Reautoriza Slack en /mcp»"
+    },
+    {
+     "id": "H-instalacion-8",
+     "pantalla": "instalacion-3",
+     "problema": "Se pide excluir accesos compartidos «antes de leer nada», pero detectarlos exige leer; no se dice cuándo ni cómo se avisa.",
+     "propuesta": "Detectar compartidos solo por metadatos durante la prueba de permisos y llevarlos ya marcados a la pantalla de exclusiones.",
+     "prioridad": "media",
+     "fuente": "prompt: «Pregunta qué excluir… antes de leer nada» y «Si detecta accesos compartidos…»"
+    },
+    {
+     "id": "H-instalacion-9",
+     "pantalla": "instalacion-9",
+     "problema": "El barrido inicial es archivo y el primer inbox es «solo lo nuevo»: justo tras instalar puede salir vacío y parecer que no funcionó.",
+     "propuesta": "No sembrar tarjetas del barrido: el barrido es archivo, nunca inbox. Si el primer inbox sale vacío: decir por qué, mostrar lo creado (proyectos, próxima revisión a las HH:MM), ofrecer «Pedir la primera revisión ahora» y usar en el tour una tarjeta de práctica marcada «ejemplo» que no se guarda.",
+     "prioridad": "media",
+     "fuente": "prompt: «Barrido inicial como archivo, nunca como inbox» y «Primer inbox, solo con lo nuevo»",
+     "historial": [
+      {
+       "ronda": 1,
+       "antes": "Si está vacío, decir por qué y mostrar lo creado (MoCs, próxima vuelta); opcionalmente sembrar 1–2 tarjetas de ejemplo del barrido."
+      }
+     ],
+     "corregido": 1
+    },
+    {
+     "id": "H-instalacion-11",
+     "pantalla": "instalacion-5",
+     "problema": "Al elegir 2 meses de historial no se avisa del tiempo ni del consumo, y no hay progreso ni manejo si una fuente falla a medias.",
+     "propuesta": "Mostrar estimación de tiempo y consumo por opción, barra de avance por fuente y «seguir sin esta fuente / reintentar».",
+     "prioridad": "media",
+     "fuente": "no aparece en ninguna (solo «el usuario elige el historial»)"
+    },
+    {
+     "id": "H-adv1-7",
+     "pantalla": "instalacion-13",
+     "problema": "No hay pantalla previa a invocar: cómo consigue la skill un no técnico (hermano, compañero), qué plan necesita y qué decir para empezar.",
+     "propuesta": "Adoptar instalacion-13 (README con pasos por entorno y frase de arranque). instalacion-1 enlaza a ella si detecta que falta algo (ejecución de código, conectores).",
+     "prioridad": "media",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-22",
+     "pantalla": "instalacion-1",
+     "problema": "La instalación no contempla el celular (un no técnico puede empezar en la app) ni dice qué pasos no se pueden hacer ahí.",
+     "propuesta": "La instalación es conversación y funciona en celular, salvo subir el ZIP y crear tareas programadas: en esos pasos decir «termina esto en la compu» y guardar el punto para retomar (H-instalacion-3).",
+     "prioridad": "media",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-23",
+     "pantalla": "instalacion-1",
+     "problema": "«Cancelar» en instalacion-1 y «No crear artefacto» en instalacion-5 vuelven a la misma pantalla sin decir qué pasa.",
+     "propuesta": "Cancelar: confirmar, decir qué quedó creado (nada, o artefacto y permisos) y cómo quitarlo, y salir. Sin artefacto no hay producto: explicarlo y ofrecer salir o crear.",
+     "prioridad": "media",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-25",
+     "pantalla": "instalacion-10",
+     "problema": "Agregar una cuenta o conector después de instalar no pregunta exclusiones ni historial para esa cuenta.",
+     "propuesta": "Al agregar: prueba de permisos, exclusiones de esa cuenta (instalacion-3) y elegir «solo lo nuevo» o historial como archivo, igual que en la instalación.",
+     "prioridad": "baja",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-27",
+     "pantalla": "instalacion-4",
+     "problema": "El flujo del no técnico se salta la regla de carpetas y no menciona las tareas programadas de claude.ai, que la especificación pide ofrecer.",
+     "propuesta": "No saltar instalacion-4 si hay Drive u OneDrive conectado. En instalacion-7, si no hay tareas programadas, ofrecer «activarlas después» con enlace a delegar-loop-13.",
+     "prioridad": "baja",
+     "nuevo": 1
+    }
+   ]
+  },
+  "inbox": {
+   "area": "Inbox y aprobación",
+   "pantallas": [
+    {
+     "id": "inbox-1",
+     "nombre": "Aviso: hay algo que aprobar",
+     "quien": "dueño",
+     "entorno": "celular",
+     "que_ve": "Un correo (u otro canal según conectores) con cuántas tarjetas esperan, las de prioridad alta y un enlace al inbox.",
+     "opciones": [
+      {
+       "accion": "Abrir el inbox",
+       "lleva_a": "inbox-2"
+      },
+      {
+       "accion": "Abrir la tarjeta urgente",
+       "lleva_a": "inbox-3"
+      },
+      {
+       "accion": "Ignorar por ahora",
+       "lleva_a": "inbox-1"
+      },
+      {
+       "accion": "Cambiar cómo me avisa",
+       "lleva_a": "ajustes-2",
+       "corregido": 1
+      }
+     ],
+     "estados": [
+      "sin enlace válido (artefacto movido)",
+      "aviso repetido"
+     ]
+    },
+    {
+     "id": "inbox-2",
+     "nombre": "Lista del inbox",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Tarjetas agrupadas por chat, persona o proyecto, ordenadas por prioridad, con su estado, fuentes y hace cuánto llegaron.",
+     "opciones": [
+      {
+       "accion": "Abrir una tarjeta",
+       "lleva_a": "inbox-3"
+      },
+      {
+       "accion": "Aprobar todo de una tarjeta",
+       "lleva_a": "inbox-2"
+      },
+      {
+       "accion": "Agrupar por chat/persona/proyecto",
+       "lleva_a": "inbox-2"
+      },
+      {
+       "accion": "Filtrar por estado",
+       "lleva_a": "inbox-2"
+      },
+      {
+       "accion": "Ver lo sin asignar",
+       "lleva_a": "mocs-6",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver historial",
+       "lleva_a": "inbox-9"
+      },
+      {
+       "accion": "Pedir vuelta ahora",
+       "lleva_a": "delegar-loop-9",
+       "corregido": 1
+      },
+      {
+       "accion": "Ir a permisos",
+       "lleva_a": "instalacion-10",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver tour otra vez",
+       "lleva_a": "global-3",
+       "corregido": 1
+      }
+     ],
+     "estados": [
+      "vacío (bandeja en cero)",
+      "primera vez (explicación de cómo aprobar)",
+      "tope alcanzado (+N en espera)",
+      "vuelta corriendo",
+      "artefacto sin escritura",
+      "cargando",
+      "error al leer"
+     ]
+    },
+    {
+     "id": "inbox-3",
+     "nombre": "Detalle de tarjeta",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Título, porqué, prioridad y la lista de puntos: acción, MoC destino, fuentes con enlace al original y estado de cada uno.",
+     "opciones": [
+      {
+       "accion": "Aprobar todo",
+       "lleva_a": "inbox-2"
+      },
+      {
+       "accion": "Aprobar N de M (parcial)",
+       "lleva_a": "inbox-2"
+      },
+      {
+       "accion": "Corregir un punto",
+       "lleva_a": "inbox-4"
+      },
+      {
+       "accion": "Quitar un punto",
+       "lleva_a": "inbox-3"
+      },
+      {
+       "accion": "Cambiar MoC destino",
+       "lleva_a": "inbox-4"
+      },
+      {
+       "accion": "Abrir fuente original",
+       "lleva_a": "global-5",
+       "corregido": 2
+      },
+      {
+       "accion": "Aceptar regla propuesta",
+       "lleva_a": "inbox-3"
+      },
+      {
+       "accion": "Unir personas duplicadas",
+       "lleva_a": "inbox-3"
+      },
+      {
+       "accion": "Delegar con nota",
+       "lleva_a": "delegar-loop-1",
+       "corregido": 1
+      },
+      {
+       "accion": "Escribir el mensaje yo",
+       "lleva_a": "delegar-loop-6",
+       "corregido": 1
+      },
+      {
+       "accion": "Descartar",
+       "lleva_a": "inbox-5"
+      },
+      {
+       "accion": "Ver el MoC destino",
+       "lleva_a": "mocs-3",
+       "corregido": 1
+      },
+      {
+       "accion": "Siguiente / anterior tarjeta",
+       "lleva_a": "inbox-3"
+      },
+      {
+       "accion": "Volver al inbox",
+       "lleva_a": "inbox-2"
+      },
+      {
+       "accion": "Volver a delegar con nota",
+       "lleva_a": "delegar-loop-1",
+       "corregido": 2
+      },
+      {
+       "accion": "Ver encargo original",
+       "lleva_a": "delegar-loop-2",
+       "corregido": 2
+      },
+      {
+       "accion": "Crear regla: ignorar esto",
+       "lleva_a": "inbox-3",
+       "corregido": 2
+      },
+      {
+       "accion": "No es sospechoso",
+       "lleva_a": "inbox-3",
+       "corregido": 2
+      },
+      {
+       "accion": "Arreglar permiso",
+       "lleva_a": "instalacion-10",
+       "corregido": 2
+      },
+      {
+       "accion": "Ya lo arreglé",
+       "lleva_a": "inbox-3",
+       "corregido": 3
+      },
+      {
+       "accion": "Reintentar punto con error",
+       "lleva_a": "inbox-3",
+       "corregido": 2
+      },
+      {
+       "accion": "Ver punto en conflicto",
+       "lleva_a": "inbox-12",
+       "corregido": 2
+      },
+      {
+       "accion": "Revisar borrador de envío",
+       "lleva_a": "delegar-loop-4",
+       "corregido": 3
+      }
+     ],
+     "estados": [
+      "nueva",
+      "aprobada (espera vuelta)",
+      "parcial",
+      "aplicada",
+      "con error",
+      "conflicto (MoC cambió)",
+      "vencida",
+      "revertida",
+      "descartada",
+      "sospechosa",
+      "esperando permiso",
+      "resultado de tu encargo"
+     ]
+    },
+    {
+     "id": "inbox-4",
+     "nombre": "Corregir punto",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "El texto del punto editable y un selector del MoC destino (proyectos, áreas o sin asignar).",
+     "opciones": [
+      {
+       "accion": "Editar texto",
+       "lleva_a": "inbox-4"
+      },
+      {
+       "accion": "Elegir otro MoC",
+       "lleva_a": "inbox-4"
+      },
+      {
+       "accion": "Mandar a sin asignar",
+       "lleva_a": "inbox-3"
+      },
+      {
+       "accion": "Guardar cambios",
+       "lleva_a": "inbox-3"
+      },
+      {
+       "accion": "Cancelar",
+       "lleva_a": "inbox-3"
+      }
+     ],
+     "estados": [
+      "MoC destino no existe",
+      "guardado chocó con vuelta (relee)",
+      "punto en conflicto"
+     ]
+    },
+    {
+     "id": "inbox-5",
+     "nombre": "Descartar con motivo",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Pregunta opcional de por qué, con atajos (no es relevante, ya lo hice, información equivocada, spam).",
+     "opciones": [
+      {
+       "accion": "Elegir motivo rápido",
+       "lleva_a": "inbox-2"
+      },
+      {
+       "accion": "Escribir motivo",
+       "lleva_a": "inbox-5"
+      },
+      {
+       "accion": "Descartar sin motivo",
+       "lleva_a": "inbox-2"
+      },
+      {
+       "accion": "Cancelar",
+       "lleva_a": "inbox-3"
+      },
+      {
+       "accion": "Deshacer descarte",
+       "lleva_a": "inbox-3"
+      }
+     ],
+     "estados": [
+      "motivo repetido (se propondrá regla)"
+     ]
+    },
+    {
+     "id": "inbox-9",
+     "nombre": "Historial del inbox",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Lista de lo aplicado, enviado, descartado y revertido, con tarjeta de origen y botón deshacer cuando se puede.",
+     "opciones": [
+      {
+       "accion": "Deshacer una acción",
+       "lleva_a": "inbox-10"
+      },
+      {
+       "accion": "Abrir tarjeta de origen",
+       "lleva_a": "inbox-3"
+      },
+      {
+       "accion": "Abrir MoC afectado",
+       "lleva_a": "mocs-3",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver archivo en Git",
+       "lleva_a": "inbox-9"
+      },
+      {
+       "accion": "Volver al inbox",
+       "lleva_a": "inbox-2"
+      }
+     ],
+     "estados": [
+      "vacío",
+      "deshacer no disponible (enviado)",
+      "archivado (>3 meses)"
+     ]
+    },
+    {
+     "id": "inbox-10",
+     "nombre": "Confirmar deshacer",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Qué se revierte y qué arrastra: cambios encima, evento con invitados, tarea espejada o algo ya enviado o publicado en espejo.",
+     "opciones": [
+      {
+       "accion": "Deshacer todo lo que arrastra",
+       "lleva_a": "inbox-9"
+      },
+      {
+       "accion": "Elegir qué deshacer",
+       "lleva_a": "inbox-10"
+      },
+      {
+       "accion": "Aprobar borrar evento con invitados",
+       "lleva_a": "inbox-9"
+      },
+      {
+       "accion": "Preparar borrador de corrección",
+       "lleva_a": "delegar-loop-4",
+       "corregido": 1
+      },
+      {
+       "accion": "Avisar o no del cambio en espejo",
+       "lleva_a": "inbox-9"
+      },
+      {
+       "accion": "Cancelar",
+       "lleva_a": "inbox-9"
+      }
+     ],
+     "estados": [
+      "solo en artefacto (inmediato)",
+      "espera vuelta (calendario/tareas)",
+      "falló el deshacer externo"
+     ]
+    },
+    {
+     "id": "inbox-11",
+     "nombre": "Inbox en celular",
+     "quien": "dueño",
+     "entorno": "celular",
+     "que_ve": "Una tarjeta a la vez, con puntos plegados y botones grandes para aprobar, corregir, descartar y delegar.",
+     "opciones": [
+      {
+       "accion": "Aprobar todo",
+       "lleva_a": "inbox-11"
+      },
+      {
+       "accion": "Quitar un punto",
+       "lleva_a": "inbox-11"
+      },
+      {
+       "accion": "Corregir un punto",
+       "lleva_a": "inbox-4"
+      },
+      {
+       "accion": "Descartar",
+       "lleva_a": "inbox-5"
+      },
+      {
+       "accion": "Delegar con nota",
+       "lleva_a": "delegar-loop-1",
+       "corregido": 1
+      },
+      {
+       "accion": "Siguiente tarjeta",
+       "lleva_a": "inbox-11"
+      },
+      {
+       "accion": "Volver a la lista",
+       "lleva_a": "inbox-2"
+      }
+     ],
+     "estados": [
+      "vacío",
+      "sin conexión",
+      "sesión de claude.ai cerrada"
+     ]
+    },
+    {
+     "id": "inbox-12",
+     "nombre": "Punto en conflicto",
+     "quien": "dueño",
+     "entorno": "claude.ai, compu y celular",
+     "que_ve": "Dos columnas (apiladas en celular): «Lo que aprobaste» y «Cómo está ahora el proyecto», con lo distinto resaltado y quién lo cambió (tú a mano u otra tarjeta). Debajo, la propuesta nueva que lo reemplaza.",
+     "opciones": [
+      {
+       "accion": "Aprobar la propuesta nueva",
+       "lleva_a": "inbox-2"
+      },
+      {
+       "accion": "Dejar el proyecto como está",
+       "lleva_a": "inbox-2"
+      },
+      {
+       "accion": "Corregir la propuesta nueva",
+       "lleva_a": "inbox-4"
+      },
+      {
+       "accion": "Ver el proyecto",
+       "lleva_a": "mocs-3"
+      },
+      {
+       "accion": "Volver a la tarjeta",
+       "lleva_a": "inbox-3"
+      }
+     ],
+     "estados": [
+      "propuesta nueva lista",
+      "propuesta nueva aún no generada (llega en la siguiente vuelta)",
+      "el destino ya no existe (ofrece elegir otro)",
+      "conflicto por edición a mano",
+      "conflicto por otra tarjeta"
+     ],
+     "nuevo": 1
+    }
+   ],
+   "flujos": [
+    {
+     "nombre": "Aprobar todo desde el aviso",
+     "pasos": [
+      "inbox-1",
+      "inbox-3",
+      "inbox-2"
+     ]
+    },
+    {
+     "nombre": "Aprobación parcial con corrección",
+     "pasos": [
+      "inbox-2",
+      "inbox-3",
+      "inbox-4",
+      "inbox-3",
+      "inbox-2"
+     ]
+    },
+    {
+     "nombre": "Descartar con motivo y regla propuesta",
+     "pasos": [
+      "inbox-2",
+      "inbox-3",
+      "inbox-5",
+      "inbox-2",
+      "inbox-3"
+     ]
+    },
+    {
+     "nombre": "Tarjeta sospechosa",
+     "pasos": [
+      "inbox-2",
+      "inbox-3",
+      "inbox-5",
+      "inbox-2"
+     ]
+    },
+    {
+     "nombre": "Tarjeta esperando permiso",
+     "pasos": [
+      "inbox-2",
+      "inbox-3",
+      "instalacion-10",
+      "inbox-2",
+      "inbox-3"
+     ],
+     "corregido": 3
+    },
+    {
+     "nombre": "Acomodar lo sin asignar",
+     "pasos": [
+      "inbox-2",
+      "mocs-6",
+      "mocs-3"
+     ]
+    },
+    {
+     "nombre": "Deshacer con cadena",
+     "pasos": [
+      "inbox-2",
+      "inbox-9",
+      "inbox-10",
+      "delegar-loop-4"
+     ]
+    },
+    {
+     "nombre": "Aprobar desde el celular",
+     "pasos": [
+      "inbox-1",
+      "inbox-11",
+      "inbox-4",
+      "inbox-11"
+     ]
+    }
+   ],
+   "huecos": [
+    {
+     "id": "H-inbox-1",
+     "pantalla": "inbox-3",
+     "problema": "Entre aprobar y aplicar no hay respuesta visible: se aplica 'en la siguiente vuelta'. En modo manual (sin tareas programadas) lo aprobado se queda quieto hasta que el usuario le hable a Claude.",
+     "propuesta": "«Aprobada · se aplica en la revisión de las HH:MM», con la hora real según el entorno. «Pedir revisión» no es inmediato: escribe loop/solicitud y dice «la tomará la revisión de las HH:MM» (hasta 1 h en Cowork o nube). En modo manual no hay botón: mostrar la frase «aplica lo aprobado» con copiar y enlace a claude.ai (global-6).",
+     "prioridad": "alta",
+     "fuente": "pizarra: 'En la siguiente vuelta lee tus decisiones, aplica lo aprobado'",
+     "historial": [
+      {
+       "ronda": 1,
+       "antes": "Mostrar 'aprobada · se aplica en la vuelta de las HH:MM' con botón 'Pedir vuelta'; en modo manual, decir 'abre Claude y escribe: aplica'."
+      }
+     ],
+     "corregido": 1
+    },
+    {
+     "id": "H-inbox-2",
+     "pantalla": "inbox-3",
+     "problema": "Un punto en conflicto (el MoC cambió) es estado final y se re-propone con reemplazaA, pero no hay pantalla que muestre qué cambió ni cuál reemplaza a cuál.",
+     "propuesta": "Usar la pantalla inbox-12: dos columnas «lo que aprobaste» y «cómo está ahora», con la propuesta nueva enlazada (reemplazaA). Opciones: aprobar la nueva, dejar el proyecto como está, corregir. Se llega desde el punto en conflicto en inbox-3 y desde el aviso al guardar en mocs-4.",
+     "prioridad": "alta",
+     "fuente": "propuesta: 'conflicto (final; se re-propone con reemplazaA)'",
+     "historial": [
+      {
+       "ronda": 1,
+       "antes": "Vista de diferencia: 'propuesto contra MoC actual', con el punto nuevo enlazado al viejo y opción de aprobar el nuevo o descartar ambos."
+      }
+     ],
+     "corregido": 1
+    },
+    {
+     "id": "H-inbox-3",
+     "pantalla": "inbox-3",
+     "problema": "Si una tarjeta se aplica a medias (un punto con error y otros aplicados), no hay forma de recuperarse: no se define reintentar, editar ni ver el error.",
+     "propuesta": "En el punto 'con error': causa en lenguaje simple y botones Reintentar, Corregir y Descartar; la tarjeta queda 'parcial' sin perder lo aplicado.",
+     "prioridad": "alta",
+     "fuente": "pizarra: 'marca cada tarjeta como aplicada o con error' (sin recuperación)"
+    },
+    {
+     "id": "H-inbox-4",
+     "pantalla": "inbox-3",
+     "problema": "Contradicción: el prototipo trata 'sospechosa' como estado de tarjeta y el esquema como bandera. No se define qué pasa con puntos sanos dentro de una tarjeta sospechosa ni cómo se libera un falso positivo.",
+     "propuesta": "Sospechosa = bandera por punto; los puntos sanos se aprueban normal; el sospechoso solo se guarda como info, nunca se ejecuta, y 'no es sospechoso' alimenta reglas.",
+     "prioridad": "alta",
+     "fuente": "esquema: 'sospechosa' (bandera) vs datos.js: estado 'sospechosa'"
+    },
+    {
+     "id": "H-inbox-5",
+     "pantalla": "inbox-2",
+     "problema": "El tope de pendientes manda lo sobrante a 'cola', pero no hay pantalla ni contador: el usuario no sabe que hay tarjetas esperando ni cuándo entran.",
+     "propuesta": "Pie de lista '+N en espera por el tope', con regla visible: entra la de más prioridad cuando liberas un lugar; lo importante salta el tope.",
+     "prioridad": "media",
+     "fuente": "propuesta: 'Más cola para lo que excede el tope del inbox'"
+    },
+    {
+     "id": "H-inbox-6",
+     "pantalla": "inbox-2",
+     "problema": "Caducar a 7 días depende de 'informativo' contra 'importante' (importancia 1–3), pero el usuario no ve ni cambia esa clasificación, y lo vencido no tiene dónde verse.",
+     "propuesta": "Etiqueta 'caduca en N días' en la tarjeta, botón 'Es importante' y filtro 'Vencidas' en historial con opción de restaurar.",
+     "prioridad": "media",
+     "fuente": "prompt: 'caducar lo informativo a los 7 días (lo importante nunca caduca)'"
+    },
+    {
+     "id": "H-inbox-7",
+     "pantalla": "inbox-10",
+     "problema": "Deshacer con cadena: no se define qué pasa si el usuario deshace solo una parte, dónde aparece el borrador de corrección, ni qué ve si el deshacer externo (evento, tarea) falla en la vuelta.",
+     "propuesta": "El borrador va a la cola de salida marcado 'corrección'; deshacer parcial deja lo de encima con aviso; si falla fuera, el historial muestra 'no se pudo deshacer' con Reintentar.",
+     "prioridad": "media",
+     "fuente": "prompt: 'Si hay cosas encima, muestra lo que arrastra y el usuario elige'"
+    },
+    {
+     "id": "H-inbox-8",
+     "pantalla": "inbox-2",
+     "problema": "Si el usuario aprueba o edita mientras una vuelta corre, no sabe si su decisión entró en esa vuelta o en la siguiente.",
+     "propuesta": "Banda 'vuelta corriendo: tus cambios entran en la siguiente' y marca por tarjeta 'tomada por la vuelta' cuando la skill la lee.",
+     "prioridad": "media",
+     "fuente": "prompt: 'relee antes de guardar' (sin indicador para el usuario)"
+    },
+    {
+     "id": "H-inbox-9",
+     "pantalla": "inbox-1",
+     "problema": "Con vueltas cada 15–30 min, el aviso 'solo cuando hay algo por aprobar' puede llegar muchas veces al día; no hay agrupación ni respeto explícito de pausas.",
+     "propuesta": "Aviso de aprobación: inmediato solo para prioridad alta; el resto en un bloque cada 2 h como máximo o un resumen al inicio del día (a elegir). Silencio en pausas y vacaciones, salvo excepciones. Los problemas van por global-8, no por este aviso. Tras 3 días sin abrir el artefacto, pasar a resumen diario.",
+     "prioridad": "media",
+     "fuente": "prompt: 'Avisos: correo solo cuando hay algo por aprobar'",
+     "historial": [
+      {
+       "ronda": 1,
+       "antes": "Un aviso por bloque (p. ej. máximo cada 2 h o resumen al inicio del día), inmediato solo para prioridad alta, y silencio en pausas o vacaciones."
+      }
+     ],
+     "corregido": 1
+    },
+    {
+     "id": "H-inbox-10",
+     "pantalla": "inbox-4",
+     "problema": "Al cambiar el MoC destino no se contempla que el MoC correcto no exista todavía; el usuario queda forzado a mandar a sin asignar.",
+     "propuesta": "En el selector, opción 'Proyecto nuevo…' que agrega un punto de proyecto en la misma tarjeta para aprobar junto.",
+     "prioridad": "media",
+     "fuente": "no aparece en ninguna"
+    },
+    {
+     "id": "H-inbox-11",
+     "pantalla": "inbox-3",
+     "problema": "Una tarjeta esperando permiso puede quedarse ahí para siempre si el usuario nunca arregla el permiso; tampoco se dice si cuenta para el tope.",
+     "propuesta": "Tras 7 días, ofrecer 'Descartar' o 'Lo hago yo'; no contarla para el tope de pendientes.",
+     "prioridad": "baja",
+     "fuente": "prompt: 'quedan como esperando permiso, sin fallar ni desaparecer'"
+    },
+    {
+     "id": "H-inbox-12",
+     "pantalla": "inbox-9",
+     "problema": "Deshacer 'solo funciona mientras siga en el artefacto': al archivar en Git (>3 meses) el botón desaparece sin explicación.",
+     "propuesta": "Mostrar 'archivado: ya no se puede deshacer aquí' con enlace al archivo y opción de pedir a Claude una corrección manual.",
+     "prioridad": "baja",
+     "fuente": "prompt: 'Solo funciona mientras siga en el artefacto'"
+    },
+    {
+     "id": "H-adv1-2",
+     "pantalla": "inbox-3",
+     "problema": "«Aprobar todo» puede incluir puntos que envían, invitan, comparten o borran sin que el usuario vea el borrador completo. La especificación exige mostrarlo siempre.",
+     "propuesta": "«Aprobar todo» aprueba solo lo interno. Los puntos que salen quedan marcados «falta ver el borrador (N)» y se aprueban uno a uno en delegar-loop-4. La pizarra permite relajarlo: ajuste «aprobar envíos sin abrir el borrador», apagado por defecto y solo por persona.",
+     "prioridad": "alta",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-13",
+     "pantalla": "inbox-2",
+     "problema": "A inbox-6, inbox-7 e inbox-11 no se llega desde ninguna opción; solo aparecen en flujos. Tras H-inbox-4, inbox-6 ya no es pantalla sino un bloque.",
+     "propuesta": "Sospechosa y esperando permiso son bloques por punto dentro de inbox-3, no pantallas. El bloque de permiso dice cuál falta y por qué (vencido, negado o límite temporal) y qué pasará cuando vuelva. «Crear regla: ignorar esto», «No es sospechoso», «Reintentar punto con error» y «Ya lo arreglé» se resuelven sin salir de inbox-3; «Ya lo arreglé» vuelve a probar ahí mismo y, si sigue en rojo, lo dice. Solo «Arreglar permiso» sale a instalacion-10 y «Ver punto en conflicto» a inbox-12. En celular, abrir una tarjeta lleva a inbox-11 y Ajustes a ajustes-12 (regla ya escrita en global-1).",
+     "prioridad": "media",
+     "nuevo": 1,
+     "historial": [
+      {
+       "ronda": 2,
+       "antes": "Regla de entrada: abrir una tarjeta lleva a inbox-3; en celular a inbox-11. Sospechosa y esperando permiso son bloques dentro de inbox-3 por punto, con las opciones de inbox-6 e inbox-7."
+      },
+      {
+       "ronda": 3,
+       "antes": "Borrar inbox-6 e inbox-7 como pantallas: hoy no se llega a ellas y contradicen H-inbox-4. Pasan a ser bloques por punto dentro de inbox-3. Agregar a inbox-3 sus opciones: «Crear regla: ignorar esto», «No es sospechoso», «Arreglar permiso» → instalacion-10, «Ya lo arreglé», «Ver punto en conflicto» → inbox-12 y «Reintentar punto con error». Regla de entrada en celular: abrir una tarjeta lleva a inbox-11 y Ajustes a ajustes-12, escrita en global-1."
+      }
+     ],
+     "corregido": 3
+    },
+    {
+     "id": "H-adv1-14",
+     "pantalla": "inbox-3",
+     "problema": "No se puede quitar una aprobación antes de que la vuelta la tome. Un toque equivocado en «Aprobar todo» en el celular no tiene vuelta atrás hasta que ya se aplicó.",
+     "propuesta": "Botón «Deshacer aprobación» mientras la tarjeta no esté «tomada por la vuelta», y aviso de 5 segundos «Aprobada · Deshacer» al aprobar.",
+     "prioridad": "media",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-15",
+     "pantalla": "inbox-3",
+     "problema": "Lo que tiene hora va al calendario, pero ninguna pantalla muestra un punto de tipo evento: fecha, hora, calendario, invitados, choque con otro evento.",
+     "propuesta": "En inbox-3 el punto evento muestra fecha, hora, zona, calendario destino e invitados, y avisa choques. Sin invitados se aprueba como interno; con invitados pasa por delegar-loop-4. Ajuste «calendario destino» por cuenta.",
+     "prioridad": "media",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-16",
+     "pantalla": "inbox-1",
+     "problema": "Los avisos al dueño son correos que envía la skill, pero el envío es «solo con aprobación» y puede estar rechazado. No se define el aviso sin permiso de envío.",
+     "propuesta": "En instalacion-2, línea propia «Avisarte a ti» (correo a tu propia dirección, aprobado una vez). Si se niega: tarea en el gestor o evento en el calendario; si no hay nada, decir «sin avisos: abre el artefacto» y poner el número en el título de la página.",
+     "prioridad": "media",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-24",
+     "pantalla": "inbox-2",
+     "problema": "«Aprobaciones (todo por defecto)», «se adelanta» y «reglas que ordenan solas» son tres ajustes que se pisan y ninguno dice qué pasa sin aprobación.",
+     "propuesta": "Un solo ajuste con dos niveles: «Todo pide aprobación» (defecto) y «Lo que solo ordena se aplica solo» (mover a un proyecto, etiquetar; visible en Hoy con deshacer). Lo que sale del usuario pide aprobación siempre. «Se adelanta» solo cambia cuánto trabajo llega hecho.",
+     "prioridad": "media",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv2-5",
+     "pantalla": "inbox-3",
+     "prioridad": "baja",
+     "problema": "Adjuntos: la especificación dice que los importantes se copian y el resto queda como enlace con resumen. Ninguna pantalla muestra un adjunto en una tarjeta ni deja decidir si se copia.",
+     "propuesta": "En inbox-3, el punto con adjunto muestra nombre, tamaño, resumen y dos opciones: «Guardar copia» (en el destino elegido) o «Solo el enlace» (por defecto). Si pesa más de 100 MB, solo enlace y lo dice. En mocs-3 los adjuntos del proyecto salen en «Fuentes».",
+     "nuevo": 2
+    }
+   ]
+  },
+  "mocs": {
+   "area": "MoCs, personas y espejos",
+   "pantallas": [
+    {
+     "id": "mocs-1",
+     "nombre": "Áreas y proyectos",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Áreas con sus proyectos, estatus, siguiente paso, banderas (estancado, propuesto, foco) y arriba el foco de la semana: hasta 3 proyectos y 1 área.",
+     "opciones": [
+      {
+       "accion": "Abrir un MoC",
+       "lleva_a": "mocs-3"
+      },
+      {
+       "accion": "Marcar o quitar foco",
+       "lleva_a": "mocs-1"
+      },
+      {
+       "accion": "Crear proyecto o área",
+       "lleva_a": "mocs-2"
+      },
+      {
+       "accion": "Ver lo sin asignar",
+       "lleva_a": "mocs-6"
+      },
+      {
+       "accion": "Ver personas",
+       "lleva_a": "mocs-7"
+      },
+      {
+       "accion": "Filtrar por estatus o área",
+       "lleva_a": "mocs-1"
+      },
+      {
+       "accion": "Abrir revisión semanal",
+       "lleva_a": "mocs-10"
+      },
+      {
+       "accion": "Ver copia en Git/Obsidian",
+       "lleva_a": "mocs-11"
+      },
+      {
+       "accion": "Volver al inbox",
+       "lleva_a": "inbox-2",
+       "corregido": 1
+      }
+     ],
+     "estados": [
+      "vacío (antes de la entrevista)",
+      "cargando",
+      "foco lleno (3+1)",
+      "MoC propuesto sin aprobar",
+      "estancado",
+      "sin Git",
+      "error de lectura del artefacto"
+     ]
+    },
+    {
+     "id": "mocs-2",
+     "nombre": "Crear o reorganizar MoC",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Formulario corto: tipo (área o proyecto), nombre, área padre, objetivo o estándar, fecha límite y estatus; en uno existente, acciones de renombrar, mover, pausar, cerrar y archivar.",
+     "opciones": [
+      {
+       "accion": "Guardar",
+       "lleva_a": "mocs-3"
+      },
+      {
+       "accion": "Renombrar",
+       "lleva_a": "mocs-2"
+      },
+      {
+       "accion": "Mover a otra área",
+       "lleva_a": "mocs-2"
+      },
+      {
+       "accion": "Pausar",
+       "lleva_a": "mocs-3"
+      },
+      {
+       "accion": "Cerrar (terminado)",
+       "lleva_a": "mocs-3"
+      },
+      {
+       "accion": "Archivar en Git",
+       "lleva_a": "mocs-1"
+      },
+      {
+       "accion": "Cancelar",
+       "lleva_a": "mocs-1"
+      }
+     ],
+     "estados": [
+      "nombre duplicado",
+      "área sin elegir",
+      "proyecto con pendientes abiertos al cerrar",
+      "espejo activo al cerrar o archivar",
+      "sin Git al archivar",
+      "error al guardar"
+     ]
+    },
+    {
+     "id": "mocs-3",
+     "nombre": "Detalle de MoC",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Encabezado (estatus, siguiente paso, fecha límite, siguiente hito, foco, última actualización), resumen, en tu cancha / en cancha de otros (esperando a X desde hace N días), hitos, decisiones con fecha, fuente y extracto, personas, fuentes e ideas con estado.",
+     "opciones": [
+      {
+       "accion": "Editar a mano",
+       "lleva_a": "mocs-4"
+      },
+      {
+       "accion": "Recordar a la otra persona",
+       "lleva_a": "delegar-loop-4",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver borrador de recordatorio",
+       "lleva_a": "delegar-loop-4",
+       "corregido": 1
+      },
+      {
+       "accion": "Delegar a Claude",
+       "lleva_a": "delegar-loop-1",
+       "corregido": 1
+      },
+      {
+       "accion": "Abrir origen de una decisión",
+       "lleva_a": "inbox-3",
+       "corregido": 1
+      },
+      {
+       "accion": "Abrir mensaje original",
+       "lleva_a": "global-5",
+       "corregido": 1
+      },
+      {
+       "accion": "Cambiar estado de idea",
+       "lleva_a": "mocs-3"
+      },
+      {
+       "accion": "Abrir ficha de persona",
+       "lleva_a": "mocs-7"
+      },
+      {
+       "accion": "Ver historial y deshacer",
+       "lleva_a": "mocs-5"
+      },
+      {
+       "accion": "Configurar espejo",
+       "lleva_a": "mocs-8"
+      },
+      {
+       "accion": "Renombrar, mover, pausar o cerrar",
+       "lleva_a": "mocs-2"
+      },
+      {
+       "accion": "Aceptar propuesta de estancado",
+       "lleva_a": "inbox-3",
+       "corregido": 1
+      },
+      {
+       "accion": "Volver a áreas y proyectos",
+       "lleva_a": "mocs-1"
+      }
+     ],
+     "estados": [
+      "recién creado (secciones vacías)",
+      "estancado con motivo y propuesta",
+      "en pausa",
+      "terminado",
+      "propuesto sin aprobar",
+      "decisión archivada (enlace a Git)",
+      "fuente borrada (queda extracto)",
+      "esperando permiso",
+      "espejo desactualizado"
+     ]
+    },
+    {
+     "id": "mocs-4",
+     "nombre": "Editar a mano",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Campos del MoC editables en el lugar; aviso de que lo que edite el usuario gana sobre la skill.",
+     "opciones": [
+      {
+       "accion": "Guardar cambios",
+       "lleva_a": "mocs-3"
+      },
+      {
+       "accion": "Agregar pendiente, hito o idea",
+       "lleva_a": "mocs-4"
+      },
+      {
+       "accion": "Pasar pendiente a otra cancha",
+       "lleva_a": "mocs-4"
+      },
+      {
+       "accion": "Descartar cambios",
+       "lleva_a": "mocs-3"
+      },
+      {
+       "accion": "Ver propuesta en conflicto",
+       "lleva_a": "inbox-12",
+       "corregido": 1
+      }
+     ],
+     "estados": [
+      "guardando",
+      "la skill escribió mientras editabas",
+      "punto pendiente queda en conflicto",
+      "error al guardar",
+      "celular (pantalla angosta)"
+     ]
+    },
+    {
+     "id": "mocs-5",
+     "nombre": "Historial y deshacer",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Cambios aplicados al MoC con fecha, tarjeta y punto de origen; cada uno con botón deshacer si aún es deshacible.",
+     "opciones": [
+      {
+       "accion": "Deshacer un cambio",
+       "lleva_a": "inbox-10",
+       "corregido": 1
+      },
+      {
+       "accion": "Usar borrador de corrección",
+       "lleva_a": "delegar-loop-4",
+       "corregido": 1
+      },
+      {
+       "accion": "Abrir tarjeta de origen",
+       "lleva_a": "inbox-3",
+       "corregido": 1
+      },
+      {
+       "accion": "Volver al MoC",
+       "lleva_a": "mocs-3"
+      }
+     ],
+     "estados": [
+      "vacío",
+      "cambios encima (aviso)",
+      "ya enviado (no deshacible)",
+      "archivado en Git (restauración manual)",
+      "deshaciendo fuera (pendiente siguiente vuelta)",
+      "revertido",
+      "error al deshacer fuera"
+     ]
+    },
+    {
+     "id": "mocs-6",
+     "nombre": "Lo sin asignar",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Lista de cosas que no encajaron en ningún MoC, con su fuente y una sugerencia de destino.",
+     "opciones": [
+      {
+       "accion": "Mover a un MoC",
+       "lleva_a": "mocs-3"
+      },
+      {
+       "accion": "Crear proyecto y mover aquí",
+       "lleva_a": "mocs-2"
+      },
+      {
+       "accion": "Descartar",
+       "lleva_a": "mocs-6"
+      },
+      {
+       "accion": "Abrir fuente",
+       "lleva_a": "global-5",
+       "corregido": 1
+      },
+      {
+       "accion": "Volver",
+       "lleva_a": "mocs-1"
+      }
+     ],
+     "estados": [
+      "vacío",
+      "muchos acumulados",
+      "error al mover"
+     ]
+    },
+    {
+     "id": "mocs-7",
+     "nombre": "Fichas de personas",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Lista de personas; cada ficha con nombre, identificadores (teléfonos, correos, Slack), MoCs donde aparece y lo que espera de ella.",
+     "opciones": [
+      {
+       "accion": "Abrir ficha",
+       "lleva_a": "mocs-7"
+      },
+      {
+       "accion": "Editar nombre o identificadores",
+       "lleva_a": "mocs-7"
+      },
+      {
+       "accion": "Revisar propuesta de unir",
+       "lleva_a": "inbox-3",
+       "corregido": 1
+      },
+      {
+       "accion": "Ir a un MoC",
+       "lleva_a": "mocs-3"
+      },
+      {
+       "accion": "Excluir a esta persona",
+       "lleva_a": "ajustes-13",
+       "corregido": 1
+      },
+      {
+       "accion": "Volver",
+       "lleva_a": "mocs-1"
+      }
+     ],
+     "estados": [
+      "vacío",
+      "posible duplicado",
+      "persona excluida",
+      "error al guardar"
+     ]
+    },
+    {
+     "id": "mocs-8",
+     "nombre": "Configurar espejo",
+     "quien": "dueño",
+     "entorno": "claude.ai",
+     "que_ve": "Por proyecto: secciones a compartir, con quién, si se actualiza solo y vista previa de lo que verá el lector (solo estatus aprobado).",
+     "opciones": [
+      {
+       "accion": "Elegir secciones",
+       "lleva_a": "mocs-8"
+      },
+      {
+       "accion": "Elegir con quién",
+       "lleva_a": "mocs-8"
+      },
+      {
+       "accion": "Activar actualizar solo",
+       "lleva_a": "mocs-8"
+      },
+      {
+       "accion": "Ver vista previa",
+       "lleva_a": "mocs-9"
+      },
+      {
+       "accion": "Aprobar primera publicación",
+       "lleva_a": "mocs-8"
+      },
+      {
+       "accion": "Aprobar sección nueva",
+       "lleva_a": "mocs-8"
+      },
+      {
+       "accion": "Copiar enlace para compartir",
+       "lleva_a": "mocs-8"
+      },
+      {
+       "accion": "Dejar de compartir",
+       "lleva_a": "mocs-3"
+      },
+      {
+       "accion": "Cancelar",
+       "lleva_a": "mocs-3"
+      }
+     ],
+     "estados": [
+      "sin espejo",
+      "publicado privado (falta compartir a mano)",
+      "compartido",
+      "pendiente de aprobación",
+      "desactualizado",
+      "error al publicar",
+      "sin permiso de escritura"
+     ]
+    },
+    {
+     "id": "mocs-9",
+     "nombre": "Espejo de estatus",
+     "quien": "lector-espejo",
+     "entorno": "claude.ai",
+     "que_ve": "Página de solo lectura con estatus, siguiente paso, hitos y avances aprobados del proyecto, y fecha de última actualización.",
+     "opciones": [
+      {
+       "accion": "Leer estatus e hitos",
+       "lleva_a": "mocs-9"
+      },
+      {
+       "accion": "Pedir un cambio por su canal",
+       "lleva_a": "mocs-9",
+       "corregido": 1
+      },
+      {
+       "accion": "Volver a cargar",
+       "lleva_a": "mocs-9"
+      }
+     ],
+     "estados": [
+      "sin acceso",
+      "desactualizado",
+      "proyecto pausado o cerrado",
+      "dejó de compartirse",
+      "celular"
+     ]
+    },
+    {
+     "id": "mocs-10",
+     "nombre": "Revisión semanal",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Vista de 15 min: lo sin asignar, estancados, lo que espera a otros, lo logrado y elección del foco; abajo, diario privado y borrador de reporte externo.",
+     "opciones": [
+      {
+       "accion": "Acomodar lo sin asignar",
+       "lleva_a": "mocs-6"
+      },
+      {
+       "accion": "Decidir sobre un estancado",
+       "lleva_a": "mocs-3"
+      },
+      {
+       "accion": "Recordar a quien debe algo",
+       "lleva_a": "delegar-loop-4",
+       "corregido": 1
+      },
+      {
+       "accion": "Elegir foco de la semana",
+       "lleva_a": "mocs-1"
+      },
+      {
+       "accion": "Editar diario privado",
+       "lleva_a": "mocs-10"
+      },
+      {
+       "accion": "Aprobar reporte externo",
+       "lleva_a": "delegar-loop-4",
+       "corregido": 1
+      },
+      {
+       "accion": "Decidir reglas que ordenan solas",
+       "lleva_a": "ajustes-3",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver ¿está sirviendo?",
+       "lleva_a": "ajustes-5",
+       "corregido": 1
+      },
+      {
+       "accion": "Dejar para después",
+       "lleva_a": "mocs-1"
+      },
+      {
+       "accion": "Apagar revisión semanal",
+       "lleva_a": "ajustes-2",
+       "corregido": 1
+      }
+     ],
+     "estados": [
+      "apagada (por defecto)",
+      "primera revisión",
+      "nada pendiente",
+      "a medias",
+      "sin calendario",
+      "sin reporte configurado"
+     ]
+    },
+    {
+     "id": "mocs-11",
+     "nombre": "Copia y sincronización",
+     "quien": "dueño",
+     "entorno": "claude-code",
+     "que_ve": "Estado de la copia Markdown/Obsidian en Git, adjuntos (dónde viven, tamaño) y calendario y gestor de tareas espejados, con última sincronización.",
+     "opciones": [
+      {
+       "accion": "Abrir carpeta como vault",
+       "lleva_a": "mocs-11",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver adjunto o su enlace",
+       "lleva_a": "global-5",
+       "corregido": 1
+      },
+      {
+       "accion": "Cambiar dónde van los adjuntos",
+       "lleva_a": "ajustes-2",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver tareas espejadas",
+       "lleva_a": "mocs-3"
+      },
+      {
+       "accion": "Configurar respaldo",
+       "lleva_a": "ajustes-6",
+       "corregido": 1
+      },
+      {
+       "accion": "Revisar permiso caído",
+       "lleva_a": "instalacion-10",
+       "corregido": 1
+      },
+      {
+       "accion": "Volver",
+       "lleva_a": "mocs-1"
+      }
+     ],
+     "estados": [
+      "sin Git (aviso único)",
+      "usuario no técnico (respaldo descargable)",
+      "sincronizando",
+      "adjunto >100 MB",
+      "repo cerca de 1 GB",
+      "repo público (advertencia)",
+      "tarea completada leída de vuelta",
+      "error de Git"
+     ]
+    }
+   ],
+   "flujos": [
+    {
+     "nombre": "Ver y elegir foco de la semana",
+     "pasos": [
+      "mocs-1",
+      "mocs-3",
+      "mocs-1"
+     ]
+    },
+    {
+     "nombre": "Crear proyecto desde lo sin asignar",
+     "pasos": [
+      "mocs-1",
+      "mocs-6",
+      "mocs-2",
+      "mocs-3"
+     ]
+    },
+    {
+     "nombre": "Cerrar o pausar un proyecto",
+     "pasos": [
+      "mocs-3",
+      "mocs-2",
+      "mocs-3"
+     ]
+    },
+    {
+     "nombre": "Atender un estancado",
+     "pasos": [
+      "mocs-1",
+      "mocs-3",
+      "inbox-3",
+      "mocs-3"
+     ]
+    },
+    {
+     "nombre": "Recordar a quien debe algo",
+     "pasos": [
+      "mocs-3",
+      "delegar-loop-4",
+      "delegar-loop-7",
+      "mocs-3"
+     ],
+     "corregido": 3
+    },
+    {
+     "nombre": "Rastrear una decisión a su origen",
+     "pasos": [
+      "mocs-3",
+      "inbox-3",
+      "global-5"
+     ]
+    },
+    {
+     "nombre": "Editar a mano y gana el usuario",
+     "pasos": [
+      "mocs-3",
+      "mocs-4",
+      "mocs-3"
+     ]
+    },
+    {
+     "nombre": "Deshacer un cambio con cascada",
+     "pasos": [
+      "mocs-3",
+      "mocs-5",
+      "inbox-10",
+      "inbox-9",
+      "mocs-3"
+     ],
+     "corregido": 3
+    },
+    {
+     "nombre": "Unir dos fichas de personas",
+     "pasos": [
+      "mocs-7",
+      "inbox-3",
+      "mocs-7"
+     ]
+    },
+    {
+     "nombre": "Compartir espejo por primera vez",
+     "pasos": [
+      "mocs-3",
+      "mocs-8",
+      "mocs-9",
+      "mocs-8"
+     ]
+    },
+    {
+     "nombre": "Lector pide un cambio",
+     "pasos": [
+      "mocs-9",
+      "inbox-3",
+      "mocs-3",
+      "mocs-8",
+      "mocs-9"
+     ],
+     "corregido": 3
+    },
+    {
+     "nombre": "Dejar de compartir",
+     "pasos": [
+      "mocs-3",
+      "mocs-8",
+      "mocs-3"
+     ]
+    },
+    {
+     "nombre": "Revisión semanal",
+     "pasos": [
+      "mocs-10",
+      "mocs-6",
+      "mocs-3",
+      "mocs-1",
+      "mocs-10",
+      "delegar-loop-4"
+     ]
+    }
+   ],
+   "huecos": [
+    {
+     "id": "H-mocs-1",
+     "pantalla": "mocs-8",
+     "problema": "Las fuentes dicen que el usuario elige con quién compartir y que la skill pide aprobación, pero la skill no puede cambiar quién ve un artefacto: lo publica privado y compartir es a mano. No hay paso que guíe ese compartir ni que confirme que se hizo.",
+     "propuesta": "Tras aprobar, mostrar 'Publicado, aún privado' con el enlace y 3 pasos para compartirlo; el usuario marca 'Ya lo compartí con X' y el estado pasa a compartido.",
+     "prioridad": "alta",
+     "fuente": "propuesta: \"compartirlos lo hace el usuario a mano\""
+    },
+    {
+     "id": "H-mocs-2",
+     "pantalla": "mocs-8",
+     "problema": "No existe 'dejar de compartir': qué pasa con el enlace ya dado, si se borra el espejo o se congela, ni qué ve el lector después. Tampoco qué pasa con el espejo al pausar, cerrar o archivar el proyecto.",
+     "propuesta": "«Dejar de compartir» con dos opciones. Congelar: la siguiente revisión publica el espejo con el aviso «ya no se actualiza» y sin datos nuevos; no necesita al dueño. Borrar: la revisión automática no puede borrar un artefacto sola; la página marca «borrado pedido» y el dueño lo confirma en el chat o lo borra a mano con los pasos mostrados. Quitar el acceso a las personas siempre es a mano: mostrar los pasos y «Ya lo quité». Al cerrar o archivar un proyecto, preguntar qué hacer con su espejo; por defecto, congelar.",
+     "prioridad": "alta",
+     "fuente": "no aparece en ninguna",
+     "historial": [
+      {
+       "ronda": 2,
+       "antes": "Botón 'Dejar de compartir' con dos opciones: congelar con aviso 'ya no se actualiza' o borrar (con confirmación); al cerrar un proyecto, preguntar qué hacer con su espejo."
+      }
+     ],
+     "corregido": 2
+    },
+    {
+     "id": "H-mocs-3",
+     "pantalla": "mocs-2",
+     "problema": "Los MoCs solo nacen de la entrevista o de propuestas aprobadas; no hay forma descrita de crear, renombrar, mover, cerrar o archivar un MoC a mano. Renombrar rompe wikilinks de la copia Obsidian y enlaces de espejos.",
+     "propuesta": "Pantalla de MoC con esas acciones como edición directa (el usuario gana); al renombrar, la skill actualiza wikilinks en la siguiente vuelta y lo registra en el historial.",
+     "prioridad": "alta",
+     "fuente": "pizarra: \"Arma hipótesis; crea proyectos, áreas y MoCs aprobados\""
+    },
+    {
+     "id": "H-mocs-4",
+     "pantalla": "mocs-9",
+     "problema": "El lector 'pide cambios por sus canales normales', pero el espejo no le dice a quién ni cómo escribir. Si no tiene cuenta o acceso, ve un error sin explicación.",
+     "propuesta": "Pie fijo en el espejo: «Para pedir un cambio, escribe a <dueño>» con botón de correo o WhatsApp (el dueño elige qué contacto se muestra) y «actualizado hace…». Si el lector no puede abrir artefactos de claude.ai, el dueño usa el reporte periódico por correo (mocs-8). Verificar en la documentación qué tipos de enlace para compartir existen y decirlo en mocs-8.",
+     "prioridad": "alta",
+     "fuente": "prompt: \"Los demás piden cambios por sus canales normales\"",
+     "historial": [
+      {
+       "ronda": 1,
+       "antes": "Pie fijo en el espejo: 'Para pedir un cambio, escribe a <dueño> por <canal>' con botón de correo o WhatsApp; texto claro de 'actualizado hace…'."
+      }
+     ],
+     "corregido": 1
+    },
+    {
+     "id": "H-mocs-5",
+     "pantalla": "mocs-4",
+     "problema": "Si el usuario edita un MoC mientras hay un punto aprobado pendiente sobre ese campo, el punto queda en 'conflicto', pero el MoC no lo muestra; el usuario no se entera de que su aprobación no se aplicó.",
+     "propuesta": "Al guardar, avisar 'Esto deja 1 propuesta en conflicto' con enlace; la skill la re-propone con reemplazaA y lo marca en el detalle del MoC.",
+     "prioridad": "media",
+     "fuente": "propuesta: \"conflicto (final; se re-propone con reemplazaA)\""
+    },
+    {
+     "id": "H-mocs-6",
+     "pantalla": "mocs-1",
+     "problema": "El foco es 'hasta 3 proyectos más 1 área', pero no se dice qué pasa al intentar el cuarto, quién lo elige fuera de la revisión semanal (apagada por defecto) ni si caduca cada semana.",
+     "propuesta": "Al marcar el cuarto, pedir cuál sale; sin revisión semanal, preguntar el foco el lunes en el inbox y conservar el anterior si no responde.",
+     "prioridad": "media",
+     "fuente": "prompt: \"foco de la semana (hasta 3 proyectos más 1 área)\""
+    },
+    {
+     "id": "H-mocs-7",
+     "pantalla": "mocs-6",
+     "problema": "Lo sin asignar se acomoda 'desde el inbox o en la revisión semanal', y esta viene apagada: sin ella, lo sin asignar crece sin aviso ni tope.",
+     "propuesta": "Contador visible en áreas y proyectos y aviso en el inbox cuando pasa de 10 o tiene más de 7 días.",
+     "prioridad": "media",
+     "fuente": "pizarra: \"queda sin asignar hasta que lo acomodes desde el inbox o en la revisión semanal\""
+    },
+    {
+     "id": "H-mocs-8",
+     "pantalla": "mocs-7",
+     "problema": "Unir fichas solo se propone en el inbox; no hay cómo pedir una unión manual, separar dos fichas mal unidas ni deshacer la unión.",
+     "propuesta": "En la ficha: 'Es la misma que…' (genera propuesta) y 'Separar' en el historial de la ficha, usando el deshacer estándar.",
+     "prioridad": "media",
+     "fuente": "prompt: \"propone unir fichas en el inbox, nunca lo hace sola\""
+    },
+    {
+     "id": "H-mocs-9",
+     "pantalla": "mocs-11",
+     "problema": "Las tareas se espejan al gestor y se lee de vuelta lo completado, pero no se dice qué pasa si el usuario edita o borra la tarea en el gestor, o si el gestor se desconecta a medias.",
+     "propuesta": "Leer también ediciones y borrados como propuestas al inbox; si el gestor falla, la tarea queda en el artefacto marcada 'sin espejar' y se reintenta.",
+     "prioridad": "media",
+     "fuente": "prompt: \"las tareas se espejan ahí y se lee de vuelta lo completado\""
+    },
+    {
+     "id": "H-mocs-10",
+     "pantalla": "mocs-3",
+     "problema": "El estándar de un área se mide 'por una fuente o marcado a mano', pero no hay lugar en el detalle para ver el estándar, marcarlo cumplido ni configurar su fuente.",
+     "propuesta": "Bloque 'Estándar' en el encabezado de áreas: meta, cómo se mide, último valor y botón 'Marcar cumplido'.",
+     "prioridad": "baja",
+     "fuente": "prompt: \"estándar a mantener (medido por una fuente o marcado a mano)\""
+    },
+    {
+     "id": "H-mocs-11",
+     "pantalla": "mocs-10",
+     "problema": "Si la revisión semanal queda a medias o el evento se salta, no se dice si se guarda el avance, si el diario se crea igual ni si el reporte externo se envía tarde.",
+     "propuesta": "Guardar avance por bloque; si se salta, ofrecerla en el inbox hasta el siguiente lunes y no generar reporte sin aprobación.",
+     "prioridad": "baja",
+     "fuente": "no aparece en ninguna"
+    },
+    {
+     "id": "H-mocs-12",
+     "pantalla": "mocs-3",
+     "problema": "El detalle de MoC tiene 9 secciones y está pensado para computadora; en celular no se dice qué se ve primero ni cómo se llega a 'en cancha de otros' o al recordatorio.",
+     "propuesta": "En celular: encabezado y las dos canchas primero; el resto en secciones plegadas con contador.",
+     "prioridad": "baja",
+     "fuente": "prompt: \"debe funcionar bien en celular para aprobar, corregir y delegar\""
+    },
+    {
+     "id": "H-adv1-19",
+     "pantalla": "mocs-8",
+     "problema": "Reportes externos (audiencias, frecuencia, formato) están en la especificación y solo aparecen como «aprobar reporte» en la revisión semanal. No hay dónde configurarlos ni alternativa para lectores sin cuenta de Claude.",
+     "propuesta": "En mocs-8, bloque «Reporte periódico»: a quién, cada cuánto, formato (correo con el mismo contenido del espejo). Sale siempre como borrador por delegar-loop-4. Es la opción para lectores que no pueden abrir el espejo.",
+     "prioridad": "media",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-26",
+     "pantalla": "mocs-9",
+     "problema": "El lector del espejo no se entera de los cambios y el espejo no dice en qué idioma se publica.",
+     "propuesta": "Idioma por espejo en mocs-8. Aviso al lector solo si el dueño lo elige, como mensaje por delegar-loop-4. El espejo muestra «qué cambió desde la última vez».",
+     "prioridad": "baja",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv2-3",
+     "pantalla": "mocs-4",
+     "prioridad": "media",
+     "problema": "Lo que el dueño hace a mano no se puede deshacer: borrar un pendiente en mocs-4, cerrar o archivar un proyecto en mocs-2, borrar una regla vieja. El historial (mocs-5) solo guarda lo que aplicó la skill. Tampoco hay «reabrir» un proyecto terminado.",
+     "propuesta": "Cada cambio a mano también entra al historial con su estado anterior y autor «tú», con el mismo botón deshacer (inbox-10). Al guardar, aviso de 5 segundos «Guardado · Deshacer». En mocs-2 agregar «Reabrir» para terminados y en pausa. Un proyecto archivado se trae de vuelta con ajustes-15 limitado a ese proyecto. Borrar un proyecto no existe: solo cerrar o archivar.",
+     "nuevo": 2
+    }
+   ]
+  },
+  "delegar-loop": {
+   "area": "Delegar, cola de salida y loop",
+   "pantallas": [
+    {
+     "id": "delegar-loop-1",
+     "nombre": "Delegar a Ai-One",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Desde un punto, tarjeta o pendiente: qué quiere que haga Ai-One, qué le entrega (borrador o resultado hecho), nota opcional y prioridad.",
+     "opciones": [
+      {
+       "accion": "Escribir qué debe hacer",
+       "lleva_a": "delegar-loop-1"
+      },
+      {
+       "accion": "Elegir borrador o resultado",
+       "lleva_a": "delegar-loop-1"
+      },
+      {
+       "accion": "Agregar nota opcional",
+       "lleva_a": "delegar-loop-1"
+      },
+      {
+       "accion": "Elegir prioridad",
+       "lleva_a": "delegar-loop-1"
+      },
+      {
+       "accion": "Delegar a Ai-One",
+       "lleva_a": "delegar-loop-2"
+      },
+      {
+       "accion": "Cancelar",
+       "lleva_a": "inbox-3",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver qué hace sin permiso",
+       "lleva_a": "delegar-loop-11"
+      }
+     ],
+     "estados": [
+      "vacío",
+      "esperando permiso",
+      "loop en pausa",
+      "celular"
+     ]
+    },
+    {
+     "id": "delegar-loop-2",
+     "nombre": "Cola de delegadas",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Lista de encargos con prioridad, estado (en cola, trabajando, lista) y cuándo toca la siguiente vuelta.",
+     "opciones": [
+      {
+       "accion": "Subir o bajar prioridad",
+       "lleva_a": "delegar-loop-2"
+      },
+      {
+       "accion": "Editar nota",
+       "lleva_a": "delegar-loop-1"
+      },
+      {
+       "accion": "Cancelar encargo",
+       "lleva_a": "delegar-loop-2"
+      },
+      {
+       "accion": "Ver resultado",
+       "lleva_a": "inbox-3",
+       "corregido": 2
+      },
+      {
+       "accion": "Pedir vuelta ahora",
+       "lleva_a": "delegar-loop-9"
+      },
+      {
+       "accion": "Volver",
+       "lleva_a": "inbox-2",
+       "corregido": 1
+      }
+     ],
+     "estados": [
+      "vacío",
+      "trabajando",
+      "lista",
+      "error",
+      "esperando permiso",
+      "loop en pausa",
+      "modo manual"
+     ]
+    },
+    {
+     "id": "delegar-loop-4",
+     "nombre": "Borrador para aprobar",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Borrador completo de lo que sale: destinatario, canal, texto, adjuntos y proyecto al que queda ligado.",
+     "opciones": [
+      {
+       "accion": "Aprobar envío",
+       "lleva_a": "delegar-loop-7"
+      },
+      {
+       "accion": "Editar texto",
+       "lleva_a": "delegar-loop-4"
+      },
+      {
+       "accion": "Cambiar destinatario o canal",
+       "lleva_a": "delegar-loop-4"
+      },
+      {
+       "accion": "Quitar o ver adjunto",
+       "lleva_a": "delegar-loop-4"
+      },
+      {
+       "accion": "Copiar y enviar yo",
+       "lleva_a": "delegar-loop-5"
+      },
+      {
+       "accion": "Descartar",
+       "lleva_a": "inbox-5",
+       "corregido": 1
+      },
+      {
+       "accion": "Volver",
+       "lleva_a": "inbox-3",
+       "corregido": 2
+      }
+     ],
+     "estados": [
+      "esperando permiso",
+      "sin permiso de envío",
+      "celular"
+     ]
+    },
+    {
+     "id": "delegar-loop-5",
+     "nombre": "Borrador para copiar",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Sin permiso de envío: el texto listo para copiar, con destinatario y canal, y cómo dar el permiso.",
+     "opciones": [
+      {
+       "accion": "Copiar texto",
+       "lleva_a": "delegar-loop-5"
+      },
+      {
+       "accion": "Marcar como enviado a mano",
+       "lleva_a": "mocs-3",
+       "corregido": 1
+      },
+      {
+       "accion": "Dar permiso de envío",
+       "lleva_a": "instalacion-10",
+       "corregido": 1
+      },
+      {
+       "accion": "Volver al borrador",
+       "lleva_a": "delegar-loop-4"
+      }
+     ],
+     "estados": [
+      "copiado",
+      "celular"
+     ]
+    },
+    {
+     "id": "delegar-loop-6",
+     "nombre": "Escribir mensaje",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "El usuario redacta él mismo un mensaje: destinatario, canal, texto, adjuntos y proyecto. Cuenta como aprobado.",
+     "opciones": [
+      {
+       "accion": "Elegir destinatario y canal",
+       "lleva_a": "delegar-loop-6"
+      },
+      {
+       "accion": "Ligar a un proyecto",
+       "lleva_a": "delegar-loop-6"
+      },
+      {
+       "accion": "Mandar a cola de salida",
+       "lleva_a": "delegar-loop-7"
+      },
+      {
+       "accion": "Pedírselo a Ai-One mejor",
+       "lleva_a": "delegar-loop-1"
+      },
+      {
+       "accion": "Cancelar",
+       "lleva_a": "inbox-2",
+       "corregido": 1
+      }
+     ],
+     "estados": [
+      "vacío",
+      "sin permiso de envío",
+      "celular"
+     ]
+    },
+    {
+     "id": "delegar-loop-7",
+     "nombre": "Cola de salida",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Mensajes por salir con destinatario, canal, texto, proyecto y cuándo sale; luego enviado o falló.",
+     "opciones": [
+      {
+       "accion": "Editar mensaje",
+       "lleva_a": "delegar-loop-6"
+      },
+      {
+       "accion": "Cancelar envío",
+       "lleva_a": "delegar-loop-7"
+      },
+      {
+       "accion": "Reintentar envío fallido",
+       "lleva_a": "delegar-loop-7"
+      },
+      {
+       "accion": "Copiar y enviar yo",
+       "lleva_a": "delegar-loop-5"
+      },
+      {
+       "accion": "Ver en el proyecto",
+       "lleva_a": "mocs-3",
+       "corregido": 1
+      },
+      {
+       "accion": "Pedir corrección de lo enviado",
+       "lleva_a": "delegar-loop-4"
+      },
+      {
+       "accion": "Volver",
+       "lleva_a": "inbox-2",
+       "corregido": 1
+      }
+     ],
+     "estados": [
+      "vacío",
+      "enviando",
+      "enviado",
+      "error",
+      "esperando permiso",
+      "loop en pausa",
+      "modo manual"
+     ]
+    },
+    {
+     "id": "delegar-loop-8",
+     "nombre": "Mensaje recibido",
+     "quien": "destinatario",
+     "entorno": "celular",
+     "que_ve": "Un mensaje normal por su canal de siempre (correo, WhatsApp), enviado desde la cuenta del dueño.",
+     "opciones": [
+      {
+       "accion": "Responder por el mismo canal",
+       "lleva_a": "delegar-loop-8",
+       "corregido": 1
+      },
+      {
+       "accion": "No responder",
+       "lleva_a": "delegar-loop-8"
+      }
+     ],
+     "estados": [
+      "corrección enviada después"
+     ]
+    },
+    {
+     "id": "delegar-loop-9",
+     "nombre": "Contador del loop",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Estado del loop: corriendo ahora, próxima vuelta en…, última vuelta hace…, dónde corre, consumo 5 h y semana; rojo si se atrasa.",
+     "opciones": [
+      {
+       "accion": "Pedir vuelta ahora",
+       "lleva_a": "delegar-loop-9"
+      },
+      {
+       "accion": "Ver registro de vueltas",
+       "lleva_a": "delegar-loop-10"
+      },
+      {
+       "accion": "Pausar o activar vacaciones",
+       "lleva_a": "delegar-loop-11"
+      },
+      {
+       "accion": "Ver conector caído",
+       "lleva_a": "instalacion-10",
+       "corregido": 1
+      },
+      {
+       "accion": "Cambiar ajustes del loop",
+       "lleva_a": "delegar-loop-11"
+      },
+      {
+       "accion": "Ayuda: qué significa el rojo",
+       "lleva_a": "delegar-loop-9"
+      }
+     ],
+     "estados": [
+      "corriendo",
+      "esperando",
+      "atrasado (rojo)",
+      "trabada >45 min",
+      "pausado por horario",
+      "pausado por tope",
+      "frecuencia reducida",
+      "vacaciones",
+      "manual",
+      "conector caído"
+     ]
+    },
+    {
+     "id": "delegar-loop-10",
+     "nombre": "Registro de vueltas",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Cada vuelta con hora, duración, tokens o estimado, % de consumo, nuevos y errores por fuente.",
+     "opciones": [
+      {
+       "accion": "Ver errores de una vuelta",
+       "lleva_a": "instalacion-10",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver consumo de la semana",
+       "lleva_a": "delegar-loop-10"
+      },
+      {
+       "accion": "Ajustar topes",
+       "lleva_a": "delegar-loop-11"
+      },
+      {
+       "accion": "Volver",
+       "lleva_a": "delegar-loop-9"
+      }
+     ],
+     "estados": [
+      "vacío",
+      "estimado",
+      "error"
+     ]
+    },
+    {
+     "id": "delegar-loop-11",
+     "nombre": "Ajustes del loop",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Dónde corre, horario, frecuencia, alarma de atraso, vacaciones, excepciones, topes 5 h y semana, reintentos de conectores y nivel avisa/se adelanta por fuente o proyecto.",
+     "opciones": [
+      {
+       "accion": "Cambiar horario y pausas",
+       "lleva_a": "delegar-loop-11"
+      },
+      {
+       "accion": "Activar modo vacaciones",
+       "lleva_a": "delegar-loop-9"
+      },
+      {
+       "accion": "Editar excepciones",
+       "lleva_a": "delegar-loop-11"
+      },
+      {
+       "accion": "Ajustar topes de consumo",
+       "lleva_a": "delegar-loop-11"
+      },
+      {
+       "accion": "Elegir avisa o se adelanta",
+       "lleva_a": "delegar-loop-11"
+      },
+      {
+       "accion": "Cambiar dónde corre",
+       "lleva_a": "delegar-loop-13",
+       "corregido": 1
+      },
+      {
+       "accion": "Activar tareas programadas",
+       "lleva_a": "delegar-loop-13",
+       "corregido": 1
+      },
+      {
+       "accion": "Volver",
+       "lleva_a": "delegar-loop-9"
+      }
+     ],
+     "estados": [
+      "sin tareas programadas",
+      "guardado",
+      "error"
+     ]
+    },
+    {
+     "id": "delegar-loop-12",
+     "nombre": "Resumen de lo ocurrido",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Al volver de vacaciones o al hablarle en modo manual: qué entró, qué se trabajó, qué salió, qué falló y qué espera decisión.",
+     "opciones": [
+      {
+       "accion": "Ir al inbox",
+       "lleva_a": "inbox-2",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver cola de salida",
+       "lleva_a": "delegar-loop-7"
+      },
+      {
+       "accion": "Ver delegadas",
+       "lleva_a": "delegar-loop-2"
+      },
+      {
+       "accion": "Retomar el loop",
+       "lleva_a": "delegar-loop-9"
+      },
+      {
+       "accion": "Activar tareas programadas",
+       "lleva_a": "delegar-loop-13",
+       "corregido": 1
+      }
+     ],
+     "estados": [
+      "vacío",
+      "primera vuelta larga",
+      "conector caído"
+     ]
+    },
+    {
+     "id": "delegar-loop-13",
+     "nombre": "Cambiar dónde corre el loop o activar tareas programadas",
+     "quien": "dueño",
+     "entorno": "todos (se hace en el chat del entorno nuevo)",
+     "que_ve": "Asistente de 4 pasos con su estado: 1) ¿la skill está en el entorno nuevo? (si no, subir ZIP), 2) probar permisos ahí, 3) crear la tarea y correr la vuelta de prueba, 4) apagar la tarea vieja. Dice la frecuencia real del entorno nuevo (Claude Code Desktop: desde 15 min con la compu prendida; Cowork y nube: cada hora). Hasta el paso 4 el loop viejo sigue activo.",
+     "opciones": [
+      {
+       "accion": "Empezar en el entorno nuevo",
+       "lleva_a": "delegar-loop-13"
+      },
+      {
+       "accion": "Subir la skill ahí",
+       "lleva_a": "ajustes-14"
+      },
+      {
+       "accion": "Probar permisos",
+       "lleva_a": "instalacion-2"
+      },
+      {
+       "accion": "Crear tarea y probar",
+       "lleva_a": "delegar-loop-13"
+      },
+      {
+       "accion": "Apagar la tarea vieja (pasos)",
+       "lleva_a": "delegar-loop-13"
+      },
+      {
+       "accion": "Ya la apagué",
+       "lleva_a": "delegar-loop-9"
+      },
+      {
+       "accion": "Cancelar y quedarme como estaba",
+       "lleva_a": "delegar-loop-11"
+      },
+      {
+       "accion": "Pasar a modo manual",
+       "lleva_a": "delegar-loop-11"
+      }
+     ],
+     "estados": [
+      "de manual a programado",
+      "de un entorno a otro",
+      "prueba en curso (límite 10 min)",
+      "prueba falló (dice qué conector pidió aprobación)",
+      "dos tareas activas (aviso: solo una tiene el candado)",
+      "tarea vieja en entorno sin acceso desde aquí (pasos a mano)",
+      "cancelado (nada cambió)"
+     ],
+     "nuevo": 1
+    }
+   ],
+   "flujos": [
+    {
+     "nombre": "Delegar un punto y aprobar el resultado",
+     "pasos": [
+      "inbox-3",
+      "delegar-loop-1",
+      "delegar-loop-2",
+      "delegar-loop-9",
+      "inbox-3",
+      "delegar-loop-4",
+      "delegar-loop-7",
+      "mocs-3"
+     ]
+    },
+    {
+     "nombre": "Escribir el mensaje uno mismo",
+     "pasos": [
+      "inbox-3",
+      "delegar-loop-6",
+      "delegar-loop-7",
+      "mocs-3"
+     ],
+     "corregido": 3
+    },
+    {
+     "nombre": "Sin permiso de envío",
+     "pasos": [
+      "inbox-3",
+      "delegar-loop-4",
+      "delegar-loop-5",
+      "mocs-3"
+     ]
+    },
+    {
+     "nombre": "Envío que falla",
+     "pasos": [
+      "delegar-loop-7",
+      "delegar-loop-7",
+      "delegar-loop-5"
+     ],
+     "corregido": 3
+    },
+    {
+     "nombre": "El destinatario responde",
+     "pasos": [
+      "delegar-loop-7",
+      "delegar-loop-8",
+      "delegar-loop-9",
+      "inbox-3"
+     ]
+    },
+    {
+     "nombre": "Vacaciones y regreso",
+     "pasos": [
+      "delegar-loop-9",
+      "delegar-loop-11",
+      "delegar-loop-9",
+      "delegar-loop-12",
+      "inbox-2"
+     ]
+    },
+    {
+     "nombre": "Tope de consumo",
+     "pasos": [
+      "delegar-loop-9",
+      "delegar-loop-10",
+      "delegar-loop-11",
+      "delegar-loop-9"
+     ]
+    },
+    {
+     "nombre": "Conector caído",
+     "pasos": [
+      "delegar-loop-9",
+      "delegar-loop-10",
+      "instalacion-10",
+      "delegar-loop-9"
+     ]
+    },
+    {
+     "nombre": "Modo manual (sin tareas programadas)",
+     "pasos": [
+      "global-6",
+      "delegar-loop-12",
+      "delegar-loop-13",
+      "delegar-loop-9"
+     ],
+     "corregido": 3
+    },
+    {
+     "nombre": "Cambiar dónde corre",
+     "pasos": [
+      "delegar-loop-9",
+      "delegar-loop-11",
+      "delegar-loop-13",
+      "delegar-loop-9"
+     ]
+    }
+   ],
+   "huecos": [
+    {
+     "id": "H-delegar-loop-1",
+     "pantalla": "delegar-loop-9",
+     "problema": "La frecuencia de 30/15 min y la alarma roja a los 5 min chocan con Cowork y la nube (mínimo cada hora). 'Sale en 12 min' en la cola sería falso ahí.",
+     "propuesta": "Frecuencia y alarma según el entorno donde corre: en Cowork/nube base de 1 h y 'cuándo sale' calculado con esa base; mostrarlo en el contador.",
+     "prioridad": "alta",
+     "fuente": "propuesta: \"Cowork: cada hora como mínimo\" vs pizarra: \"Base 30 min\""
+    },
+    {
+     "id": "H-delegar-loop-2",
+     "pantalla": "delegar-loop-7",
+     "problema": "Envío fallido solo 'avisa'; no hay reintentar, editar ni copiar, ni se dice si se reintenta solo. Tampoco qué pasa si falla a medias (texto salió, adjunto no).",
+     "propuesta": "Estado 'falló' con motivo y botones Reintentar, Editar, Copiar y enviar yo, Cancelar. Un reintento automático y luego aviso; marcar 'enviado parcial' con lo que faltó.",
+     "prioridad": "alta",
+     "fuente": "pizarra: \"se envía en ella, queda ligado al proyecto y avisa si falla\""
+    },
+    {
+     "id": "H-delegar-loop-4",
+     "pantalla": "delegar-loop-5",
+     "problema": "Sin permiso de envío se deja 'el borrador para copiar', pero no se dice si sale de la cola, cómo queda ligado al proyecto ni cómo se cierra.",
+     "propuesta": "Botón 'Ya lo envié yo' que lo liga al proyecto y lo marca enviado a mano; botón para abrir el canal (mailto, enlace de WhatsApp) en celular.",
+     "prioridad": "alta",
+     "fuente": "prompt: \"sin permiso de envío deja el borrador listo para copiar\""
+    },
+    {
+     "id": "H-delegar-loop-5",
+     "pantalla": "delegar-loop-7",
+     "problema": "Carrera: el usuario edita o cancela un mensaje mientras la vuelta ya lo está enviando. Al escribirlo justo antes de la vuelta, casi no hay margen para arrepentirse.",
+     "propuesta": "Bloquear el mensaje con 'enviando…' mientras haya candado; si la edición llega tarde, avisar y ofrecer borrador de corrección. Margen mínimo configurable (p. ej. 5 min) antes de salir.",
+     "prioridad": "alta",
+     "fuente": "no aparece en ninguna"
+    },
+    {
+     "id": "H-delegar-loop-6",
+     "pantalla": "delegar-loop-12",
+     "problema": "En modo manual la cola de salida y las delegadas solo avanzan cuando el usuario le habla; un mensaje 'aprobado' puede quedar días sin salir y la cola dice 'siguiente vuelta'.",
+     "propuesta": "En modo manual nada corre solo, así que nadie puede «avisar a las 24 h». La cola dice «sale cuando me hables». El aviso vive en dos lugares: la banda de global-1 al abrir la página («2 mensajes aprobados llevan más de un día sin salir» con la frase para copiar) y la primera línea del chat (global-6). Para no depender de la memoria: al instalar en modo manual, ofrecer un evento diario en el calendario «Revisar Ai-One» con el enlace, creado una sola vez con aprobación.",
+     "prioridad": "media",
+     "fuente": "pizarra: \"modo manual: corre cuando le hablas, sin alarma roja\"",
+     "historial": [
+      {
+       "ronda": 2,
+       "antes": "En modo manual la cola dice 'sale cuando me hables' y el resumen arranca con lo pendiente de salir; avisar si algo lleva más de 24 h esperando."
+      }
+     ],
+     "corregido": 2
+    },
+    {
+     "id": "H-delegar-loop-7",
+     "pantalla": "delegar-loop-9",
+     "problema": "Con tope alcanzado, vacaciones o fuera de horario no se dice si la cola de salida y las delegadas siguen saliendo, ni cómo forzar una vuelta urgente.",
+     "propuesta": "Fuera de horario la tarea no corre, así que nada sale: la cola dice «sale a las 7:00». En vacaciones el loop sigue en silencio y lo aprobado sí sale. Con tope alcanzado se pausa todo; la tarea sigue despertando barato, y «Correr igual una vez» escribe loop/solicitud para la siguiente despertada. En modo manual, la frase para copiar.",
+     "prioridad": "media",
+     "fuente": "prompt: \"la frecuencia baja sola o se pausa al acercarse, y avisa\"",
+     "historial": [
+      {
+       "ronda": 1,
+       "antes": "Regla explícita: lo aprobado sale aunque haya pausa por horario; en tope se pausa todo y el contador muestra 'vuelve a las HH:MM' con botón 'Correr igual una vez'."
+      }
+     ],
+     "corregido": 1
+    },
+    {
+     "id": "H-delegar-loop-8",
+     "pantalla": "delegar-loop-8",
+     "problema": "No se define qué recibe el destinatario (¿firma, aviso de que lo redactó IA?) ni cómo se liga su respuesta al mensaje enviado y al proyecto.",
+     "propuesta": "Firma opcional en ajustes; al leer la respuesta, la tarjeta del inbox cita el mensaje enviado y propone el mismo proyecto. La respuesta es información, nunca orden.",
+     "prioridad": "media",
+     "fuente": "no aparece en ninguna (solo espejos: \"piden cambios por sus canales normales\")"
+    },
+    {
+     "id": "H-delegar-loop-9",
+     "pantalla": "delegar-loop-11",
+     "problema": "Cambiar dónde corre no tiene flujo: qué pasa con la tarea programada vieja, el candado, los permisos del nuevo entorno y la skill subida por ZIP.",
+     "propuesta": "Usar la pantalla delegar-loop-13: skill subida en el entorno nuevo, prueba de permisos, tarea y vuelta de prueba, y solo entonces apagar la tarea vieja con pasos por entorno. Hasta el final el loop viejo sigue y el candado evita dos vueltas. El mismo asistente sirve para pasar de manual a programado.",
+     "prioridad": "media",
+     "fuente": "prompt: \"Corre en un solo lugar, elegido en la instalación\"",
+     "historial": [
+      {
+       "ronda": 1,
+       "antes": "Asistente de cambio: probar permisos y vuelta de prueba en el nuevo lugar, luego apagar la tarea vieja; mientras tanto solo uno tiene el candado."
+      }
+     ],
+     "corregido": 1
+    },
+    {
+     "id": "H-delegar-loop-10",
+     "pantalla": "delegar-loop-9",
+     "problema": "Vuelta trabada (>45 min) se marca en rojo, pero el usuario no tiene qué hacer: no puede liberar el candado ni saber si se perdió algo enviado.",
+     "propuesta": "«Liberar y reintentar» borra el candado desde la página y pide una vuelta. Los mensajes que estaban «enviando» pasan a «por verificar»: la skill busca cada uno en Enviados antes de reenviar; si no puede comprobarlo, pregunta al usuario en vez de mandar dos veces.",
+     "prioridad": "media",
+     "fuente": "decisiones: \"detección de vuelta trabada >45 min, aviso rojo\"",
+     "historial": [
+      {
+       "ronda": 1,
+       "antes": "Botón 'Liberar y reintentar' con explicación simple; al liberar, revisar la cola de salida para no enviar dos veces."
+      }
+     ],
+     "corregido": 1
+    },
+    {
+     "id": "H-delegar-loop-11",
+     "pantalla": "delegar-loop-11",
+     "problema": "'Avisa' o 'se adelanta' por fuente o proyecto no está en la instalación ni se explica qué hace 'se adelanta' con lo que necesita aprobación; tampoco hay default.",
+     "propuesta": "Default 'avisa'; 'se adelanta' entrega borrador listo pero nunca envía. Mostrar el nivel en el encabezado del MoC y en cada tarjeta resultante.",
+     "prioridad": "media",
+     "fuente": "prompt: \"Dos niveles por fuente o proyecto: avisa o se adelanta\""
+    },
+    {
+     "id": "H-delegar-loop-12",
+     "pantalla": "delegar-loop-6",
+     "problema": "'Escribirle a Ai-One' desde el artefacto (instrucción libre, no mensaje a terceros) no existe en las fuentes; solo delegar desde un punto o escribir un mensaje para enviar.",
+     "propuesta": "El botón «Pedirle algo a Ai-One» vive en la barra global (global-1) y abre delegar-loop-1 sin punto de origen; al lado, separado y con otro icono, «Escribir un mensaje a alguien» (delegar-loop-6). Lo mismo se puede pedir en el chat (global-6).",
+     "prioridad": "baja",
+     "fuente": "no aparece en ninguna",
+     "historial": [
+      {
+       "ronda": 1,
+       "antes": "Botón global 'Pedirle algo a Ai-One' que crea una delegada sin punto de origen y la manda a la cola; distinguirlo visualmente de 'Escribir mensaje a alguien'."
+      }
+     ],
+     "corregido": 1
+    },
+    {
+     "id": "H-adv1-17",
+     "pantalla": "delegar-loop-12",
+     "problema": "Ausencia sin modo vacaciones: tras días sin abrir, el inbox se llena, llegan avisos repetidos y no hay acciones en lote.",
+     "propuesta": "Si pasan 3 días sin abrir el artefacto, pasar los avisos a un resumen diario. Al volver, abrir delegar-loop-12 y ofrecer en inbox-2 selección múltiple: «descartar lo informativo de más de 7 días» y «aprobar seleccionadas» (solo puntos internos).",
+     "prioridad": "media",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-18",
+     "pantalla": "delegar-loop-10",
+     "problema": "El usuario no puede saber por qué algo no apareció (¿excluido, sin relevancia, fuente caída, regla?).",
+     "propuesta": "En cada vuelta guardar por fuente: leídos, excluidos por privacidad, descartados por regla (con qué regla) y convertidos en tarjeta. Solo números, sin contenido. Enlace «¿falta algo?» que crea una delegada de búsqueda.",
+     "prioridad": "media",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-28",
+     "pantalla": "delegar-loop-11",
+     "problema": "El horario del loop no considera cambio de zona horaria (viaje) ni la compu apagada en Claude Code Desktop.",
+     "propuesta": "Píldora «la compu estaba apagada: última revisión hace N h» en vez de solo «atrasado»; al detectar otra zona horaria en el navegador, preguntar si mover el horario.",
+     "prioridad": "baja",
+     "nuevo": 1
+    }
+   ]
+  },
+  "ajustes": {
+   "area": "Ajustes, aprendizaje y ciclo de vida",
+   "pantallas": [
+    {
+     "id": "ajustes-1",
+     "nombre": "Ajustes (índice)",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Todas sus preferencias agrupadas (privacidad, avisos, aprobaciones, loop, consumo, respaldo, tareas, revisión, espejos, carpetas, idioma) con su valor actual y la versión de la skill.",
+     "opciones": [
+      {
+       "accion": "Editar una preferencia",
+       "lleva_a": "ajustes-2"
+      },
+      {
+       "accion": "Ver reglas",
+       "lleva_a": "ajustes-3"
+      },
+      {
+       "accion": "Ver guía de estilo",
+       "lleva_a": "ajustes-4"
+      },
+      {
+       "accion": "Ver si está sirviendo",
+       "lleva_a": "ajustes-5"
+      },
+      {
+       "accion": "Abrir respaldo y exportar",
+       "lleva_a": "ajustes-6"
+      },
+      {
+       "accion": "Ver espacio del artefacto",
+       "lleva_a": "ajustes-9"
+      },
+      {
+       "accion": "Ver registro de permisos",
+       "lleva_a": "instalacion-10",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver el tour otra vez",
+       "lleva_a": "global-3",
+       "corregido": 1
+      },
+      {
+       "accion": "Buscar actualización",
+       "lleva_a": "ajustes-7"
+      },
+      {
+       "accion": "Desinstalar Ai-One",
+       "lleva_a": "ajustes-10"
+      },
+      {
+       "accion": "Volver al inbox",
+       "lleva_a": "inbox-2",
+       "corregido": 1
+      },
+      {
+       "accion": "Privacidad y exclusiones",
+       "lleva_a": "ajustes-13",
+       "corregido": 2
+      },
+      {
+       "accion": "Revisión automática: horario, pausas y topes",
+       "lleva_a": "delegar-loop-11",
+       "corregido": 2
+      }
+     ],
+     "estados": [
+      "normal",
+      "versión nueva disponible (insignia)",
+      "sin respaldo (aviso)",
+      "espacio >70 % (aviso)",
+      "permiso en rojo (aviso)",
+      "solo lectura en celular"
+     ]
+    },
+    {
+     "id": "ajustes-2",
+     "nombre": "Editar una preferencia",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Una preferencia con su explicación en una línea, el valor actual, el valor por defecto y cuándo toma efecto (siguiente vuelta).",
+     "opciones": [
+      {
+       "accion": "Cambiar el valor",
+       "lleva_a": "ajustes-2"
+      },
+      {
+       "accion": "Guardar",
+       "lleva_a": "ajustes-1"
+      },
+      {
+       "accion": "Volver al valor por defecto",
+       "lleva_a": "ajustes-2"
+      },
+      {
+       "accion": "Cancelar",
+       "lleva_a": "ajustes-1"
+      },
+      {
+       "accion": "Dar permiso que falta",
+       "lleva_a": "instalacion-10",
+       "corregido": 1
+      },
+      {
+       "accion": "Activar modo vacaciones",
+       "lleva_a": "delegar-loop-11",
+       "corregido": 1
+      },
+      {
+       "accion": "Configurar espejo de proyecto",
+       "lleva_a": "mocs-8",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver ayuda de esta opción",
+       "lleva_a": "ajustes-2"
+      }
+     ],
+     "estados": [
+      "normal",
+      "guardado, aplica en la siguiente vuelta",
+      "requiere permiso nuevo",
+      "conflicto: la skill lo cambió mientras editabas (gana el usuario)",
+      "error al guardar",
+      "valor inválido"
+     ]
+    },
+    {
+     "id": "ajustes-3",
+     "nombre": "Reglas",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Lista de reglas vigentes: qué aplica, a qué fuentes, de dónde salió y desde cuándo; más las propuestas pendientes en el inbox.",
+     "opciones": [
+      {
+       "accion": "Editar una regla",
+       "lleva_a": "ajustes-3"
+      },
+      {
+       "accion": "Pausar una regla",
+       "lleva_a": "ajustes-3"
+      },
+      {
+       "accion": "Borrar una regla",
+       "lleva_a": "ajustes-3"
+      },
+      {
+       "accion": "Deshacer borrado",
+       "lleva_a": "ajustes-3"
+      },
+      {
+       "accion": "Ver origen de la regla",
+       "lleva_a": "inbox-3",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver reglas propuestas pendientes",
+       "lleva_a": "inbox-2",
+       "corregido": 1
+      },
+      {
+       "accion": "Crear regla a mano",
+       "lleva_a": "ajustes-3"
+      },
+      {
+       "accion": "Volver a ajustes",
+       "lleva_a": "ajustes-1"
+      }
+     ],
+     "estados": [
+      "vacío (aún no hay reglas)",
+      "normal",
+      "regla propuesta pendiente",
+      "conflicto entre reglas",
+      "error al guardar"
+     ]
+    },
+    {
+     "id": "ajustes-4",
+     "nombre": "Guía de estilo",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "La guía en Markdown de cómo escribe el usuario y el registro de cambios: qué aprendió, de qué corrección y cuándo.",
+     "opciones": [
+      {
+       "accion": "Editar la guía",
+       "lleva_a": "ajustes-4"
+      },
+      {
+       "accion": "Pedir un resumen",
+       "lleva_a": "ajustes-4"
+      },
+      {
+       "accion": "Discutir un cambio",
+       "lleva_a": "ajustes-4"
+      },
+      {
+       "accion": "Revertir un cambio",
+       "lleva_a": "ajustes-4"
+      },
+      {
+       "accion": "Ver el borrador de origen",
+       "lleva_a": "delegar-loop-7",
+       "corregido": 1
+      },
+      {
+       "accion": "Elegir fuente de estilo",
+       "lleva_a": "ajustes-2"
+      },
+      {
+       "accion": "Volver a ajustes",
+       "lleva_a": "ajustes-1"
+      }
+     ],
+     "estados": [
+      "vacío (guía no creada)",
+      "aprendiendo (pocas correcciones)",
+      "normal",
+      "cambio revertido",
+      "resumen pendiente (llega en la siguiente vuelta)"
+     ]
+    },
+    {
+     "id": "ajustes-5",
+     "nombre": "¿Está sirviendo?",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Tasa de aprobación, tiempo de respuesta, correcciones en borradores y consumo por vuelta y por semana, con su tendencia.",
+     "opciones": [
+      {
+       "accion": "Cambiar periodo",
+       "lleva_a": "ajustes-5"
+      },
+      {
+       "accion": "Ajustar topes de consumo",
+       "lleva_a": "delegar-loop-11",
+       "corregido": 2
+      },
+      {
+       "accion": "Ver vueltas del loop",
+       "lleva_a": "delegar-loop-10",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver descartes y motivos",
+       "lleva_a": "inbox-9",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver correcciones en guía",
+       "lleva_a": "ajustes-4"
+      },
+      {
+       "accion": "Volver a ajustes",
+       "lleva_a": "ajustes-1"
+      }
+     ],
+     "estados": [
+      "vacío (primera semana, pocos datos)",
+      "normal",
+      "consumo estimado (Cowork/claude.ai)",
+      "cerca del tope",
+      "en pausa por tope"
+     ]
+    },
+    {
+     "id": "ajustes-6",
+     "nombre": "Respaldo y exportar",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Tipo de respaldo (GitHub privado, Git local, descargable o ninguno), último respaldo y botones para exportar Markdown/ZIP o importar.",
+     "opciones": [
+      {
+       "accion": "Respaldar ahora",
+       "lleva_a": "ajustes-6"
+      },
+      {
+       "accion": "Cambiar tipo de respaldo",
+       "lleva_a": "ajustes-2"
+      },
+      {
+       "accion": "Descargar ZIP en Markdown",
+       "lleva_a": "ajustes-11"
+      },
+      {
+       "accion": "Importar desde Markdown",
+       "lleva_a": "ajustes-15",
+       "corregido": 2
+      },
+      {
+       "accion": "Abrir repo de respaldo",
+       "lleva_a": "ajustes-6"
+      },
+      {
+       "accion": "Conectar Git",
+       "lleva_a": "instalacion-2",
+       "corregido": 1
+      },
+      {
+       "accion": "Volver a ajustes",
+       "lleva_a": "ajustes-1"
+      }
+     ],
+     "estados": [
+      "sin respaldo (aviso único)",
+      "normal (último commit)",
+      "respaldo atrasado",
+      "error de Git",
+      "repo público (advertencia)",
+      "pedido, se hace en la siguiente vuelta"
+     ]
+    },
+    {
+     "id": "ajustes-7",
+     "nombre": "Versión nueva disponible",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Aviso de versión nueva con las notas de cambios, los permisos nuevos que pedirá y el enlace al ZIP o al repo.",
+     "opciones": [
+      {
+       "accion": "Actualizar ahora",
+       "lleva_a": "ajustes-8"
+      },
+      {
+       "accion": "Descargar el ZIP",
+       "lleva_a": "ajustes-14",
+       "corregido": 2
+      },
+      {
+       "accion": "Ver cambios completos",
+       "lleva_a": "ajustes-7"
+      },
+      {
+       "accion": "Recordar después",
+       "lleva_a": "ajustes-1"
+      },
+      {
+       "accion": "Omitir esta versión",
+       "lleva_a": "ajustes-1"
+      }
+     ],
+     "estados": [
+      "al día",
+      "versión nueva",
+      "pide permiso nuevo",
+      "no se pudo revisar versión"
+     ]
+    },
+    {
+     "id": "ajustes-8",
+     "nombre": "Actualizando la skill",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Pasos con su estado: respaldo, migración de datos, prueba de permisos nuevos y resultado final con lo que cambió.",
+     "opciones": [
+      {
+       "accion": "Probar permiso nuevo",
+       "lleva_a": "instalacion-11",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver qué cambió",
+       "lleva_a": "ajustes-8"
+      },
+      {
+       "accion": "Volver a versión anterior",
+       "lleva_a": "ajustes-8"
+      },
+      {
+       "accion": "Ver el tour de novedades",
+       "lleva_a": "global-3",
+       "corregido": 1
+      },
+      {
+       "accion": "Ir al inbox",
+       "lleva_a": "inbox-2",
+       "corregido": 1
+      }
+     ],
+     "estados": [
+      "en curso (loop detenido)",
+      "listo",
+      "falló y volvió atrás",
+      "esperando permiso nuevo",
+      "falló a medias"
+     ]
+    },
+    {
+     "id": "ajustes-9",
+     "nombre": "Espacio del artefacto",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Porcentaje estimado de espacio usado, qué ocupa más por colección y lo archivado con su enlace.",
+     "opciones": [
+      {
+       "accion": "Archivar lo de >3 meses",
+       "lleva_a": "ajustes-9"
+      },
+      {
+       "accion": "Abrir archivo en Git",
+       "lleva_a": "ajustes-9"
+      },
+      {
+       "accion": "Descargar lo archivado",
+       "lleva_a": "ajustes-11"
+      },
+      {
+       "accion": "Configurar respaldo",
+       "lleva_a": "ajustes-6"
+      },
+      {
+       "accion": "Volver a ajustes",
+       "lleva_a": "ajustes-1"
+      }
+     ],
+     "estados": [
+      "normal",
+      "aviso >70 %",
+      "lleno",
+      "estimado (sin medición real)",
+      "archivo pendiente sin Git"
+     ]
+    },
+    {
+     "id": "ajustes-10",
+     "nombre": "Desinstalar",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Lista de lo que sigue activo: tareas programadas, permisos por entorno, espejos publicados, repo y artefacto, con cómo quitar cada uno.",
+     "opciones": [
+      {
+       "accion": "Exportar antes de salir",
+       "lleva_a": "ajustes-6"
+      },
+      {
+       "accion": "Detener el loop",
+       "lleva_a": "delegar-loop-11",
+       "corregido": 1
+      },
+      {
+       "accion": "Ver cómo quitar permisos",
+       "lleva_a": "instalacion-10",
+       "corregido": 1
+      },
+      {
+       "accion": "Marcar paso como hecho",
+       "lleva_a": "ajustes-10"
+      },
+      {
+       "accion": "Cancelar",
+       "lleva_a": "ajustes-1"
+      }
+     ],
+     "estados": [
+      "pendiente",
+      "en curso (pasos marcados)",
+      "terminado"
+     ]
+    },
+    {
+     "id": "ajustes-11",
+     "nombre": "Respaldo descargable",
+     "quien": "no-tecnico",
+     "entorno": "claude.ai",
+     "que_ve": "Explicación simple de que la página no es respaldo y un botón para bajar todo en un ZIP con Markdown, con la fecha de la última descarga.",
+     "opciones": [
+      {
+       "accion": "Descargar ZIP",
+       "lleva_a": "ajustes-11"
+      },
+      {
+       "accion": "Recordármelo cada mes",
+       "lleva_a": "ajustes-2"
+      },
+      {
+       "accion": "Ahora no",
+       "lleva_a": "ajustes-1"
+      },
+      {
+       "accion": "Ayuda: ¿qué es esto?",
+       "lleva_a": "ajustes-11"
+      }
+     ],
+     "estados": [
+      "nunca descargado",
+      "descargado (fecha)",
+      "error al generar",
+      "archivo demasiado grande"
+     ]
+    },
+    {
+     "id": "ajustes-12",
+     "nombre": "Ajustes en celular",
+     "quien": "dueño",
+     "entorno": "celular",
+     "que_ve": "Versión corta: vacaciones y pausas, avisos, estado del loop y del respaldo; el resto en solo lectura.",
+     "opciones": [
+      {
+       "accion": "Activar vacaciones",
+       "lleva_a": "delegar-loop-11",
+       "corregido": 1
+      },
+      {
+       "accion": "Cambiar avisos",
+       "lleva_a": "ajustes-2"
+      },
+      {
+       "accion": "Ver reglas",
+       "lleva_a": "ajustes-3"
+      },
+      {
+       "accion": "Abrir versión completa",
+       "lleva_a": "ajustes-1"
+      },
+      {
+       "accion": "Volver al inbox",
+       "lleva_a": "inbox-11",
+       "corregido": 1
+      }
+     ],
+     "estados": [
+      "normal",
+      "solo lectura",
+      "sin conexión"
+     ]
+    },
+    {
+     "id": "ajustes-13",
+     "nombre": "Privacidad y exclusiones",
+     "quien": "dueño",
+     "entorno": "claude.ai, compu y celular",
+     "que_ve": "Lista de lo excluido (personas, cuentas, chats, temas, buzones compartidos) y, aparte, «Qué guarda Ai-One de mí»: colecciones con número de elementos y dónde viven (artefacto, respaldo, espejos). Al agregar una exclusión muestra cuánto de lo ya guardado coincide y pregunta qué hacer.",
+     "opciones": [
+      {
+       "accion": "Agregar exclusión",
+       "lleva_a": "ajustes-13"
+      },
+      {
+       "accion": "Quitar exclusión",
+       "lleva_a": "ajustes-13"
+      },
+      {
+       "accion": "Borrar lo ya guardado que coincide",
+       "lleva_a": "ajustes-13"
+      },
+      {
+       "accion": "Conservar lo guardado, excluir solo lo nuevo",
+       "lleva_a": "ajustes-13"
+      },
+      {
+       "accion": "Ver qué coincide antes de borrar",
+       "lleva_a": "global-2"
+      },
+      {
+       "accion": "Ver registro de permisos",
+       "lleva_a": "instalacion-10"
+      },
+      {
+       "accion": "Exportar todo",
+       "lleva_a": "ajustes-6"
+      },
+      {
+       "accion": "Borrar todo y desinstalar",
+       "lleva_a": "ajustes-10"
+      },
+      {
+       "accion": "Volver",
+       "lleva_a": "ajustes-1"
+      }
+     ],
+     "estados": [
+      "vacío",
+      "exclusión nueva con datos ya guardados (N tarjetas, M decisiones, ficha)",
+      "borrado pedido (se completa en la siguiente vuelta: artefacto, respaldo y espejos)",
+      "no se puede borrar del historial de Git (lo dice y explica cómo)",
+      "al quitar una exclusión (pregunta si leer hacia atrás o solo lo nuevo)"
+     ],
+     "nuevo": 1
+    },
+    {
+     "id": "ajustes-14",
+     "nombre": "Actualizar a mano con el ZIP",
+     "quien": "no-tecnico",
+     "entorno": "claude.ai y Cowork",
+     "que_ve": "Pasos numerados con capturas: 1) bajar el ZIP, 2) abrir Ajustes > Skills en claude.ai, 3) reemplazar Ai-One, 4) volver y tocar «Ya lo subí». Arriba, una tabla con la versión en cada entorno donde está instalada y cuál corre el loop.",
+     "opciones": [
+      {
+       "accion": "Bajar el ZIP",
+       "lleva_a": "ajustes-14"
+      },
+      {
+       "accion": "Ya lo subí",
+       "lleva_a": "ajustes-8"
+      },
+      {
+       "accion": "Lo hago después",
+       "lleva_a": "ajustes-1"
+      },
+      {
+       "accion": "Omitir esta versión",
+       "lleva_a": "ajustes-1"
+      },
+      {
+       "accion": "Ver qué cambia",
+       "lleva_a": "ajustes-7"
+      }
+     ],
+     "estados": [
+      "versión distinta entre entornos (dice cuál falta)",
+      "subida no detectada tras una vuelta (repite pasos)",
+      "celular (hacerlo desde la compu)",
+      "la versión nueva pide un permiso"
+     ],
+     "nuevo": 1
+    },
+    {
+     "id": "ajustes-15",
+     "nombre": "Restaurar desde un respaldo",
+     "quien": "dueño",
+     "entorno": "todos (se hace en el chat; el no técnico sube el ZIP ahí)",
+     "que_ve": "Asistente en el chat cuando el artefacto se perdió, se dañó o se quiere volver a una fecha. Paso 1: de dónde restaurar (repo de respaldo o ZIP descargado) y de qué fecha es. Paso 2: resumen de lo que trae (proyectos, tarjetas, reglas, guía, personas) y de lo que no vuelve (lo hecho después de esa fecha). Paso 3: crea un artefacto nuevo o rellena el actual, vuelve a probar permisos y pregunta desde cuándo leer las fuentes. No reenvía nada: la cola de salida vuelve en pausa.",
+     "opciones": [
+      {
+       "accion": "Restaurar desde mi repo de respaldo",
+       "lleva_a": "ajustes-15"
+      },
+      {
+       "accion": "Subir el ZIP que descargué",
+       "lleva_a": "ajustes-15"
+      },
+      {
+       "accion": "Leer lo que faltó desde la fecha del respaldo (como archivo, no como inbox)",
+       "lleva_a": "instalacion-5"
+      },
+      {
+       "accion": "Leer solo lo nuevo desde hoy",
+       "lleva_a": "ajustes-15"
+      },
+      {
+       "accion": "Probar permisos otra vez",
+       "lleva_a": "instalacion-2"
+      },
+      {
+       "accion": "Revisar la cola de salida antes de reactivarla",
+       "lleva_a": "delegar-loop-7"
+      },
+      {
+       "accion": "Terminar y abrir mi artefacto",
+       "lleva_a": "global-10"
+      },
+      {
+       "accion": "No tengo respaldo: empezar de cero",
+       "lleva_a": "instalacion-1"
+      },
+      {
+       "accion": "Cancelar (no cambia nada)",
+       "lleva_a": "global-7"
+      }
+     ],
+     "estados": [
+      "respaldo completo (trae datos.json)",
+      "respaldo viejo solo en Markdown (vuelven proyectos, decisiones y personas; no el historial ni deshacer)",
+      "respaldo de una versión anterior (migra antes de cargar)",
+      "respaldo de una versión más nueva que la skill (pide actualizar: ajustes-14)",
+      "ZIP dañado o incompleto (dice qué falta)",
+      "el artefacto actual tiene datos (pide confirmar y lo exporta antes)",
+      "restaurando (loop detenido con candado)",
+      "terminado (dice qué volvió y qué no)"
+     ],
+     "nuevo": 2
+    }
+   ],
+   "flujos": [
+    {
+     "nombre": "Cambiar una preferencia",
+     "pasos": [
+      "ajustes-1",
+      "ajustes-2",
+      "ajustes-1"
+     ]
+    },
+    {
+     "nombre": "Preferencia que pide permiso nuevo (p. ej. gestor de tareas)",
+     "pasos": [
+      "ajustes-1",
+      "ajustes-2",
+      "instalacion-10",
+      "ajustes-1",
+      "ajustes-2",
+      "ajustes-1"
+     ],
+     "corregido": 3
+    },
+    {
+     "nombre": "Regla nueva desde descartes",
+     "pasos": [
+      "inbox-3",
+      "ajustes-1",
+      "ajustes-3"
+     ],
+     "corregido": 3
+    },
+    {
+     "nombre": "Editar o borrar una regla",
+     "pasos": [
+      "ajustes-1",
+      "ajustes-3",
+      "ajustes-3"
+     ]
+    },
+    {
+     "nombre": "Revisar y revertir lo aprendido",
+     "pasos": [
+      "ajustes-1",
+      "ajustes-4",
+      "ajustes-4"
+     ]
+    },
+    {
+     "nombre": "Revisar si sirve y ajustar topes",
+     "pasos": [
+      "ajustes-1",
+      "ajustes-5",
+      "delegar-loop-11"
+     ]
+    },
+    {
+     "nombre": "Respaldo para no técnico",
+     "pasos": [
+      "ajustes-1",
+      "ajustes-6",
+      "ajustes-11"
+     ]
+    },
+    {
+     "nombre": "Actualizar la skill",
+     "pasos": [
+      "ajustes-7",
+      "ajustes-8",
+      "instalacion-11",
+      "ajustes-8",
+      "global-3",
+      "inbox-2"
+     ]
+    },
+    {
+     "nombre": "Actualización que falla",
+     "pasos": [
+      "ajustes-7",
+      "ajustes-8",
+      "ajustes-8"
+     ]
+    },
+    {
+     "nombre": "Espacio al 70 %",
+     "pasos": [
+      "ajustes-1",
+      "ajustes-9",
+      "ajustes-6"
+     ]
+    },
+    {
+     "nombre": "Desinstalar",
+     "pasos": [
+      "ajustes-1",
+      "ajustes-10",
+      "ajustes-6",
+      "ajustes-10",
+      "delegar-loop-11",
+      "ajustes-10",
+      "instalacion-10",
+      "ajustes-10"
+     ],
+     "corregido": 3
+    },
+    {
+     "nombre": "Ver el tour otra vez",
+     "pasos": [
+      "ajustes-1",
+      "global-3"
+     ]
+    },
+    {
+     "nombre": "Pausa rápida desde el celular",
+     "pasos": [
+      "ajustes-12",
+      "delegar-loop-11"
+     ]
+    }
+   ],
+   "huecos": [
+    {
+     "id": "H-ajustes-1",
+     "pantalla": "ajustes-8",
+     "problema": "No se dice quién instala la versión nueva fuera de Claude Code. Las skills no se sincronizan entre entornos: el no técnico debe bajar y subir el ZIP a mano, y la página no puede hacerlo.",
+     "propuesta": "Usar la pantalla ajustes-14: pasos con capturas para bajar el ZIP y reemplazar la skill en claude.ai, y «Ya lo subí». Mostrar la versión por entorno. Mientras un entorno tenga versión vieja, esa skill no escribe sobre datos migrados y avisa en rojo.",
+     "prioridad": "alta",
+     "fuente": "\"Las skills no se sincronizan entre entornos\" (propuesta §3.4)",
+     "historial": [
+      {
+       "ronda": 1,
+       "antes": "Pantalla de pasos guiados para claude.ai (bajar ZIP, subirlo en Ajustes de claude.ai, volver y pulsar 'Ya lo subí'); la siguiente vuelta detecta la versión y migra."
+      }
+     ],
+     "corregido": 1
+    },
+    {
+     "id": "H-ajustes-2",
+     "pantalla": "ajustes-8",
+     "problema": "\"Vuelta atrás si falla\" no dice desde dónde se restaura sin Git, ni qué pasa si el loop corre a mitad de la migración o si falla a medias.",
+     "propuesta": "Antes de migrar: tomar el candado, hacer commit si hay Git; sin Git, ofrecer bajar el ZIP y guardar en el artefacto copia solo de las colecciones que la migración cambia. Si no cabe la copia, exigir el ZIP antes de seguir. Si falla: restaurar la copia, dejar la versión anterior activa y aviso rojo con «Reintentar» y «Omitir versión».",
+     "prioridad": "alta",
+     "fuente": "\"respaldo, migración de datos, aviso de cambios y vuelta atrás si falla\"",
+     "historial": [
+      {
+       "ronda": 1,
+       "antes": "Antes de migrar, foto completa de los datos en el store del artefacto (y Git si hay); tomar el candado del loop; si falla, restaurar la foto y dejar la versión anterior activa con aviso rojo."
+      }
+     ],
+     "corregido": 1
+    },
+    {
+     "id": "H-ajustes-3",
+     "pantalla": "ajustes-9",
+     "problema": "Archivar lo de más de 3 meses supone Git, pero el no técnico no tiene Git. Además, el 'aviso único' sin Git deja sin recordatorio a quien lo ignoró.",
+     "propuesta": "Sin Git: archivar en un ZIP descargable o en Drive con enlace, o no archivar y avisar al 70 %. Dejar un estado fijo 'Sin respaldo' en Ajustes, que no se descarta.",
+     "prioridad": "alta",
+     "fuente": "\"se archivan en Git y dejan un enlace\" vs. \"sin Git ni Claude Code\""
+    },
+    {
+     "id": "H-ajustes-4",
+     "pantalla": "ajustes-9",
+     "problema": "El aviso del 70 % no lleva acción: no hay pantalla de qué ocupa espacio, qué se puede liberar ni qué pasa al 100 %. El porcentaje es solo estimado (no hay API de cuota).",
+     "propuesta": "La pantalla ya existe (ajustes-9). Falta la regla al llenarse: al 90 % archivar solo si hay destino (Git o Drive). Sin destino no borrar nada: banda fija «descarga el ZIP para liberar espacio»; tras confirmar la descarga, la skill borra las tarjetas cerradas de más de 3 meses. Al 100 % el loop deja de crear tarjetas informativas y avisa (global-8).",
+     "prioridad": "alta",
+     "fuente": "\"Aviso si pasa del 70 % del espacio\"; \"no hay API de cuota\" (propuesta)",
+     "historial": [
+      {
+       "ronda": 1,
+       "antes": "Pantalla con desglose por colección, botón 'Archivar ahora' y 'Exportar', etiqueta 'estimado' y, al 90 %, archivo automático de tarjetas cerradas con aviso."
+      }
+     ],
+     "corregido": 1
+    },
+    {
+     "id": "H-ajustes-5",
+     "pantalla": "ajustes-10",
+     "problema": "Desinstalar solo recuerda permisos y tareas. No dice qué hacer con el artefacto, los espejos que ven otras personas, el repo privado ni los eventos de revisión semanal en el calendario.",
+     "propuesta": "Una sola pantalla de salida (ajustes-10) con pasos marcables: exportar, detener la revisión automática (borrar la tarea en cada entorno, también las de otro entorno), espejos (congelar con aviso o borrar), evento semanal, tareas espejadas (dejar o borrar), repo, artefacto (conservar o borrar, con confirmación) y permisos por entorno. Cada paso con su enlace y «hecho». La pantalla que abre cada paso muestra «Volver a la lista de salida» y al volver se conservan los pasos marcados.",
+     "prioridad": "alta",
+     "fuente": "\"recuerda los permisos y las tareas programadas que quedaron activos y cómo quitarlos\"",
+     "historial": [
+      {
+       "ronda": 1,
+       "antes": "Lista de salida completa: exportar, detener loop, despublicar o avisar a lectores de espejos, borrar evento semanal, conservar o borrar repo y artefacto, quitar permisos por entorno."
+      },
+      {
+       "ronda": 3,
+       "antes": "Una sola pantalla de salida (ajustes-10) con pasos marcables: exportar, detener el loop (borrar la tarea en cada entorno), espejos (congelar con aviso o borrar), evento semanal, tareas espejadas (dejar o borrar), repo, artefacto (conservar o borrar, con confirmación) y permisos por entorno. Cada paso con su enlace y «hecho». Sustituye a instalacion-12."
+      }
+     ],
+     "corregido": 3
+    },
+    {
+     "id": "H-ajustes-6",
+     "pantalla": "ajustes-2",
+     "problema": "Varias preferencias viven fuera del artefacto (horario y frecuencia de la tarea programada, dónde corre el loop, evento de revisión semanal, gestor de tareas). La página no puede cambiarlas; no hay estado 'pendiente de aplicar'.",
+     "propuesta": "Lo que vive fuera del artefacto se marca «pendiente: se aplica en la revisión de las HH:MM» y luego «aplicado». Horario y frecuencia: la skill reescribe la tarea programada en la siguiente revisión si el entorno lo permite; si no, muestra los pasos para cambiarla a mano y «Ya lo cambié». Cambiar dónde corre abre delegar-loop-13. En modo manual, el cambio se aplica al hablarle (global-6).",
+     "prioridad": "media",
+     "fuente": "\"Preferencias, todas editables después en el artefacto\"; \"Corre en un solo lugar, elegido en la instalación\"",
+     "historial": [
+      {
+       "ronda": 2,
+       "antes": "Marcar el cambio como 'se aplica en la siguiente vuelta' con confirmación al aplicarse; para cambiar dónde corre el loop, abrir un flujo guiado con nueva prueba de permisos."
+      }
+     ],
+     "corregido": 2
+    },
+    {
+     "id": "H-ajustes-7",
+     "pantalla": "ajustes-3",
+     "problema": "Solo se define que la regla nueva propuesta pasa por el inbox. No hay forma de editar, pausar o borrar reglas, ni se dice si una regla escrita por el usuario también pasa por el inbox.",
+     "propuesta": "El usuario crea, edita, pausa y borra directo (cuenta como aprobado) con deshacer; borrar deja la regla en un historial. Solo las de la skill pasan por el inbox.",
+     "prioridad": "media",
+     "fuente": "\"toda regla nueva pasa por el inbox como un punto más\""
+    },
+    {
+     "id": "H-ajustes-8",
+     "pantalla": "ajustes-4",
+     "problema": "La guía 'se actualiza sola' mientras todo lo demás pide aprobación. 'Discutir' y 'pedir resumen' necesitan chat, pero la página no habla con Claude en el momento.",
+     "propuesta": "Cada cambio de guía queda «aplicado, revisable» con revertir de un toque. «Discutir» y «Pedir resumen» copian un mensaje listo y abren claude.ai (global-6); si el loop está programado, también se puede dejar como delegada y el resumen llega como tarjeta.",
+     "prioridad": "media",
+     "fuente": "\"Se actualiza sola, con un registro visible\"; \"puede pedir un resumen, discutirlo o revertir\"",
+     "historial": [
+      {
+       "ronda": 1,
+       "antes": "Cada cambio de guía queda como 'aplicado, revisable' con revertir de un toque. 'Discutir' abre un punto en el inbox o copia un mensaje listo para pegar en claude.ai; el resumen llega en la siguiente vuelta."
+      }
+     ],
+     "corregido": 1
+    },
+    {
+     "id": "H-ajustes-9",
+     "pantalla": "ajustes-8",
+     "problema": "Si la versión nueva pide un permiso y el usuario lo niega, no se dice si la versión queda activa a medias o se queda en la anterior.",
+     "propuesta": "Activar la versión sin la función nueva, marcar esa función como 'apagada por permiso' en Ajustes y ofrecer activarla después.",
+     "prioridad": "media",
+     "fuente": "\"pide y prueba ese permiso antes de activarse\""
+    },
+    {
+     "id": "H-ajustes-10",
+     "pantalla": "ajustes-5",
+     "problema": "El panel no tiene estado de primera semana con pocos datos, no dice qué es estimado y no propone nada si la revisión semanal está apagada (que es lo de por defecto).",
+     "propuesta": "Estado 'pocos datos aún', etiqueta 'estimado' en el consumo de Cowork y claude.ai, y sugerencias en el propio panel (p. ej. bajar frecuencia) cuando las métricas empeoran.",
+     "prioridad": "media",
+     "fuente": "\"En la revisión semanal, si está activa, propone ajustes\""
+    },
+    {
+     "id": "H-ajustes-11",
+     "pantalla": "ajustes-2",
+     "problema": "Cambiar el idioma no dice qué pasa con lo ya escrito (MoCs, tarjetas, guía) ni con usuarios que escriben en ES y EN según el destinatario.",
+     "propuesta": "Separar idioma de la página e idioma de escritura (por persona o proyecto); lo ya escrito no se traduce, y la guía de estilo guarda secciones por idioma.",
+     "prioridad": "baja",
+     "fuente": "\"responde en el idioma de cada usuario\""
+    },
+    {
+     "id": "H-adv1-6",
+     "pantalla": "ajustes-14",
+     "problema": "Versiones distintas por entorno: la skill se actualiza en uno y el loop corre en otro con la versión vieja, que escribiría sobre datos ya migrados.",
+     "propuesta": "Regla: una skill con versión menor que versionEsquema no escribe; deja aviso rojo «actualiza Ai-One en <entorno>» y enlaza ajustes-14. meta/app guarda la versión vista por entorno y ajustes-14 la muestra en tabla.",
+     "prioridad": "alta",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-8",
+     "pantalla": "ajustes-13",
+     "problema": "Excluir a alguien o un tema después de instalar no dice qué pasa con lo ya guardado (tarjetas, decisiones con extracto, ficha, respaldo, espejos). ajustes-2 no alcanza.",
+     "propuesta": "Adoptar ajustes-13: al excluir, contar coincidencias y elegir «borrar lo guardado» o «solo lo nuevo». El borrado lo hace la siguiente vuelta en artefacto, respaldo y espejos; avisar que el historial de Git no se limpia solo.",
+     "prioridad": "media",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv2-1",
+     "pantalla": "ajustes-15",
+     "prioridad": "media",
+     "problema": "Restaurar no está definido. global-7 manda a ajustes-6, que vive dentro del artefacto que se perdió. El respaldo es Markdown: no dice si con eso vuelven tarjetas, historial, reglas, marcas de lectura y cola de salida.",
+     "propuesta": "Adoptar ajustes-15 (asistente en el chat). El respaldo (Git y ZIP) lleva, además del Markdown, un datos.json por colección: de ahí se restaura completo. Al restaurar: loop detenido, permisos se prueban de nuevo, las marcas de lectura quedan en la fecha del respaldo y el usuario elige leer el hueco como archivo o solo lo nuevo. La cola de salida vuelve en pausa para no enviar dos veces. Lo espejado fuera (eventos, tareas, espejos) no se toca; se lista para revisar.",
+     "nuevo": 2
+    },
+    {
+     "id": "H-adv2-4",
+     "pantalla": "ajustes-1",
+     "prioridad": "media",
+     "problema": "Desde Ajustes no se llega a tres cosas que el usuario buscará ahí. Privacidad (ajustes-13) solo se abre desde una ficha de persona. Los ajustes de la revisión automática (delegar-loop-11) solo desde el contador. Actualizar a mano (ajustes-14) solo desde un error.",
+     "propuesta": "En ajustes-1, tres filas fijas: «Privacidad y exclusiones» → ajustes-13, «Revisión automática» → delegar-loop-11, «Cuentas conectadas» → instalacion-10. En ajustes-7, «Descargar el ZIP» lleva a ajustes-14. Horario, pausas y topes se editan solo en delegar-loop-11; ajustes-2 no los repite. En celular, ajustes-12 muestra las mismas tres filas.",
+     "nuevo": 2
+    },
+    {
+     "id": "H-adv2-6",
+     "pantalla": "ajustes-12",
+     "prioridad": "baja",
+     "problema": "A ajustes-12 e inbox-11 no lleva ninguna opción: dependen de una regla «en celular se abre la otra versión» que solo está escrita en un hueco.",
+     "propuesta": "Escribir la regla en global-1: en pantalla angosta, «Inbox» abre inbox-11 y «Ajustes» abre ajustes-12; ambas tienen «Abrir versión completa». Es la misma página con otro acomodo, no otra dirección.",
+     "nuevo": 2
+    }
+   ]
+  },
+  "global": {
+   "area": "Global: portada, navegación y avisos",
+   "pantallas": [
+    {
+     "id": "global-1",
+     "nombre": "Barra global y navegación",
+     "quien": "dueño",
+     "entorno": "claude.ai (compu: barra arriba; celular: barra abajo)",
+     "que_ve": "Presente en todas las pantallas del artefacto. Pestañas: Hoy, Inbox (con número), Proyectos, Colas (delegadas y salida, con número), Ajustes. A la derecha: píldora del loop (texto + color: «próxima en 12 min», «atrasado», «manual», «en pausa»), lupa y botón «Pedirle algo a Ai-One». Debajo, una sola banda de alerta con la más grave: permiso caído, loop atrasado, envío fallido, sin respaldo, espacio, versión nueva. Regla de entrada en celular: abrir una tarjeta lleva a inbox-11 y Ajustes a ajustes-12.",
+     "opciones": [
+      {
+       "accion": "Ir a Hoy",
+       "lleva_a": "global-10"
+      },
+      {
+       "accion": "Ir al Inbox",
+       "lleva_a": "inbox-2"
+      },
+      {
+       "accion": "Ir a Proyectos y áreas",
+       "lleva_a": "mocs-1"
+      },
+      {
+       "accion": "Ver delegadas",
+       "lleva_a": "delegar-loop-2"
+      },
+      {
+       "accion": "Ver cola de salida",
+       "lleva_a": "delegar-loop-7"
+      },
+      {
+       "accion": "Ir a Ajustes",
+       "lleva_a": "ajustes-1"
+      },
+      {
+       "accion": "Tocar la píldora del loop",
+       "lleva_a": "delegar-loop-9"
+      },
+      {
+       "accion": "Buscar",
+       "lleva_a": "global-2"
+      },
+      {
+       "accion": "Pedirle algo a Ai-One",
+       "lleva_a": "delegar-loop-1"
+      },
+      {
+       "accion": "Escribir un mensaje a alguien",
+       "lleva_a": "delegar-loop-6"
+      },
+      {
+       "accion": "Tocar la alerta de permiso",
+       "lleva_a": "instalacion-10"
+      },
+      {
+       "accion": "Tocar la alerta de envío fallido",
+       "lleva_a": "delegar-loop-7"
+      },
+      {
+       "accion": "Tocar la alerta de respaldo",
+       "lleva_a": "ajustes-6"
+      },
+      {
+       "accion": "Tocar la alerta de espacio",
+       "lleva_a": "ajustes-9"
+      },
+      {
+       "accion": "Tocar la alerta de versión",
+       "lleva_a": "ajustes-7"
+      },
+      {
+       "accion": "Ayuda",
+       "lleva_a": "global-6"
+      }
+     ],
+     "estados": [
+      "normal",
+      "con alerta (una banda; «+2 más» abre la lista)",
+      "loop atrasado (píldora roja con texto, no solo color)",
+      "modo manual (píldora gris «manual: háblale a Claude»)",
+      "celular (5 iconos abajo con etiqueta; alerta plegada en una línea)",
+      "sin conexión",
+      "cargando (esqueleto)"
+     ],
+     "nuevo": 1
+    },
+    {
+     "id": "global-10",
+     "nombre": "Hoy (portada)",
+     "quien": "dueño",
+     "entorno": "claude.ai, compu y celular",
+     "que_ve": "Página de aterrizaje del artefacto. Cuatro bloques con número y las 3 primeras filas: «Por aprobar» (tarjetas, las de prioridad alta primero), «En tu cancha» (pendientes del foco de la semana), «Esperando a otros» (con días), «Por salir» (cola de salida con hora). Arriba el foco de la semana; abajo «Lo último que hice» (5 acciones aplicadas, con deshacer). Si hay tarjetas por aprobar y viene de un aviso, abre directo el inbox.",
+     "opciones": [
+      {
+       "accion": "Ver todo lo por aprobar",
+       "lleva_a": "inbox-2"
+      },
+      {
+       "accion": "Abrir una tarjeta",
+       "lleva_a": "inbox-3"
+      },
+      {
+       "accion": "Abrir un proyecto del foco",
+       "lleva_a": "mocs-3"
+      },
+      {
+       "accion": "Recordar a quien debe algo",
+       "lleva_a": "delegar-loop-4"
+      },
+      {
+       "accion": "Ver cola de salida",
+       "lleva_a": "delegar-loop-7"
+      },
+      {
+       "accion": "Deshacer una acción reciente",
+       "lleva_a": "inbox-10"
+      },
+      {
+       "accion": "Ver todo el historial",
+       "lleva_a": "inbox-9"
+      },
+      {
+       "accion": "Elegir foco",
+       "lleva_a": "mocs-1"
+      },
+      {
+       "accion": "Ver lo sin asignar",
+       "lleva_a": "mocs-6"
+      },
+      {
+       "accion": "Abrir resumen de lo ocurrido",
+       "lleva_a": "delegar-loop-12"
+      }
+     ],
+     "estados": [
+      "primer día (sin datos: «tu primera revisión es a las HH:MM» + ver el tour)",
+      "todo al día («nada te espera»; muestra próxima revisión)",
+      "volviste tras varios días (ofrece el resumen de lo ocurrido)",
+      "modo manual (dice la frase para pedir una vuelta)",
+      "cargando",
+      "error al leer (lleva a global-4)",
+      "celular (bloques apilados, plegables)"
+     ],
+     "nuevo": 1
+    },
+    {
+     "id": "global-2",
+     "nombre": "Buscar",
+     "quien": "dueño",
+     "entorno": "claude.ai, compu y celular",
+     "que_ve": "Un campo que busca en lo que ya está en el artefacto: tarjetas, proyectos y áreas, personas, decisiones, mensajes enviados y reglas. Resultados agrupados por tipo, con fecha y estado. No busca en las fuentes (correo, chats): para eso ofrece «Pedirle a Ai-One que lo busque».",
+     "opciones": [
+      {
+       "accion": "Abrir una tarjeta",
+       "lleva_a": "inbox-3"
+      },
+      {
+       "accion": "Abrir un proyecto o área",
+       "lleva_a": "mocs-3"
+      },
+      {
+       "accion": "Abrir una persona",
+       "lleva_a": "mocs-7"
+      },
+      {
+       "accion": "Abrir un mensaje enviado",
+       "lleva_a": "delegar-loop-7"
+      },
+      {
+       "accion": "Abrir una regla",
+       "lleva_a": "ajustes-3"
+      },
+      {
+       "accion": "Filtrar por tipo o fecha",
+       "lleva_a": "global-2"
+      },
+      {
+       "accion": "Pedirle a Ai-One que lo busque en mis fuentes",
+       "lleva_a": "delegar-loop-1"
+      },
+      {
+       "accion": "Cerrar",
+       "lleva_a": "global-10"
+      }
+     ],
+     "estados": [
+      "vacío (sugerencias: personas y proyectos recientes)",
+      "sin resultados (dice que lo archivado vive en el respaldo y ofrece delegar la búsqueda)",
+      "resultado archivado (enlace al archivo)",
+      "cargando"
+     ],
+     "nuevo": 1
+    },
+    {
+     "id": "global-3",
+     "nombre": "Tour de primera vez y de novedades",
+     "quien": "dueño",
+     "entorno": "claude.ai, compu y celular",
+     "que_ve": "Capa de 5 pasos sobre el artefacto real: 1) esto es una tarjeta y así se aprueba, 2) nada sale sin que lo apruebes, 3) tus proyectos, 4) la píldora del loop y qué hacer si está roja, 5) dónde pedir ayuda. Usa una tarjeta de práctica marcada «ejemplo», que no se aplica ni se guarda. Tras una versión nueva muestra solo los pasos nuevos.",
+     "opciones": [
+      {
+       "accion": "Siguiente",
+       "lleva_a": "global-3"
+      },
+      {
+       "accion": "Atrás",
+       "lleva_a": "global-3"
+      },
+      {
+       "accion": "Saltar",
+       "lleva_a": "inbox-2"
+      },
+      {
+       "accion": "Terminar",
+       "lleva_a": "inbox-2"
+      },
+      {
+       "accion": "Ver mis proyectos",
+       "lleva_a": "mocs-1"
+      }
+     ],
+     "estados": [
+      "primera vez",
+      "novedades de versión (solo pasos nuevos)",
+      "repetido desde Ajustes",
+      "celular (un paso por pantalla)"
+     ],
+     "nuevo": 1
+    },
+    {
+     "id": "global-4",
+     "nombre": "El artefacto no responde",
+     "quien": "dueño",
+     "entorno": "claude.ai, compu y celular",
+     "que_ve": "Pantalla completa cuando la página no puede leer o guardar: dice qué pasa en una frase y qué hacer. Lo que el usuario escribió y no se guardó queda en pantalla para copiarlo.",
+     "opciones": [
+      {
+       "accion": "Reintentar",
+       "lleva_a": "global-10"
+      },
+      {
+       "accion": "Iniciar sesión en claude.ai",
+       "lleva_a": "global-10"
+      },
+      {
+       "accion": "Copiar lo que no se guardó",
+       "lleva_a": "global-4"
+      },
+      {
+       "accion": "Buscar mi artefacto (enlace viejo)",
+       "lleva_a": "global-7"
+      },
+      {
+       "accion": "Ver cómo actualizar (datos de versión más nueva)",
+       "lleva_a": "ajustes-14"
+      },
+      {
+       "accion": "Ver permisos",
+       "lleva_a": "instalacion-10"
+      }
+     ],
+     "estados": [
+      "sin conexión (se puede leer lo cargado; guardar se desactiva)",
+      "sesión de claude.ai cerrada",
+      "no se pudo guardar (reintento automático 3 veces)",
+      "solo lectura: la página no tiene permiso de escritura",
+      "datos de una versión más nueva que la página (no escribe)",
+      "artefacto borrado o movido",
+      "lleno (no cabe más: lleva a espacio)"
+     ],
+     "nuevo": 1
+    },
+    {
+     "id": "global-5",
+     "nombre": "Abrir la fuente original",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Panel pequeño al tocar una fuente: conector, cuenta, fecha, el extracto guardado (si es una decisión) y el botón para abrir el mensaje en su app. Si no hay enlace directo, dice cómo encontrarlo (cuenta, persona, fecha, asunto).",
+     "opciones": [
+      {
+       "accion": "Abrir en su app",
+       "lleva_a": "global-5"
+      },
+      {
+       "accion": "Copiar datos para buscarlo",
+       "lleva_a": "global-5"
+      },
+      {
+       "accion": "Ver la tarjeta de origen",
+       "lleva_a": "inbox-3"
+      },
+      {
+       "accion": "Cerrar",
+       "lleva_a": "mocs-3"
+      }
+     ],
+     "estados": [
+      "con enlace directo",
+      "sin enlace (WhatsApp y otros: solo datos para buscar)",
+      "mensaje borrado (queda el extracto)",
+      "cuenta ya no conectada",
+      "archivado (enlace al archivo en el respaldo)",
+      "celular (abre la app si está instalada)"
+     ],
+     "nuevo": 1
+    },
+    {
+     "id": "global-6",
+     "nombre": "Hablarle a Ai-One en el chat",
+     "quien": "dueño",
+     "entorno": "todos (Claude Code, Cowork, claude.ai)",
+     "que_ve": "Lo que pasa cuando el dueño le escribe a Claude con la skill ya instalada. Claude responde con el estado en 3 líneas (por aprobar, por salir, última vuelta) y el enlace al artefacto, y lista lo que puede pedir: «haz una vuelta», «aplica lo aprobado», «qué pasó», «agrega esto al proyecto X», «busca…», «pausa», «revisa permisos», «actualiza», «desinstala». En modo manual esta es la forma de correr el loop y muestra el avance por fuente mientras corre.",
+     "opciones": [
+      {
+       "accion": "Pedir una vuelta",
+       "lleva_a": "delegar-loop-12"
+      },
+      {
+       "accion": "Aplicar lo aprobado",
+       "lleva_a": "delegar-loop-12"
+      },
+      {
+       "accion": "Abrir el artefacto",
+       "lleva_a": "global-10"
+      },
+      {
+       "accion": "Pedir algo (crea una delegada)",
+       "lleva_a": "delegar-loop-2"
+      },
+      {
+       "accion": "Revisar permisos en este entorno",
+       "lleva_a": "instalacion-11"
+      },
+      {
+       "accion": "No encuentra el artefacto",
+       "lleva_a": "global-7"
+      },
+      {
+       "accion": "Seguir una instalación a medias",
+       "lleva_a": "instalacion-1"
+      },
+      {
+       "accion": "Actualizar",
+       "lleva_a": "ajustes-7"
+      },
+      {
+       "accion": "Desinstalar",
+       "lleva_a": "ajustes-10"
+      }
+     ],
+     "estados": [
+      "vuelta corriendo en el chat (avance por fuente; se puede cancelar)",
+      "otra vuelta ya corre en otro lugar (candado: espera o solo muestra estado)",
+      "entorno distinto al del loop (prueba permisos aquí antes)",
+      "sin acceso al artefacto (solo lee fuentes y deja la cola en un archivo o en el chat; no aplica nada)",
+      "límite de uso alcanzado",
+      "no instalada todavía (lleva a instalación)"
+     ],
+     "nuevo": 1
+    },
+    {
+     "id": "global-7",
+     "nombre": "Reconectar con tu artefacto",
+     "quien": "dueño",
+     "entorno": "todos",
+     "que_ve": "Cuando la skill no sabe cuál es el artefacto (chat nuevo, otro entorno, enlace perdido, reinstalación): lista los artefactos Ai-One que encontró en la cuenta con fecha de última vuelta y número de proyectos, para elegir. Al terminar la instalación ofrece anclarlo en la barra lateral de claude.ai y mandar el enlace al correo del dueño.",
+     "opciones": [
+      {
+       "accion": "Usar este artefacto",
+       "lleva_a": "global-10"
+      },
+      {
+       "accion": "Pegar el enlace",
+       "lleva_a": "global-7"
+      },
+      {
+       "accion": "Hay dos: quedarme con uno y archivar el otro",
+       "lleva_a": "global-7"
+      },
+      {
+       "accion": "Restaurar desde respaldo (Git o ZIP)",
+       "lleva_a": "ajustes-15",
+       "corregido": 2
+      },
+      {
+       "accion": "Empezar de cero",
+       "lleva_a": "instalacion-1"
+      },
+      {
+       "accion": "Anclarlo y mandarme el enlace",
+       "lleva_a": "global-7"
+      }
+     ],
+     "estados": [
+      "uno encontrado (confirma y sigue)",
+      "varios encontrados",
+      "ninguno (borrado: ofrece restaurar o reinstalar)",
+      "encontrado pero de versión más nueva",
+      "sin herramienta para listar (pide pegar el enlace)"
+     ],
+     "nuevo": 1
+    },
+    {
+     "id": "global-8",
+     "nombre": "Aviso de problema",
+     "quien": "dueño",
+     "entorno": "correo u otro canal, celular",
+     "que_ve": "Mensaje corto cuando algo necesita al dueño y no es una tarjeta: permiso caído o vencido, envío fallido, loop pausado por tope, 3 vueltas fallidas de un conector, espacio lleno, versión nueva que pide permiso. Dice qué pasó, qué dejó de funcionar y un enlace al arreglo. Máximo uno por problema hasta que se resuelva. Además, latido opcional: un resumen diario a hora fija («si no te llega, el loop está caído»).",
+     "opciones": [
+      {
+       "accion": "Abrir el arreglo del permiso",
+       "lleva_a": "instalacion-10"
+      },
+      {
+       "accion": "Ver el envío fallido",
+       "lleva_a": "delegar-loop-7"
+      },
+      {
+       "accion": "Ver el estado del loop",
+       "lleva_a": "delegar-loop-9"
+      },
+      {
+       "accion": "Ver espacio",
+       "lleva_a": "ajustes-9"
+      },
+      {
+       "accion": "Ver la versión nueva",
+       "lleva_a": "ajustes-7"
+      },
+      {
+       "accion": "Cambiar qué avisos recibo",
+       "lleva_a": "ajustes-2"
+      }
+     ],
+     "estados": [
+      "problema nuevo",
+      "resuelto (un aviso de «ya quedó» opcional)",
+      "en pausa o vacaciones (solo lo marcado urgente)",
+      "sin canal de aviso (solo banda en el artefacto)",
+      "latido diario"
+     ],
+     "nuevo": 1
+    },
+    {
+     "id": "global-9",
+     "nombre": "Este artefacto es personal",
+     "quien": "lector-espejo",
+     "entorno": "claude.ai",
+     "que_ve": "Lo que ve cualquier persona que no es el dueño si abre el artefacto personal (porque se compartió por error): ningún dato, solo «Esta página es personal de <nombre>. Si buscas el estatus de un proyecto, pídele su enlace de espejo». Al dueño le aparece una alerta roja «tu artefacto personal está compartido» con los pasos para dejar de compartirlo.",
+     "opciones": [
+      {
+       "accion": "Cerrar",
+       "lleva_a": "global-9"
+      }
+     ],
+     "estados": [
+      "visitante distinto al dueño",
+      "no se puede saber quién mira (no bloquea; muestra al dueño el aviso fijo de no compartir)"
+     ],
+     "nuevo": 1
+    }
+   ],
+   "flujos": [
+    {
+     "nombre": "Primera vez",
+     "pasos": [
+      "instalacion-13",
+      "instalacion-1",
+      "instalacion-2",
+      "instalacion-3",
+      "instalacion-4",
+      "instalacion-5",
+      "instalacion-6",
+      "instalacion-7",
+      "instalacion-8",
+      "instalacion-9",
+      "global-3",
+      "inbox-2"
+     ],
+     "nuevo": 2
+    },
+    {
+     "nombre": "Día normal",
+     "pasos": [
+      "inbox-1",
+      "inbox-3",
+      "inbox-2",
+      "global-10",
+      "mocs-3"
+     ],
+     "nuevo": 2
+    },
+    {
+     "nombre": "Día normal en celular",
+     "pasos": [
+      "inbox-1",
+      "inbox-11",
+      "inbox-4",
+      "inbox-11",
+      "delegar-loop-1"
+     ],
+     "nuevo": 2
+    },
+    {
+     "nombre": "Modo manual (no técnico)",
+     "pasos": [
+      "global-6",
+      "delegar-loop-12",
+      "inbox-2",
+      "inbox-3",
+      "global-6"
+     ],
+     "nuevo": 2
+    },
+    {
+     "nombre": "Algo falla fuera de la página",
+     "pasos": [
+      "global-8",
+      "instalacion-10",
+      "inbox-2"
+     ],
+     "nuevo": 2
+    },
+    {
+     "nombre": "La página falla",
+     "pasos": [
+      "global-4",
+      "global-7",
+      "ajustes-15",
+      "global-10"
+     ],
+     "nuevo": 2
+    },
+    {
+     "nombre": "Revisión trabada",
+     "pasos": [
+      "global-1",
+      "delegar-loop-9",
+      "delegar-loop-7"
+     ],
+     "nuevo": 2
+    },
+    {
+     "nombre": "Otro entorno",
+     "pasos": [
+      "global-6",
+      "instalacion-11",
+      "instalacion-2",
+      "instalacion-11",
+      "global-10"
+     ],
+     "nuevo": 2,
+     "corregido": 3
+    },
+    {
+     "nombre": "Mover la revisión automática",
+     "pasos": [
+      "delegar-loop-11",
+      "delegar-loop-13",
+      "instalacion-2",
+      "delegar-loop-9"
+     ],
+     "nuevo": 2
+    },
+    {
+     "nombre": "Actualizar sin Claude Code",
+     "pasos": [
+      "global-1",
+      "ajustes-7",
+      "ajustes-14",
+      "ajustes-8",
+      "global-3"
+     ],
+     "nuevo": 2
+    },
+    {
+     "nombre": "Otras personas (espejo)",
+     "pasos": [
+      "mocs-8",
+      "mocs-9",
+      "inbox-3",
+      "mocs-3"
+     ],
+     "nuevo": 2
+    },
+    {
+     "nombre": "Otras personas (mensajes)",
+     "pasos": [
+      "delegar-loop-4",
+      "delegar-loop-7",
+      "delegar-loop-8",
+      "inbox-3"
+     ],
+     "nuevo": 2
+    },
+    {
+     "nombre": "Salir",
+     "pasos": [
+      "ajustes-1",
+      "ajustes-13",
+      "ajustes-10",
+      "ajustes-6"
+     ],
+     "nuevo": 2,
+     "corregido": 3
+    }
+   ],
+   "huecos": [
+    {
+     "id": "H-adv1-1",
+     "pantalla": "global-1",
+     "problema": "No hay portada ni navegación global. Las áreas se enlazan con alias que no existen (inbox, moc, loop, permisos, ajustes, cola-salida, delegar, primera-vez, fuente externa). A la cola de salida, las delegadas y el contador no se llega desde ningún lado fijo.",
+     "propuesta": "Adoptar global-1 (barra fija) y global-10 (Hoy). Sustituir alias en pantallas y flujos: inbox→inbox-2 (tarjeta→inbox-3), moc→mocs-1 (uno→mocs-3), loop→delegar-loop-9 (ajustes→delegar-loop-11), permisos→instalacion-10, ajustes→ajustes-1, cola-salida→delegar-loop-7 (borrador→delegar-loop-4), delegar→delegar-loop-1, primera-vez→global-3, fuente externa→global-5.",
+     "prioridad": "alta",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-3",
+     "pantalla": "global-8",
+     "problema": "Los problemas no avisan fuera del artefacto: inbox-1 solo sale cuando hay algo por aprobar. Si el loop cae o un permiso vence y el usuario no abre la página, no se entera. Va contra la prioridad 1.",
+     "propuesta": "Adoptar global-8: aviso por problema (uno hasta resolverse) cuando el loop sigue vivo. Para loop caído: latido diario a hora fija y, donde se pueda, una segunda tarea programada diaria «vigía» que solo lee loop/estado y avisa si la última vuelta tiene más de 3 h en horario activo.",
+     "prioridad": "alta",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-4",
+     "pantalla": "global-7",
+     "problema": "«Volver» no está resuelto: en un chat nuevo o en otro entorno la skill no sabe cuál es el artefacto. Riesgo de crear un segundo artefacto o de no encontrar nada.",
+     "propuesta": "Adoptar global-7. La skill busca artefactos con el título y la marca meta/app antes de crear uno; guarda el enlace en los ajustes del proyecto (Claude Code) y en el prompt de la tarea programada; al final de la instalación lo ancla y manda el enlace al correo del dueño.",
+     "prioridad": "alta",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-5",
+     "pantalla": "global-9",
+     "problema": "El artefacto personal guarda datos de terceros y la base es visible para quien pueda abrirlo. Nada impide ni avisa si el dueño lo comparte por error. Los espejos podrían leer esa misma base.",
+     "propuesta": "Adoptar global-9: la página compara quién mira con el dueño guardado en meta/app y no muestra datos a otros. Los espejos son artefactos aparte, HTML estático con solo los campos aprobados, sin acceso a la base personal. Probarlo en la instalación.",
+     "prioridad": "alta",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-9",
+     "pantalla": "global-2",
+     "problema": "No existe búsqueda. Con meses de tarjetas, decisiones y personas el usuario no puede encontrar «qué acordamos con Ana».",
+     "propuesta": "Adoptar global-2: búsqueda en el navegador sobre lo cargado del artefacto; lo archivado y las fuentes se buscan delegando a Ai-One.",
+     "prioridad": "media",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-10",
+     "pantalla": "global-6",
+     "problema": "No hay pantalla del chat en el día a día. En modo manual el chat es la única forma de correr el loop y no se define qué puede pedir el usuario ni qué ve mientras corre.",
+     "propuesta": "Adoptar global-6 con la lista de frases y el avance por fuente. La página muestra la frase exacta para copiar en cada lugar donde algo «espera la siguiente vuelta» en modo manual.",
+     "prioridad": "media",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-11",
+     "pantalla": "global-4",
+     "problema": "Fallos de la página sin recuperación definida: sin conexión, sesión cerrada, no se pudo guardar, sin permiso de escritura. Varias pantallas los nombran como estado y ninguna dice qué hacer.",
+     "propuesta": "Adoptar global-4 como pantalla única de error. Guardado: 3 reintentos, luego conservar lo escrito en pantalla para copiar. Nunca perder una decisión del usuario en silencio.",
+     "prioridad": "media",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-20",
+     "pantalla": "global-1",
+     "problema": "Vocabulario interno en la interfaz (MoC, loop, vuelta, candado, espejo, conector, cancha) que un no técnico no entiende.",
+     "propuesta": "Etiquetas visibles: «Proyectos y áreas», «revisión automática», «revisión», «página de estatus para compartir», «cuentas conectadas», «te toca a ti / le toca a otros». Los nombres internos quedan solo en la skill y el esquema.",
+     "prioridad": "media",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv1-21",
+     "pantalla": "global-1",
+     "problema": "Accesibilidad sin cubrir: el estado se comunica por color (verde, rojo), no se define teclado, lectores de pantalla, tamaño de toque ni tema oscuro.",
+     "propuesta": "Cada estado lleva icono y texto además del color; contraste AA; todo alcanzable con teclado y foco visible; botones de 44 px en celular; avisos de la banda con aria-live; tema claro y oscuro; respetar «reducir movimiento».",
+     "prioridad": "media",
+     "nuevo": 1
+    },
+    {
+     "id": "H-adv2-2",
+     "pantalla": "global-10",
+     "prioridad": "media",
+     "problema": "El área global no tiene flujos y los flujos de las otras áreas aún terminan en alias (inbox, moc, permisos, cola-salida, loop, primera-vez). Los recorridos de punta a punta no están escritos, así que nadie puede probarlos.",
+     "propuesta": "Los alias ya se corrigieron y el área global ya tiene sus recorridos. Regla para todos los flujos: dos pasos seguidos se unen por una opción de la pantalla anterior, por la barra global (global-1) o por la regla de regreso (H-adv3-1). Solo se permiten saltos sin opción cuando el paso lo da el sistema (pasa una revisión y aparece una tarjeta o cambia un estado) o cambia la persona (dueño, destinatario, lector). Con esa regla se reescriben 15 flujos y se borra 1 repetido (listas en reescribir_flujos y borrar_flujos).",
+     "nuevo": 2,
+     "historial": [
+      {
+       "ronda": 3,
+       "antes": "Corregir los alias (lista en enlaces_rotos) y agregar al área global estos flujos. 1) Primera vez: instalacion-13 → instalacion-1 → instalacion-2 → instalacion-3 → instalacion-4 → instalacion-5 → instalacion-6 → instalacion-7 → instalacion-8 → instalacion-9 → global-3 → inbox-2. 2) Día normal: inbox-1 → inbox-3 → inbox-2 → global-10 → mocs-3. 3) Día normal en celular: inbox-1 → inbox-11 → inbox-4 → inbox-11 → delegar-loop-1. 4) Modo manual (no técnico): global-6 → delegar-loop-12 → inbox-2 → inbox-3 → global-6. 5) Algo falla fuera de la página: global-8 → instalacion-10 → inbox-2. 6) La página falla: global-4 → global-7 → ajustes-15 → global-10. 7) Revisión trabada: global-1 → delegar-loop-9 → delegar-loop-7. 8) Otro entorno: global-6 → global-7 → instalacion-11 → instalacion-2 → global-10. 9) Mover la revisión automática: delegar-loop-11 → delegar-loop-13 → instalacion-2 → delegar-loop-9. 10) Actualizar sin Claude Code: global-1 → ajustes-7 → ajustes-14 → ajustes-8 → global-3. 11) Otras personas: mocs-8 → mocs-9 → inbox-3 → mocs-3; y delegar-loop-4 → delegar-loop-7 → delegar-loop-8 → inbox-3. 12) Salir: ajustes-1 → ajustes-13 → ajustes-6 → ajustes-10."
+      }
+     ],
+     "corregido": 3
+    },
+    {
+     "id": "H-adv3-1",
+     "pantalla": "global-1",
+     "prioridad": "media",
+     "problema": "Varias pantallas se abren desde muchos lugares pero «Volver», «Cerrar», «Cancelar» o «Seguir» llevan siempre al mismo sitio. Ejemplos: global-5 «Cerrar» va a mocs-3 aunque se abrió desde una tarjeta; inbox-10 vuelve a inbox-9 aunque se llegó desde un proyecto o desde Hoy; delegar-loop-4 «Volver» va a inbox-3 aunque se abrió desde un proyecto; instalacion-2 «Seguir» lleva a las exclusiones de la instalación aunque solo se vino a reprobar un permiso.",
+     "propuesta": "Regla de regreso, que al construir se escribe en el texto de global-1 junto a la regla de celular: «Volver», «Cerrar», «Cancelar» y el «Seguir» o «Listo» final regresan a la pantalla desde la que se abrió, con lo que el usuario tenía ahí (misma tarjeta, mismo paso del asistente). El destino escrito en el mapa es solo el de respaldo, cuando no hay origen (enlace directo o recarga). Aplica a: instalacion-2, instalacion-10, instalacion-11, inbox-3, inbox-4, inbox-5, inbox-10, mocs-6, delegar-loop-1, delegar-loop-2, delegar-loop-4, delegar-loop-6, delegar-loop-7, global-2 y global-5. En instalacion-2, «Listo: volver a lo que estaba haciendo» regresa al origen (instalacion-11, delegar-loop-13, ajustes-6 o instalacion-10); instalacion-10 es solo su respaldo, por eso el mapa lo apunta ahí. El estado «ya instalada» no pasa por exclusiones. En instalacion-11, tras dar o rechazar el permiso nuevo durante una actualización, «Seguir» regresa a ajustes-8. Las pantallas que se abren desde ajustes-10 muestran arriba «Volver a la lista de salida».",
+     "nuevo": 3,
+     "historial": [
+      {
+       "ronda": 4,
+       "antes": "Regla escrita en global-1: «Volver», «Cerrar», «Cancelar» y el «Seguir» final regresan a la pantalla desde la que se abrió, con lo que el usuario tenía ahí (misma tarjeta, mismo paso del asistente). El destino escrito en el mapa es solo el de respaldo, cuando no hay origen (enlace directo o recarga). Aplica a: instalacion-2, instalacion-10, inbox-3, inbox-4, inbox-5, inbox-10, mocs-6, delegar-loop-1, delegar-loop-2, delegar-loop-4, delegar-loop-6, delegar-loop-7, global-2 y global-5. En instalacion-2 se agrega la salida «Listo: volver a lo que estaba haciendo» y el estado «ya instalada (no pasa por exclusiones)». Las pantallas que se abren desde ajustes-10 muestran arriba «Volver a la lista de salida»."
+      }
+     ],
+     "corregido": 4
+    },
+    {
+     "id": "H-adv1-12",
+     "pantalla": "global-1",
+     "problema": "La misma cosa está resuelta dos veces con opciones distintas: sin asignar (inbox-8 y mocs-6), desinstalar (instalacion-12 y ajustes-10), historial y deshacer (inbox-9/10 y mocs-5), ajustes del loop (delegar-loop-11 y ajustes-2), versión nueva (instalacion-11 y ajustes-7/8), resultado de delegada (delegar-loop-3 e inbox-3).",
+     "propuesta": "Regla: un tema, una pantalla dueña. Sin asignar: mocs-6. Salir: ajustes-10. Historial: inbox-9, y mocs-5 es el mismo historial filtrado por proyecto; deshacer siempre se confirma en inbox-10. Horario, pausas y topes: delegar-loop-11. Versión: ajustes-7, ajustes-8 y ajustes-14; instalacion-11 solo prueba permisos. Resultado de un encargo: inbox-3 con la etiqueta «resultado de tu encargo». Ya aplicado: se borraron las pantallas repetidas y se limpiaron mocs-5, ajustes-5 y ajustes-1. Falta solo: en instalacion-11 quitar el estado «versión nueva sin activar» (queda «permiso nuevo por probar tras actualizar») y la opción «Volver a versión anterior»; «Ver notas de la versión» se queda como enlace. Este hueco se mueve a global-1.",
+     "prioridad": "media",
+     "nuevo": 1,
+     "historial": [
+      {
+       "ronda": 2,
+       "antes": "Una pantalla dueña por tema: mocs-6, ajustes-10, inbox-9 + inbox-10 (mocs-5 es el mismo historial filtrado por proyecto y confirma en inbox-10), delegar-loop-11, ajustes-7/8 (instalacion-11 solo prueba permisos), inbox-3 (delegar-loop-3 es inbox-3 con la etiqueta «resultado de tu encargo»). Borrar inbox-8 e instalacion-12."
+      },
+      {
+       "ronda": 3,
+       "antes": "La decisión se mantiene, pero se aplicó a medias. Falta: 1) Borrar las pantallas inbox-8 e instalacion-12 (ya nadie enlaza a ellas). 2) Borrar delegar-loop-3: el resultado de un encargo es inbox-3 con la etiqueta «resultado de tu encargo» y las opciones «Volver a delegar con nota» y «Ver encargo original»; delegar-loop-2 y delegar-loop-4 enlazan a inbox-3. 3) En mocs-5 quitar «Ver qué arrastra», «Elegir qué deshacer», «Aprobar borrado de evento» y «Elegir si avisar al espejo»: todo eso se confirma en inbox-10. 4) Topes, horario y pausas solo en delegar-loop-11; ajustes-5 y ajustes-1 enlazan ahí. 5) En instalacion-11 quitar los estados de migración: solo prueba permisos; la versión vive en ajustes-7, ajustes-8 y ajustes-14."
+      }
+     ],
+     "corregido": 3
+    },
+    {
+     "id": "H-adv4-1",
+     "pantalla": "global-10",
+     "prioridad": "baja",
+     "problema": "Dos recorridos globales terminan un paso antes de su cierre real. «Mover la revisión automática» pasa de probar permisos (instalacion-2) directo al contador, sin volver al asistente para crear la tarea y apagar la vieja. «Salir» acaba en exportar (ajustes-6) y no en la lista de salida terminada.",
+     "propuesta": "Solo cambia la lista de pasos, no las pantallas. «Mover la revisión automática»: delegar-loop-11, delegar-loop-13, instalacion-2, delegar-loop-13, delegar-loop-9. «Salir»: ajustes-1, ajustes-13, ajustes-10, ajustes-6, ajustes-10.",
+     "nuevo": 4
+    }
+   ]
+  }
+ },
+ "rondas": [
+  {
+   "ronda": 1,
+   "completo": false,
+   "veredicto": "No está completo. Las cinco áreas están bien cubiertas por dentro, pero no se unen: 80 opciones apuntan a alias que no existen, no hay portada ni navegación global, y seis temas están resueltos dos veces. Faltan además recorridos enteros (volver a encontrar el artefacto, avisos de problemas, privacidad después de instalar, actualizar a mano, cambiar dónde corre) y hay seis huecos nuevos de prioridad alta.",
+   "conteos": {
+    "nuevas_pantallas": 15,
+    "nuevos_huecos": 28,
+    "correcciones": 17,
+    "enlaces_rotos": 89,
+    "descartar": 3
+   }
+  },
+  {
+   "ronda": 2,
+   "completo": false,
+   "veredicto": "Casi, pero aún no. La navegación ya une las áreas, ninguna opción apunta a un id inexistente y los huecos altos tienen propuesta concreta y factible. Falta limpieza que sí afecta al usuario: cinco pantallas duplicadas siguen vivas, los flujos conservan alias y no hay recorridos globales, Privacidad no se alcanza desde Ajustes y restaurar un respaldo no está definido. Con estos cambios aplicados queda completo: solo resta verificar, no rediseñar.",
+   "conteos": {
+    "nuevas_pantallas": 1,
+    "nuevos_huecos": 6,
+    "correcciones": 5,
+    "enlaces_rotos": 56,
+    "descartar": 1
+   }
+  },
+  {
+   "ronda": 3,
+   "completo": false,
+   "veredicto": "Todavía no, por poco. La ronda 2 se cumplió: las cinco pantallas duplicadas ya no existen, ninguna opción ni paso de flujo apunta a un id inexistente, Ajustes llega a Privacidad y a la revisión automática, restaurar tiene pantalla y los 77 huecos altos y medios tienen propuesta concreta. Quedan arreglos mecánicos, no de diseño: al borrar delegar-loop-3 se perdió el único camino de una tarjeta a su borrador de envío (delegar-loop-4), un hueco sigue colgado de inbox-8, y 15 flujos tienen pasos que ninguna opción conecta y 1 repite a otro. Aplicado esto el mapa queda completo; basta una comprobación automática, no otra revisión.",
+   "conteos": {
+    "nuevas_pantallas": 0,
+    "nuevos_huecos": 1,
+    "correcciones": 4,
+    "enlaces_rotos": 4,
+    "descartar": 0,
+    "mover_huecos": 1,
+    "reescribir_flujos": 15,
+    "borrar_flujos": 1,
+    "quitar_opciones": 1,
+    "cambiar_estados": 2
+   }
+  },
+  {
+   "ronda": 4,
+   "completo": true,
+   "veredicto": "Completo. La ronda 3 quedó aplicada entera (4 correcciones, 4 enlaces, 15 flujos reescritos, 1 borrado) y la comprobación se confirma: 69 pantallas, ningún destino roto, ningún hueco colgado y los 78 huecos altos y medios tienen propuesta concreta. Los 13 recorridos globales se terminan de punta a punta; los únicos pasos sin botón son los que da el sistema, el cambio de persona o la regla de regreso, y solo quedan dos detalles bajos que no impiden cerrar.",
+   "conteos": {
+    "nuevas_pantallas": 0,
+    "nuevos_huecos": 1,
+    "correcciones": 1,
+    "enlaces_rotos": 0,
+    "descartar": 0
+   }
+  }
+ ],
+ "eliminadas": [
+  {
+   "id": "inbox-8",
+   "nombre": "Lo sin asignar",
+   "ronda": 2,
+   "motivo": "H-adv1-12: pantalla duplicada; ya nadie enlaza a ella (lo sin asignar se acomoda en mocs-6)."
+  },
+  {
+   "id": "instalacion-12",
+   "nombre": "Desinstalar",
+   "ronda": 2,
+   "motivo": "H-adv1-12: pantalla duplicada; ya nadie enlaza a ella (la salida vive en ajustes-10)."
+  },
+  {
+   "id": "delegar-loop-3",
+   "nombre": "Resultado como tarjeta",
+   "ronda": 2,
+   "motivo": "H-adv1-12: el resultado de un encargo es inbox-3 con la etiqueta «resultado de tu encargo» y las opciones «Volver a delegar con nota» y «Ver encargo original»."
+  },
+  {
+   "id": "inbox-6",
+   "nombre": "Tarjeta sospechosa",
+   "ronda": 2,
+   "motivo": "H-adv1-13: no se llegaba a ella y contradecía H-inbox-4; pasa a ser un bloque por punto dentro de inbox-3."
+  },
+  {
+   "id": "inbox-7",
+   "nombre": "Esperando permiso",
+   "ronda": 2,
+   "motivo": "H-adv1-13: no se llegaba a ella y contradecía H-inbox-4; pasa a ser un bloque por punto dentro de inbox-3."
+  }
+ ],
+ "descartados": [
+  {
+   "id": "H-instalacion-12",
+   "ronda": 2,
+   "por_que": "Duplicado de H-ajustes-5, que gana: una sola pantalla de salida (ajustes-10) con todos los pasos. Este hueco solo decía «fusionar» y ya no aporta nada."
+  }
+ ],
+ "flujos_eliminados": [
+  {
+   "area": "instalacion",
+   "nombre": "Desinstalar",
+   "ronda": 3,
+   "por_que": "Repite el flujo «Desinstalar» de ajustes con menos pasos."
+  }
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "completo": false,
+ "veredicto": "Todavía no, por poco. La ronda 2 se cumplió: las cinco pantallas duplicadas ya no existen, ninguna opción ni paso de flujo apunta a un id inexistente, Ajustes llega a Privacidad y a la revisión automática, restaurar tiene pantalla y los 77 huecos altos y medios tienen propuesta concreta. Quedan arreglos mecánicos, no de diseño: al borrar delegar-loop-3 se perdió el único camino de una tarjeta a su borrador de envío (delegar-loop-4), un hueco sigue colgado de inbox-8, y 15 flujos tienen pasos que ninguna opción conecta y 1 repite a otro. Aplicado esto el mapa queda completo; basta una comprobación automática, no otra revisión.",
+ "notas_resueltas": {
+  "1": "H-adv1-12 pasa a global-1: es una regla que cruza las cinco áreas («un tema, una pantalla dueña»), igual que H-adv1-1. «Lo sin asignar» sí quedó alcanzable: mocs-6 se abre desde inbox-2, mocs-1, global-10 y mocs-10, e inbox-4 conserva «Mandar a sin asignar». Lo único que tenía inbox-8 y no mocs-6 («Dejar para revisión semanal») ya lo cubre H-mocs-7.",
+  "2": "«Crear regla: ignorar esto», «No es sospechoso» y «Reintentar punto con error» se quedan en inbox-3: correcto. «Ya lo arreglé» también debe quedarse en inbox-3: vuelve a probar el permiso sin sacar al usuario de la tarjeta. Hoy repite el destino de «Arreglar permiso» y desde instalacion-10 no hay regreso a la tarjeta.",
+  "3": "En instalacion-11 el estado «versión nueva sin activar» se quita y la opción «Volver a versión anterior» también: ambas ya viven en ajustes-7 y ajustes-8. No hay que mover nada, solo borrar. «Ver notas de la versión» → ajustes-7 se queda: es un enlace a la pantalla dueña, no un duplicado.",
+  "4": "De acuerdo. H-adv2-3 a H-adv2-6 tienen propuesta concreta y cuentan como resueltos."
+ },
+ "nuevas_pantallas": [],
+ "nuevos_huecos": [
+  {
+   "id": "H-adv3-1",
+   "pantalla": "global-1",
+   "prioridad": "media",
+   "problema": "Varias pantallas se abren desde muchos lugares pero «Volver», «Cerrar», «Cancelar» o «Seguir» llevan siempre al mismo sitio. Ejemplos: global-5 «Cerrar» va a mocs-3 aunque se abrió desde una tarjeta; inbox-10 vuelve a inbox-9 aunque se llegó desde un proyecto o desde Hoy; delegar-loop-4 «Volver» va a inbox-3 aunque se abrió desde un proyecto; instalacion-2 «Seguir» lleva a las exclusiones de la instalación aunque solo se vino a reprobar un permiso.",
+   "propuesta": "Regla escrita en global-1: «Volver», «Cerrar», «Cancelar» y el «Seguir» final regresan a la pantalla desde la que se abrió, con lo que el usuario tenía ahí (misma tarjeta, mismo paso del asistente). El destino escrito en el mapa es solo el de respaldo, cuando no hay origen (enlace directo o recarga). Aplica a: instalacion-2, instalacion-10, inbox-3, inbox-4, inbox-5, inbox-10, mocs-6, delegar-loop-1, delegar-loop-2, delegar-loop-4, delegar-loop-6, delegar-loop-7, global-2 y global-5. En instalacion-2 se agrega la salida «Listo: volver a lo que estaba haciendo» y el estado «ya instalada (no pasa por exclusiones)». Las pantallas que se abren desde ajustes-10 muestran arriba «Volver a la lista de salida»."
+  }
+ ],
+ "correcciones": [
+  {
+   "hueco_id": "H-adv1-12",
+   "nueva_propuesta": "Regla: un tema, una pantalla dueña. Sin asignar: mocs-6. Salir: ajustes-10. Historial: inbox-9, y mocs-5 es el mismo historial filtrado por proyecto; deshacer siempre se confirma en inbox-10. Horario, pausas y topes: delegar-loop-11. Versión: ajustes-7, ajustes-8 y ajustes-14; instalacion-11 solo prueba permisos. Resultado de un encargo: inbox-3 con la etiqueta «resultado de tu encargo». Ya aplicado: se borraron las pantallas repetidas y se limpiaron mocs-5, ajustes-5 y ajustes-1. Falta solo: en instalacion-11 quitar el estado «versión nueva sin activar» (queda «permiso nuevo por probar tras actualizar») y la opción «Volver a versión anterior»; «Ver notas de la versión» se queda como enlace. Este hueco se mueve a global-1."
+  },
+  {
+   "hueco_id": "H-adv1-13",
+   "nueva_propuesta": "Sospechosa y esperando permiso son bloques por punto dentro de inbox-3, no pantallas. El bloque de permiso dice cuál falta y por qué (vencido, negado o límite temporal) y qué pasará cuando vuelva. «Crear regla: ignorar esto», «No es sospechoso», «Reintentar punto con error» y «Ya lo arreglé» se resuelven sin salir de inbox-3; «Ya lo arreglé» vuelve a probar ahí mismo y, si sigue en rojo, lo dice. Solo «Arreglar permiso» sale a instalacion-10 y «Ver punto en conflicto» a inbox-12. En celular, abrir una tarjeta lleva a inbox-11 y Ajustes a ajustes-12 (regla ya escrita en global-1)."
+  },
+  {
+   "hueco_id": "H-ajustes-5",
+   "nueva_propuesta": "Una sola pantalla de salida (ajustes-10) con pasos marcables: exportar, detener la revisión automática (borrar la tarea en cada entorno, también las de otro entorno), espejos (congelar con aviso o borrar), evento semanal, tareas espejadas (dejar o borrar), repo, artefacto (conservar o borrar, con confirmación) y permisos por entorno. Cada paso con su enlace y «hecho». La pantalla que abre cada paso muestra «Volver a la lista de salida» y al volver se conservan los pasos marcados."
+  },
+  {
+   "hueco_id": "H-adv2-2",
+   "nueva_propuesta": "Los alias ya se corrigieron y el área global ya tiene sus recorridos. Regla para todos los flujos: dos pasos seguidos se unen por una opción de la pantalla anterior, por la barra global (global-1) o por la regla de regreso (H-adv3-1). Solo se permiten saltos sin opción cuando el paso lo da el sistema (pasa una revisión y aparece una tarjeta o cambia un estado) o cambia la persona (dueño, destinatario, lector). Con esa regla se reescriben 15 flujos y se borra 1 repetido (listas en reescribir_flujos y borrar_flujos)."
+  }
+ ],
+ "mover_huecos": [
+  {
+   "hueco_id": "H-adv1-12",
+   "pantalla_nueva": "global-1"
+  }
+ ],
+ "enlaces_rotos": [
+  {
+   "pantalla": "inbox-3",
+   "accion": "Revisar borrador de envío (opción nueva; existía en delegar-loop-3 y se perdió al borrarla)",
+   "lleva_a_actual": "(la opción no existe)",
+   "lleva_a_correcto": "delegar-loop-4"
+  },
+  {
+   "pantalla": "inbox-3",
+   "accion": "Ya lo arreglé",
+   "lleva_a_actual": "instalacion-10",
+   "lleva_a_correcto": "inbox-3"
+  },
+  {
+   "pantalla": "instalacion-2",
+   "accion": "Listo: volver a lo que estaba haciendo (opción nueva)",
+   "lleva_a_actual": "(la opción no existe)",
+   "lleva_a_correcto": "instalacion-10"
+  },
+  {
+   "pantalla": "ajustes-5",
+   "accion": "Flujo «Revisar si sirve y ajustar topes», paso 3",
+   "lleva_a_actual": "ajustes-2",
+   "lleva_a_correcto": "delegar-loop-11"
+  }
+ ],
+ "quitar_opciones": [
+  {
+   "pantalla": "instalacion-11",
+   "accion": "Volver a versión anterior",
+   "por_que": "Vive en ajustes-8."
+  }
+ ],
+ "cambiar_estados": [
+  {
+   "pantalla": "instalacion-11",
+   "quitar": "versión nueva sin activar",
+   "poner": "permiso nuevo por probar (tras actualizar)"
+  },
+  {
+   "pantalla": "instalacion-2",
+   "agregar": "ya instalada (no pasa por exclusiones)"
+  }
+ ],
+ "reescribir_flujos": [
+  {
+   "area": "instalacion",
+   "nombre": "Primera vez (no técnico, solo claude.ai)",
+   "pasos": [
+    "instalacion-1",
+    "instalacion-2",
+    "instalacion-3",
+    "instalacion-4",
+    "instalacion-5",
+    "instalacion-6",
+    "instalacion-7",
+    "instalacion-9",
+    "inbox-2"
+   ],
+   "por_que": "instalacion-3 no lleva a instalacion-5; H-adv1-27 pide no saltarse instalacion-4."
+  },
+  {
+   "area": "instalacion",
+   "nombre": "Rechaza un permiso no esencial",
+   "pasos": [
+    "instalacion-2",
+    "instalacion-2",
+    "instalacion-3"
+   ],
+   "por_que": "Rechaza, se queda y sigue. Lo que pasa después con un envío ya es el flujo «Sin permiso de envío»."
+  },
+  {
+   "area": "instalacion",
+   "nombre": "Abre en otro entorno o llega versión nueva",
+   "pasos": [
+    "instalacion-11",
+    "instalacion-2",
+    "instalacion-11",
+    "global-10"
+   ],
+   "por_que": "instalacion-2 no lleva al inbox; regresa por H-adv3-1."
+  },
+  {
+   "area": "inbox",
+   "nombre": "Tarjeta esperando permiso",
+   "pasos": [
+    "inbox-2",
+    "inbox-3",
+    "instalacion-10",
+    "inbox-2",
+    "inbox-3"
+   ],
+   "por_que": "instalacion-10 regresa por «Ver tarjetas esperando permiso»."
+  },
+  {
+   "area": "mocs",
+   "nombre": "Recordar a quien debe algo",
+   "pasos": [
+    "mocs-3",
+    "delegar-loop-4",
+    "delegar-loop-7",
+    "mocs-3"
+   ],
+   "por_que": "Faltaba aprobar el envío."
+  },
+  {
+   "area": "mocs",
+   "nombre": "Deshacer un cambio con cascada",
+   "pasos": [
+    "mocs-3",
+    "mocs-5",
+    "inbox-10",
+    "inbox-9",
+    "mocs-3"
+   ],
+   "por_que": "inbox-10 termina en inbox-9; de ahí «Abrir MoC afectado»."
+  },
+  {
+   "area": "mocs",
+   "nombre": "Lector pide un cambio",
+   "pasos": [
+    "mocs-9",
+    "inbox-3",
+    "mocs-3",
+    "mocs-8",
+    "mocs-9"
+   ],
+   "por_que": "De mocs-3 al espejo se pasa por mocs-8."
+  },
+  {
+   "area": "delegar-loop",
+   "nombre": "Escribir el mensaje uno mismo",
+   "pasos": [
+    "inbox-3",
+    "delegar-loop-6",
+    "delegar-loop-7",
+    "mocs-3"
+   ],
+   "por_que": "delegar-loop-9 no lleva al proyecto; delegar-loop-7 sí."
+  },
+  {
+   "area": "delegar-loop",
+   "nombre": "Envío que falla",
+   "pasos": [
+    "delegar-loop-7",
+    "delegar-loop-7",
+    "delegar-loop-5"
+   ],
+   "por_que": "Reintentar se hace en la misma cola; si vuelve a fallar, copiar y enviar a mano."
+  },
+  {
+   "area": "delegar-loop",
+   "nombre": "Modo manual (sin tareas programadas)",
+   "pasos": [
+    "global-6",
+    "delegar-loop-12",
+    "delegar-loop-13",
+    "delegar-loop-9"
+   ],
+   "por_que": "El uso diario en manual ya es el flujo global «Modo manual (no técnico)»; este queda como el paso de manual a programado."
+  },
+  {
+   "area": "ajustes",
+   "nombre": "Preferencia que pide permiso nuevo (p. ej. gestor de tareas)",
+   "pasos": [
+    "ajustes-1",
+    "ajustes-2",
+    "instalacion-10",
+    "ajustes-1",
+    "ajustes-2",
+    "ajustes-1"
+   ],
+   "por_que": "instalacion-10 vuelve a ajustes-1."
+  },
+  {
+   "area": "ajustes",
+   "nombre": "Regla nueva desde descartes",
+   "pasos": [
+    "inbox-3",
+    "ajustes-1",
+    "ajustes-3"
+   ],
+   "por_que": "inbox-3 no lleva a ajustes-3; la regla aceptada se ve en Ajustes, Reglas."
+  },
+  {
+   "area": "ajustes",
+   "nombre": "Desinstalar",
+   "pasos": [
+    "ajustes-1",
+    "ajustes-10",
+    "ajustes-6",
+    "ajustes-10",
+    "delegar-loop-11",
+    "ajustes-10",
+    "instalacion-10",
+    "ajustes-10"
+   ],
+   "por_que": "Cada paso sale de la lista de salida y vuelve a ella."
+  },
+  {
+   "area": "global",
+   "nombre": "Salir",
+   "pasos": [
+    "ajustes-1",
+    "ajustes-13",
+    "ajustes-10",
+    "ajustes-6"
+   ],
+   "por_que": "ajustes-6 no lleva a ajustes-10; el orden real es privacidad, lista de salida, exportar."
+  },
+  {
+   "area": "global",
+   "nombre": "Otro entorno",
+   "pasos": [
+    "global-6",
+    "instalacion-11",
+    "instalacion-2",
+    "instalacion-11",
+    "global-10"
+   ],
+   "por_que": "global-7 no lleva a instalacion-11; perder el artefacto ya es el flujo «La página falla»."
+  }
+ ],
+ "borrar_flujos": [
+  {
+   "area": "instalacion",
+   "nombre": "Desinstalar",
+   "por_que": "Repite el flujo «Desinstalar» de ajustes con menos pasos."
+  }
+ ],
+ "descartar": []
+}

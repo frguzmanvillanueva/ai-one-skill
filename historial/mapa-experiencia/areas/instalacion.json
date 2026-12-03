@@ -1,0 +1,221 @@
+{
+  "area": "Instalación, permisos y primera vez",
+  "pantallas": [
+    {
+      "id": "instalacion-1",
+      "nombre": "Bienvenida y entorno",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Claude saluda en su idioma, dice en qué entorno cree estar (Claude Code, Cowork o claude.ai) y qué conectores encontró, y sugiere los que faltan.",
+      "opciones": [
+        {"accion": "Confirmar entorno y seguir", "lleva_a": "instalacion-2"},
+        {"accion": "Corregir el entorno", "lleva_a": "instalacion-1"},
+        {"accion": "Conectar un conector sugerido", "lleva_a": "instalacion-1"},
+        {"accion": "Retomar instalación a medias", "lleva_a": "instalacion-2"},
+        {"accion": "Preguntar qué hace Ai-One", "lleva_a": "instalacion-1"},
+        {"accion": "Cancelar", "lleva_a": "instalacion-1"}
+      ],
+      "estados": ["entorno dudoso (pregunta)", "sin conectores", "sin tareas programadas (modo manual)", "skill ya instalada en otro entorno"]
+    },
+    {
+      "id": "instalacion-2",
+      "nombre": "Prueba de permisos",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Lista por conector y cuenta (dos Gmail van separados) en verde, rojo o «no se usará»; cada línea dice para qué sirve, qué pasa si no se da y cómo arreglar el rojo.",
+      "opciones": [
+        {"accion": "Arreglar un rojo (abre enlace)", "lleva_a": "instalacion-2"},
+        {"accion": "Volver a probar", "lleva_a": "instalacion-2"},
+        {"accion": "Rechazar un permiso", "lleva_a": "instalacion-2"},
+        {"accion": "Marcar cuenta como «no se usará»", "lleva_a": "instalacion-2"},
+        {"accion": "Excluir acceso compartido", "lleva_a": "instalacion-3"},
+        {"accion": "Seguir (esencial en verde)", "lleva_a": "instalacion-3"},
+        {"accion": "Ver por qué pide cada permiso", "lleva_a": "instalacion-2"},
+        {"accion": "Volver", "lleva_a": "instalacion-1"}
+      ],
+      "estados": ["probando", "todo verde", "rojo esencial (bloquea seguir)", "rojo no esencial (sigue sin esa parte)", "acceso compartido detectado", "límite de uso (temporal)", "vencido"]
+    },
+    {
+      "id": "instalacion-3",
+      "nombre": "Qué excluir",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Antes de leer nada, pide personas, cuentas, chats y temas a excluir; muestra marcados los buzones o Drives compartidos detectados.",
+      "opciones": [
+        {"accion": "Agregar exclusión", "lleva_a": "instalacion-3"},
+        {"accion": "Quitar exclusión", "lleva_a": "instalacion-3"},
+        {"accion": "Aceptar exclusión sugerida", "lleva_a": "instalacion-3"},
+        {"accion": "No excluir nada", "lleva_a": "instalacion-4"},
+        {"accion": "Seguir", "lleva_a": "instalacion-4"},
+        {"accion": "Volver", "lleva_a": "instalacion-2"}
+      ],
+      "estados": ["vacío (nada excluido)", "compartido sugerido"]
+    },
+    {
+      "id": "instalacion-4",
+      "nombre": "Regla de carpetas",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "El patrón que detectó en sus archivos (por cliente, año o proyecto) con ejemplos, para confirmarlo y guardarlo como regla editable.",
+      "opciones": [
+        {"accion": "Confirmar el patrón", "lleva_a": "instalacion-5"},
+        {"accion": "Corregir el patrón", "lleva_a": "instalacion-4"},
+        {"accion": "No tengo un orden", "lleva_a": "instalacion-5"},
+        {"accion": "Saltar", "lleva_a": "instalacion-5"},
+        {"accion": "Volver", "lleva_a": "instalacion-3"}
+      ],
+      "estados": ["sin archivos que revisar", "patrón ambiguo", "esperando permiso (Drive/OneDrive)"]
+    },
+    {
+      "id": "instalacion-5",
+      "nombre": "Artefacto e historial",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Pide permiso para crear el artefacto personal (prueba escribir y borrar una marca); luego elige historial de 2 semanas, 1 mes o 2 meses y ve el avance del barrido como archivo.",
+      "opciones": [
+        {"accion": "Crear el artefacto", "lleva_a": "instalacion-5"},
+        {"accion": "No crear artefacto", "lleva_a": "instalacion-5"},
+        {"accion": "Elegir 2 semanas / 1 mes / 2 meses", "lleva_a": "instalacion-5"},
+        {"accion": "Ver avance del barrido", "lleva_a": "instalacion-5"},
+        {"accion": "Seguir a la entrevista", "lleva_a": "instalacion-6"},
+        {"accion": "Volver", "lleva_a": "instalacion-4"}
+      ],
+      "estados": ["creando", "error al crear", "esperando permiso (escritura del artefacto)", "barrido en curso", "fuente falló a medias", "barrido terminado"]
+    },
+    {
+      "id": "instalacion-6",
+      "nombre": "Entrevista con hipótesis",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Hipótesis una a una («Veo mucho movimiento con Ana sobre la mudanza, ¿es un proyecto?») con su fuente; de ahí nacen proyectos, áreas y MoCs.",
+      "opciones": [
+        {"accion": "Sí, es proyecto", "lleva_a": "instalacion-6"},
+        {"accion": "Es un área", "lleva_a": "instalacion-6"},
+        {"accion": "Corregir nombre o área", "lleva_a": "instalacion-6"},
+        {"accion": "No, descartar", "lleva_a": "instalacion-6"},
+        {"accion": "Agregar uno que faltó", "lleva_a": "instalacion-6"},
+        {"accion": "Terminar entrevista", "lleva_a": "instalacion-7"},
+        {"accion": "Volver", "lleva_a": "instalacion-5"}
+      ],
+      "estados": ["sin hipótesis (poco historial)", "muchas hipótesis"]
+    },
+    {
+      "id": "instalacion-7",
+      "nombre": "Preferencias",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Bloques con valor recomendado: dónde corre el loop (uno solo), horario y pausas, avisos, aprobaciones, topes de consumo, respaldo, gestor de tareas, revisión semanal, espejos y guía de estilo.",
+      "opciones": [
+        {"accion": "Aceptar recomendados", "lleva_a": "instalacion-8"},
+        {"accion": "Cambiar un bloque", "lleva_a": "instalacion-7"},
+        {"accion": "Elegir dónde corre el loop", "lleva_a": "instalacion-8"},
+        {"accion": "Elegir respaldo (Git/descargable)", "lleva_a": "instalacion-7"},
+        {"accion": "Dejar para después", "lleva_a": "instalacion-9"},
+        {"accion": "Volver", "lleva_a": "instalacion-6"}
+      ],
+      "estados": ["sin tareas programadas (loop manual)", "sin Git (aviso una vez)", "sin gestor de tareas"]
+    },
+    {
+      "id": "instalacion-8",
+      "nombre": "Tarea programada y prueba",
+      "quien": "dueño",
+      "entorno": "claude-code",
+      "que_ve": "Pide marcar conectores como «permitir siempre» (en Claude Code ya preconfigurado), explica el riesgo, crea la tarea y muestra el resultado de la vuelta de prueba corrida dentro de la tarea.",
+      "opciones": [
+        {"accion": "Marcar «permitir siempre»", "lleva_a": "instalacion-8"},
+        {"accion": "Crear tarea y probar", "lleva_a": "instalacion-8"},
+        {"accion": "Ver resultado de la prueba", "lleva_a": "instalacion-8"},
+        {"accion": "Reintentar prueba", "lleva_a": "instalacion-8"},
+        {"accion": "Usar modo manual", "lleva_a": "instalacion-9"},
+        {"accion": "Seguir", "lleva_a": "instalacion-9"},
+        {"accion": "Volver", "lleva_a": "instalacion-7"}
+      ],
+      "estados": ["prueba en curso", "prueba verde", "prueba se quedó esperando aprobación", "esperando permiso", "skill no subida al otro entorno"]
+    },
+    {
+      "id": "instalacion-9",
+      "nombre": "Primer inbox y tour",
+      "quien": "dueño",
+      "entorno": "claude.ai",
+      "que_ve": "Abre su artefacto: primer inbox solo con lo nuevo, una explicación breve de cómo aprobar y el tour de primera vez.",
+      "opciones": [
+        {"accion": "Seguir el tour", "lleva_a": "instalacion-9"},
+        {"accion": "Saltar el tour", "lleva_a": "inbox"},
+        {"accion": "Aprobar primera tarjeta", "lleva_a": "inbox"},
+        {"accion": "Ver mis MoCs", "lleva_a": "moc"},
+        {"accion": "Ver el tour otra vez", "lleva_a": "ajustes"}
+      ],
+      "estados": ["vacío (nada nuevo aún)", "modo manual (sin contador rojo)", "celular"]
+    },
+    {
+      "id": "instalacion-10",
+      "nombre": "Permisos (día a día)",
+      "quien": "dueño",
+      "entorno": "claude.ai",
+      "que_ve": "Panel en el artefacto con cada conector y cuenta: estado (verde, rojo, vencido, límite de uso, no se usa), última lectura correcta, arreglo y enlace; debajo, el registro de permisos.",
+      "opciones": [
+        {"accion": "Reconectar (enlace)", "lleva_a": "instalacion-10"},
+        {"accion": "Ya lo arreglé", "lleva_a": "instalacion-10"},
+        {"accion": "Ver tarjetas esperando permiso", "lleva_a": "inbox"},
+        {"accion": "Ver registro de permisos", "lleva_a": "instalacion-10"},
+        {"accion": "Dejar de usar un conector", "lleva_a": "instalacion-10"},
+        {"accion": "Agregar cuenta o conector", "lleva_a": "instalacion-2"},
+        {"accion": "Desinstalar", "lleva_a": "instalacion-12"},
+        {"accion": "Volver", "lleva_a": "ajustes"}
+      ],
+      "estados": ["todo verde", "permiso caído", "vencido", "límite de uso (temporal)", "re-prueba pendiente", "celular"]
+    },
+    {
+      "id": "instalacion-11",
+      "nombre": "Revisar en nuevo contexto",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Al abrir la skill en otro entorno o tras una versión nueva que usa una herramienta nueva, muestra solo los permisos por probar y qué cambia.",
+      "opciones": [
+        {"accion": "Probar permisos aquí", "lleva_a": "instalacion-2"},
+        {"accion": "Dar el permiso nuevo", "lleva_a": "instalacion-11"},
+        {"accion": "Rechazar y seguir sin eso", "lleva_a": "instalacion-11"},
+        {"accion": "Ver notas de la versión", "lleva_a": "instalacion-11"},
+        {"accion": "Volver a versión anterior", "lleva_a": "instalacion-11"},
+        {"accion": "Seguir", "lleva_a": "inbox"}
+      ],
+      "estados": ["versión nueva sin activar", "migración en curso", "migración falló (vuelta atrás)", "loop en otro entorno"]
+    },
+    {
+      "id": "instalacion-12",
+      "nombre": "Desinstalar",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Lista de permisos y tareas programadas que siguen activos, en cada entorno, con cómo quitar cada uno.",
+      "opciones": [
+        {"accion": "Abrir enlace para quitar", "lleva_a": "instalacion-12"},
+        {"accion": "Marcar como quitado", "lleva_a": "instalacion-12"},
+        {"accion": "Exportar Markdown antes", "lleva_a": "instalacion-12"},
+        {"accion": "Cancelar desinstalación", "lleva_a": "instalacion-10"}
+      ],
+      "estados": ["tareas en otro entorno", "pendientes por quitar"]
+    }
+  ],
+  "flujos": [
+    {"nombre": "Primera vez (técnico, Claude Code)", "pasos": ["instalacion-1", "instalacion-2", "instalacion-3", "instalacion-4", "instalacion-5", "instalacion-6", "instalacion-7", "instalacion-8", "instalacion-9", "inbox"]},
+    {"nombre": "Primera vez (no técnico, solo claude.ai)", "pasos": ["instalacion-1", "instalacion-2", "instalacion-3", "instalacion-5", "instalacion-6", "instalacion-7", "instalacion-9", "inbox"]},
+    {"nombre": "Rechaza un permiso no esencial", "pasos": ["instalacion-2", "instalacion-3", "instalacion-7", "instalacion-9", "cola-salida"]},
+    {"nombre": "Permiso vence en el día a día", "pasos": ["inbox", "instalacion-10", "instalacion-10", "inbox"]},
+    {"nombre": "Abre en otro entorno o llega versión nueva", "pasos": ["instalacion-11", "instalacion-2", "inbox"]},
+    {"nombre": "Desinstalar", "pasos": ["ajustes", "instalacion-10", "instalacion-12"]}
+  ],
+  "huecos": [
+    {"id": "H-instalacion-1", "pantalla": "instalacion-8", "problema": "La vuelta de prueba dentro de la tarea no existe documentada; no se define qué ve el usuario mientras espera ni qué pasa si nunca termina o se queda esperando aprobación.", "propuesta": "Lanzar «Ejecutar ahora», mostrar «probando en la tarea…» con límite de espera, y dar resultado claro: verde, o qué conector pidió aprobación y cómo arreglarlo.", "prioridad": "alta", "fuente": "propuesta: «No existe \"vuelta de prueba dentro de la tarea\" documentada»"},
+    {"id": "H-instalacion-2", "pantalla": "instalacion-8", "problema": "En Cowork «permitir siempre» podría no persistir y en claude.ai no se puede preconfigurar; el loop puede quedarse colgado aunque la instalación haya dado verde.", "propuesta": "Repetir la prueba en la primera vuelta real y, si se atora, poner el contador en rojo con el conector culpable y el arreglo, no solo «atrasado».", "prioridad": "alta", "fuente": "propuesta: «reportes (sin confirmar) de que \"permitir siempre\" no persiste»"},
+    {"id": "H-instalacion-3", "pantalla": "instalacion-1", "problema": "No hay cómo retomar una instalación interrumpida (cerró el chat en la entrevista o falló el barrido a medias); al volver a invocar no se sabe si empieza de cero ni qué quedó guardado.", "propuesta": "Guardar el paso actual en meta/app y, al invocar, ofrecer «Seguir donde quedaste» o «Empezar de nuevo», con resumen de lo ya hecho.", "prioridad": "alta", "fuente": "no aparece en ninguna"},
+    {"id": "H-instalacion-4", "pantalla": "instalacion-2", "problema": "Se pide probar «escribir en el artefacto» antes de crearlo, y las fuentes no coinciden en el orden: el prompt pone carpetas y artefacto como pasos 3 y 4, la pizarra no incluye carpetas.", "propuesta": "Mostrar el permiso del artefacto como «se prueba al crearlo» en la lista y probarlo en instalacion-5; fijar un orden único de 8 pasos en instalacion.md.", "prioridad": "alta", "fuente": "prompt: «escribir en el artefacto» en la prueba; pizarra «Primera vez» sin paso de carpetas"},
+    {"id": "H-instalacion-5", "pantalla": "instalacion-8", "problema": "Las skills no se sincronizan entre entornos: si instala en Claude Code y elige Cowork o la nube para el loop, la tarea falla porque la skill no está subida.", "propuesta": "Al elegir dónde corre el loop, detectar si la skill falta allí y guiar a subir el ZIP antes de crear la tarea.", "prioridad": "alta", "fuente": "propuesta: «Las skills no se sincronizan entre entornos»"},
+    {"id": "H-instalacion-6", "pantalla": "instalacion-2", "problema": "No se define qué es «lo esencial» ni qué pasa si el usuario rechaza uno esencial (por ejemplo, el artefacto o todas las fuentes); queda en un callejón sin salida.", "propuesta": "Definir esenciales (leer al menos una fuente y escribir el artefacto) y, si falta uno, ofrecer «arreglar», «plan B en Obsidian» o «salir y volver luego».", "prioridad": "media", "fuente": "prompt: «El loop no arranca hasta que lo esencial esté en verde»"},
+    {"id": "H-instalacion-7", "pantalla": "instalacion-10", "problema": "Los arreglos usan jerga y rutas de Claude Code («Reautoriza Slack en /mcp») que no sirven al usuario no técnico ni en el celular.", "propuesta": "Texto de arreglo por entorno y en lenguaje simple; en celular mostrar el problema y «hazlo desde la compu» si el enlace no funciona ahí.", "prioridad": "media", "fuente": "prototipo datos.js: arreglo «Reautoriza Slack en /mcp»"},
+    {"id": "H-instalacion-8", "pantalla": "instalacion-3", "problema": "Se pide excluir accesos compartidos «antes de leer nada», pero detectarlos exige leer; no se dice cuándo ni cómo se avisa.", "propuesta": "Detectar compartidos solo por metadatos durante la prueba de permisos y llevarlos ya marcados a la pantalla de exclusiones.", "prioridad": "media", "fuente": "prompt: «Pregunta qué excluir… antes de leer nada» y «Si detecta accesos compartidos…»"},
+    {"id": "H-instalacion-9", "pantalla": "instalacion-9", "problema": "El barrido inicial es archivo y el primer inbox es «solo lo nuevo»: justo tras instalar puede salir vacío y parecer que no funcionó.", "propuesta": "Si está vacío, decir por qué y mostrar lo creado (MoCs, próxima vuelta); opcionalmente sembrar 1–2 tarjetas de ejemplo del barrido.", "prioridad": "media", "fuente": "prompt: «Barrido inicial como archivo, nunca como inbox» y «Primer inbox, solo con lo nuevo»"},
+    {"id": "H-instalacion-10", "pantalla": "instalacion-7", "problema": "Son nueve bloques de preferencias en la primera vez; abruma, sobre todo al no técnico.", "propuesta": "Ofrecer «Aceptar recomendados» y preguntar solo dónde corre el loop, horario y respaldo; el resto, editable en Ajustes.", "prioridad": "media", "fuente": "prompt: lista de 9 preferencias en el paso 7"},
+    {"id": "H-instalacion-11", "pantalla": "instalacion-5", "problema": "Al elegir 2 meses de historial no se avisa del tiempo ni del consumo, y no hay progreso ni manejo si una fuente falla a medias.", "propuesta": "Mostrar estimación de tiempo y consumo por opción, barra de avance por fuente y «seguir sin esta fuente / reintentar».", "prioridad": "media", "fuente": "no aparece en ninguna (solo «el usuario elige el historial»)"},
+    {"id": "H-instalacion-12", "pantalla": "instalacion-12", "problema": "Desinstalar solo recuerda permisos y tareas; no dice qué pasa con el artefacto, el repo de respaldo ni los espejos compartidos con otros.", "propuesta": "Lista completa con opción de exportar Markdown, conservar o borrar el artefacto, y aviso de espejos que dejarán de actualizarse.", "prioridad": "baja", "fuente": "prompt: «Al desinstalar, recuerda los permisos y las tareas programadas»"}
+  ]
+}

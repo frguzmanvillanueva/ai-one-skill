@@ -1,0 +1,314 @@
+{
+  "area": "Ajustes, aprendizaje y ciclo de vida",
+  "pantallas": [
+    {
+      "id": "ajustes-1",
+      "nombre": "Ajustes (índice)",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Todas sus preferencias agrupadas (privacidad, avisos, aprobaciones, loop, consumo, respaldo, tareas, revisión, espejos, carpetas, idioma) con su valor actual y la versión de la skill.",
+      "opciones": [
+        {"accion": "Editar una preferencia", "lleva_a": "ajustes-2"},
+        {"accion": "Ver reglas", "lleva_a": "ajustes-3"},
+        {"accion": "Ver guía de estilo", "lleva_a": "ajustes-4"},
+        {"accion": "Ver si está sirviendo", "lleva_a": "ajustes-5"},
+        {"accion": "Abrir respaldo y exportar", "lleva_a": "ajustes-6"},
+        {"accion": "Ver espacio del artefacto", "lleva_a": "ajustes-9"},
+        {"accion": "Ver registro de permisos", "lleva_a": "permisos"},
+        {"accion": "Ver el tour otra vez", "lleva_a": "primera-vez"},
+        {"accion": "Buscar actualización", "lleva_a": "ajustes-7"},
+        {"accion": "Desinstalar Ai-One", "lleva_a": "ajustes-10"},
+        {"accion": "Volver al inbox", "lleva_a": "inbox"}
+      ],
+      "estados": ["normal", "versión nueva disponible (insignia)", "sin respaldo (aviso)", "espacio >70 % (aviso)", "permiso en rojo (aviso)", "solo lectura en celular"]
+    },
+    {
+      "id": "ajustes-2",
+      "nombre": "Editar una preferencia",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Una preferencia con su explicación en una línea, el valor actual, el valor por defecto y cuándo toma efecto (siguiente vuelta).",
+      "opciones": [
+        {"accion": "Cambiar el valor", "lleva_a": "ajustes-2"},
+        {"accion": "Guardar", "lleva_a": "ajustes-1"},
+        {"accion": "Volver al valor por defecto", "lleva_a": "ajustes-2"},
+        {"accion": "Cancelar", "lleva_a": "ajustes-1"},
+        {"accion": "Dar permiso que falta", "lleva_a": "permisos"},
+        {"accion": "Activar modo vacaciones", "lleva_a": "loop"},
+        {"accion": "Configurar espejo de proyecto", "lleva_a": "moc"},
+        {"accion": "Ver ayuda de esta opción", "lleva_a": "ajustes-2"}
+      ],
+      "estados": ["normal", "guardado, aplica en la siguiente vuelta", "requiere permiso nuevo", "conflicto: la skill lo cambió mientras editabas (gana el usuario)", "error al guardar", "valor inválido"]
+    },
+    {
+      "id": "ajustes-3",
+      "nombre": "Reglas",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Lista de reglas vigentes: qué aplica, a qué fuentes, de dónde salió y desde cuándo; más las propuestas pendientes en el inbox.",
+      "opciones": [
+        {"accion": "Editar una regla", "lleva_a": "ajustes-3"},
+        {"accion": "Pausar una regla", "lleva_a": "ajustes-3"},
+        {"accion": "Borrar una regla", "lleva_a": "ajustes-3"},
+        {"accion": "Deshacer borrado", "lleva_a": "ajustes-3"},
+        {"accion": "Ver origen de la regla", "lleva_a": "inbox"},
+        {"accion": "Ver reglas propuestas pendientes", "lleva_a": "inbox"},
+        {"accion": "Crear regla a mano", "lleva_a": "ajustes-3"},
+        {"accion": "Volver a ajustes", "lleva_a": "ajustes-1"}
+      ],
+      "estados": ["vacío (aún no hay reglas)", "normal", "regla propuesta pendiente", "conflicto entre reglas", "error al guardar"]
+    },
+    {
+      "id": "ajustes-4",
+      "nombre": "Guía de estilo",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "La guía en Markdown de cómo escribe el usuario y el registro de cambios: qué aprendió, de qué corrección y cuándo.",
+      "opciones": [
+        {"accion": "Editar la guía", "lleva_a": "ajustes-4"},
+        {"accion": "Pedir un resumen", "lleva_a": "ajustes-4"},
+        {"accion": "Discutir un cambio", "lleva_a": "ajustes-4"},
+        {"accion": "Revertir un cambio", "lleva_a": "ajustes-4"},
+        {"accion": "Ver el borrador de origen", "lleva_a": "cola-salida"},
+        {"accion": "Elegir fuente de estilo", "lleva_a": "ajustes-2"},
+        {"accion": "Volver a ajustes", "lleva_a": "ajustes-1"}
+      ],
+      "estados": ["vacío (guía no creada)", "aprendiendo (pocas correcciones)", "normal", "cambio revertido", "resumen pendiente (llega en la siguiente vuelta)"]
+    },
+    {
+      "id": "ajustes-5",
+      "nombre": "¿Está sirviendo?",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Tasa de aprobación, tiempo de respuesta, correcciones en borradores y consumo por vuelta y por semana, con su tendencia.",
+      "opciones": [
+        {"accion": "Cambiar periodo", "lleva_a": "ajustes-5"},
+        {"accion": "Ajustar topes de consumo", "lleva_a": "ajustes-2"},
+        {"accion": "Ver vueltas del loop", "lleva_a": "loop"},
+        {"accion": "Ver descartes y motivos", "lleva_a": "inbox"},
+        {"accion": "Ver correcciones en guía", "lleva_a": "ajustes-4"},
+        {"accion": "Volver a ajustes", "lleva_a": "ajustes-1"}
+      ],
+      "estados": ["vacío (primera semana, pocos datos)", "normal", "consumo estimado (Cowork/claude.ai)", "cerca del tope", "en pausa por tope"]
+    },
+    {
+      "id": "ajustes-6",
+      "nombre": "Respaldo y exportar",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Tipo de respaldo (GitHub privado, Git local, descargable o ninguno), último respaldo y botones para exportar Markdown/ZIP o importar.",
+      "opciones": [
+        {"accion": "Respaldar ahora", "lleva_a": "ajustes-6"},
+        {"accion": "Cambiar tipo de respaldo", "lleva_a": "ajustes-2"},
+        {"accion": "Descargar ZIP en Markdown", "lleva_a": "ajustes-11"},
+        {"accion": "Importar desde Markdown", "lleva_a": "ajustes-6"},
+        {"accion": "Abrir repo de respaldo", "lleva_a": "ajustes-6"},
+        {"accion": "Conectar Git", "lleva_a": "permisos"},
+        {"accion": "Volver a ajustes", "lleva_a": "ajustes-1"}
+      ],
+      "estados": ["sin respaldo (aviso único)", "normal (último commit)", "respaldo atrasado", "error de Git", "repo público (advertencia)", "pedido, se hace en la siguiente vuelta"]
+    },
+    {
+      "id": "ajustes-7",
+      "nombre": "Versión nueva disponible",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Aviso de versión nueva con las notas de cambios, los permisos nuevos que pedirá y el enlace al ZIP o al repo.",
+      "opciones": [
+        {"accion": "Actualizar ahora", "lleva_a": "ajustes-8"},
+        {"accion": "Descargar el ZIP", "lleva_a": "ajustes-7"},
+        {"accion": "Ver cambios completos", "lleva_a": "ajustes-7"},
+        {"accion": "Recordar después", "lleva_a": "ajustes-1"},
+        {"accion": "Omitir esta versión", "lleva_a": "ajustes-1"}
+      ],
+      "estados": ["al día", "versión nueva", "pide permiso nuevo", "no se pudo revisar versión"]
+    },
+    {
+      "id": "ajustes-8",
+      "nombre": "Actualizando la skill",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Pasos con su estado: respaldo, migración de datos, prueba de permisos nuevos y resultado final con lo que cambió.",
+      "opciones": [
+        {"accion": "Probar permiso nuevo", "lleva_a": "permisos"},
+        {"accion": "Ver qué cambió", "lleva_a": "ajustes-8"},
+        {"accion": "Volver a versión anterior", "lleva_a": "ajustes-8"},
+        {"accion": "Ver el tour de novedades", "lleva_a": "primera-vez"},
+        {"accion": "Ir al inbox", "lleva_a": "inbox"}
+      ],
+      "estados": ["en curso (loop detenido)", "listo", "falló y volvió atrás", "esperando permiso nuevo", "falló a medias"]
+    },
+    {
+      "id": "ajustes-9",
+      "nombre": "Espacio del artefacto",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Porcentaje estimado de espacio usado, qué ocupa más por colección y lo archivado con su enlace.",
+      "opciones": [
+        {"accion": "Archivar lo de >3 meses", "lleva_a": "ajustes-9"},
+        {"accion": "Abrir archivo en Git", "lleva_a": "ajustes-9"},
+        {"accion": "Descargar lo archivado", "lleva_a": "ajustes-11"},
+        {"accion": "Configurar respaldo", "lleva_a": "ajustes-6"},
+        {"accion": "Volver a ajustes", "lleva_a": "ajustes-1"}
+      ],
+      "estados": ["normal", "aviso >70 %", "lleno", "estimado (sin medición real)", "archivo pendiente sin Git"]
+    },
+    {
+      "id": "ajustes-10",
+      "nombre": "Desinstalar",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Lista de lo que sigue activo: tareas programadas, permisos por entorno, espejos publicados, repo y artefacto, con cómo quitar cada uno.",
+      "opciones": [
+        {"accion": "Exportar antes de salir", "lleva_a": "ajustes-6"},
+        {"accion": "Detener el loop", "lleva_a": "loop"},
+        {"accion": "Ver cómo quitar permisos", "lleva_a": "permisos"},
+        {"accion": "Marcar paso como hecho", "lleva_a": "ajustes-10"},
+        {"accion": "Cancelar", "lleva_a": "ajustes-1"}
+      ],
+      "estados": ["pendiente", "en curso (pasos marcados)", "terminado"]
+    },
+    {
+      "id": "ajustes-11",
+      "nombre": "Respaldo descargable",
+      "quien": "no-tecnico",
+      "entorno": "claude.ai",
+      "que_ve": "Explicación simple de que la página no es respaldo y un botón para bajar todo en un ZIP con Markdown, con la fecha de la última descarga.",
+      "opciones": [
+        {"accion": "Descargar ZIP", "lleva_a": "ajustes-11"},
+        {"accion": "Recordármelo cada mes", "lleva_a": "ajustes-2"},
+        {"accion": "Ahora no", "lleva_a": "ajustes-1"},
+        {"accion": "Ayuda: ¿qué es esto?", "lleva_a": "ajustes-11"}
+      ],
+      "estados": ["nunca descargado", "descargado (fecha)", "error al generar", "archivo demasiado grande"]
+    },
+    {
+      "id": "ajustes-12",
+      "nombre": "Ajustes en celular",
+      "quien": "dueño",
+      "entorno": "celular",
+      "que_ve": "Versión corta: vacaciones y pausas, avisos, estado del loop y del respaldo; el resto en solo lectura.",
+      "opciones": [
+        {"accion": "Activar vacaciones", "lleva_a": "loop"},
+        {"accion": "Cambiar avisos", "lleva_a": "ajustes-2"},
+        {"accion": "Ver reglas", "lleva_a": "ajustes-3"},
+        {"accion": "Abrir versión completa", "lleva_a": "ajustes-1"},
+        {"accion": "Volver al inbox", "lleva_a": "inbox"}
+      ],
+      "estados": ["normal", "solo lectura", "sin conexión"]
+    }
+  ],
+  "flujos": [
+    {"nombre": "Cambiar una preferencia", "pasos": ["ajustes-1", "ajustes-2", "ajustes-1"]},
+    {"nombre": "Preferencia que pide permiso nuevo (p. ej. gestor de tareas)", "pasos": ["ajustes-1", "ajustes-2", "permisos", "ajustes-2", "ajustes-1"]},
+    {"nombre": "Regla nueva desde descartes", "pasos": ["inbox", "ajustes-3"]},
+    {"nombre": "Editar o borrar una regla", "pasos": ["ajustes-1", "ajustes-3", "ajustes-3"]},
+    {"nombre": "Revisar y revertir lo aprendido", "pasos": ["ajustes-1", "ajustes-4", "ajustes-4"]},
+    {"nombre": "Revisar si sirve y ajustar topes", "pasos": ["ajustes-1", "ajustes-5", "ajustes-2"]},
+    {"nombre": "Respaldo para no técnico", "pasos": ["ajustes-1", "ajustes-6", "ajustes-11"]},
+    {"nombre": "Actualizar la skill", "pasos": ["ajustes-7", "ajustes-8", "permisos", "ajustes-8", "primera-vez", "inbox"]},
+    {"nombre": "Actualización que falla", "pasos": ["ajustes-7", "ajustes-8", "ajustes-8"]},
+    {"nombre": "Espacio al 70 %", "pasos": ["ajustes-1", "ajustes-9", "ajustes-6"]},
+    {"nombre": "Desinstalar", "pasos": ["ajustes-1", "ajustes-10", "ajustes-6", "loop", "permisos", "ajustes-10"]},
+    {"nombre": "Ver el tour otra vez", "pasos": ["ajustes-1", "primera-vez"]},
+    {"nombre": "Pausa rápida desde el celular", "pasos": ["ajustes-12", "loop"]}
+  ],
+  "huecos": [
+    {
+      "id": "H-ajustes-1",
+      "pantalla": "ajustes-8",
+      "problema": "No se dice quién instala la versión nueva fuera de Claude Code. Las skills no se sincronizan entre entornos: el no técnico debe bajar y subir el ZIP a mano, y la página no puede hacerlo.",
+      "propuesta": "Pantalla de pasos guiados para claude.ai (bajar ZIP, subirlo en Ajustes de claude.ai, volver y pulsar 'Ya lo subí'); la siguiente vuelta detecta la versión y migra.",
+      "prioridad": "alta",
+      "fuente": "\"Las skills no se sincronizan entre entornos\" (propuesta §3.4)"
+    },
+    {
+      "id": "H-ajustes-2",
+      "pantalla": "ajustes-8",
+      "problema": "\"Vuelta atrás si falla\" no dice desde dónde se restaura sin Git, ni qué pasa si el loop corre a mitad de la migración o si falla a medias.",
+      "propuesta": "Antes de migrar, foto completa de los datos en el store del artefacto (y Git si hay); tomar el candado del loop; si falla, restaurar la foto y dejar la versión anterior activa con aviso rojo.",
+      "prioridad": "alta",
+      "fuente": "\"respaldo, migración de datos, aviso de cambios y vuelta atrás si falla\""
+    },
+    {
+      "id": "H-ajustes-3",
+      "pantalla": "ajustes-9",
+      "problema": "Archivar lo de más de 3 meses supone Git, pero el no técnico no tiene Git. Además, el 'aviso único' sin Git deja sin recordatorio a quien lo ignoró.",
+      "propuesta": "Sin Git: archivar en un ZIP descargable o en Drive con enlace, o no archivar y avisar al 70 %. Dejar un estado fijo 'Sin respaldo' en Ajustes, que no se descarta.",
+      "prioridad": "alta",
+      "fuente": "\"se archivan en Git y dejan un enlace\" vs. \"sin Git ni Claude Code\""
+    },
+    {
+      "id": "H-ajustes-4",
+      "pantalla": "ajustes-9",
+      "problema": "El aviso del 70 % no lleva acción: no hay pantalla de qué ocupa espacio, qué se puede liberar ni qué pasa al 100 %. El porcentaje es solo estimado (no hay API de cuota).",
+      "propuesta": "Pantalla con desglose por colección, botón 'Archivar ahora' y 'Exportar', etiqueta 'estimado' y, al 90 %, archivo automático de tarjetas cerradas con aviso.",
+      "prioridad": "alta",
+      "fuente": "\"Aviso si pasa del 70 % del espacio\"; \"no hay API de cuota\" (propuesta)"
+    },
+    {
+      "id": "H-ajustes-5",
+      "pantalla": "ajustes-10",
+      "problema": "Desinstalar solo recuerda permisos y tareas. No dice qué hacer con el artefacto, los espejos que ven otras personas, el repo privado ni los eventos de revisión semanal en el calendario.",
+      "propuesta": "Lista de salida completa: exportar, detener loop, despublicar o avisar a lectores de espejos, borrar evento semanal, conservar o borrar repo y artefacto, quitar permisos por entorno.",
+      "prioridad": "alta",
+      "fuente": "\"recuerda los permisos y las tareas programadas que quedaron activos y cómo quitarlos\""
+    },
+    {
+      "id": "H-ajustes-6",
+      "pantalla": "ajustes-2",
+      "problema": "Varias preferencias viven fuera del artefacto (horario y frecuencia de la tarea programada, dónde corre el loop, evento de revisión semanal, gestor de tareas). La página no puede cambiarlas; no hay estado 'pendiente de aplicar'.",
+      "propuesta": "Marcar el cambio como 'se aplica en la siguiente vuelta' con confirmación al aplicarse; para cambiar dónde corre el loop, abrir un flujo guiado con nueva prueba de permisos.",
+      "prioridad": "media",
+      "fuente": "\"Preferencias, todas editables después en el artefacto\"; \"Corre en un solo lugar, elegido en la instalación\""
+    },
+    {
+      "id": "H-ajustes-7",
+      "pantalla": "ajustes-3",
+      "problema": "Solo se define que la regla nueva propuesta pasa por el inbox. No hay forma de editar, pausar o borrar reglas, ni se dice si una regla escrita por el usuario también pasa por el inbox.",
+      "propuesta": "El usuario crea, edita, pausa y borra directo (cuenta como aprobado) con deshacer; borrar deja la regla en un historial. Solo las de la skill pasan por el inbox.",
+      "prioridad": "media",
+      "fuente": "\"toda regla nueva pasa por el inbox como un punto más\""
+    },
+    {
+      "id": "H-ajustes-8",
+      "pantalla": "ajustes-4",
+      "problema": "La guía 'se actualiza sola' mientras todo lo demás pide aprobación. 'Discutir' y 'pedir resumen' necesitan chat, pero la página no habla con Claude en el momento.",
+      "propuesta": "Cada cambio de guía queda como 'aplicado, revisable' con revertir de un toque. 'Discutir' abre un punto en el inbox o copia un mensaje listo para pegar en claude.ai; el resumen llega en la siguiente vuelta.",
+      "prioridad": "media",
+      "fuente": "\"Se actualiza sola, con un registro visible\"; \"puede pedir un resumen, discutirlo o revertir\""
+    },
+    {
+      "id": "H-ajustes-9",
+      "pantalla": "ajustes-8",
+      "problema": "Si la versión nueva pide un permiso y el usuario lo niega, no se dice si la versión queda activa a medias o se queda en la anterior.",
+      "propuesta": "Activar la versión sin la función nueva, marcar esa función como 'apagada por permiso' en Ajustes y ofrecer activarla después.",
+      "prioridad": "media",
+      "fuente": "\"pide y prueba ese permiso antes de activarse\""
+    },
+    {
+      "id": "H-ajustes-10",
+      "pantalla": "ajustes-5",
+      "problema": "El panel no tiene estado de primera semana con pocos datos, no dice qué es estimado y no propone nada si la revisión semanal está apagada (que es lo de por defecto).",
+      "propuesta": "Estado 'pocos datos aún', etiqueta 'estimado' en el consumo de Cowork y claude.ai, y sugerencias en el propio panel (p. ej. bajar frecuencia) cuando las métricas empeoran.",
+      "prioridad": "media",
+      "fuente": "\"En la revisión semanal, si está activa, propone ajustes\""
+    },
+    {
+      "id": "H-ajustes-11",
+      "pantalla": "ajustes-2",
+      "problema": "Cambiar el idioma no dice qué pasa con lo ya escrito (MoCs, tarjetas, guía) ni con usuarios que escriben en ES y EN según el destinatario.",
+      "propuesta": "Separar idioma de la página e idioma de escritura (por persona o proyecto); lo ya escrito no se traduce, y la guía de estilo guarda secciones por idioma.",
+      "prioridad": "baja",
+      "fuente": "\"responde en el idioma de cada usuario\""
+    },
+    {
+      "id": "H-ajustes-12",
+      "pantalla": "ajustes-12",
+      "problema": "En el celular solo se definen aprobar, corregir y delegar. No se dice qué ajustes se pueden cambiar ahí; pausar por vacaciones desde el teléfono es el caso más probable.",
+      "propuesta": "Ajustes cortos en el celular: vacaciones, pausas y avisos editables; el resto solo lectura con enlace a 'abrir en computadora'.",
+      "prioridad": "baja",
+      "fuente": "\"en el teléfono aprobar, corregir y delegar\""
+    }
+  ]
+}

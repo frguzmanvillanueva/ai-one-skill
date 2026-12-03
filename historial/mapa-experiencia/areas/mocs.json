@@ -1,0 +1,310 @@
+{
+  "area": "MoCs, personas y espejos",
+  "pantallas": [
+    {
+      "id": "mocs-1",
+      "nombre": "Áreas y proyectos",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Áreas con sus proyectos, estatus, siguiente paso, banderas (estancado, propuesto, foco) y arriba el foco de la semana: hasta 3 proyectos y 1 área.",
+      "opciones": [
+        {"accion": "Abrir un MoC", "lleva_a": "mocs-3"},
+        {"accion": "Marcar o quitar foco", "lleva_a": "mocs-1"},
+        {"accion": "Crear proyecto o área", "lleva_a": "mocs-2"},
+        {"accion": "Ver lo sin asignar", "lleva_a": "mocs-6"},
+        {"accion": "Ver personas", "lleva_a": "mocs-7"},
+        {"accion": "Filtrar por estatus o área", "lleva_a": "mocs-1"},
+        {"accion": "Abrir revisión semanal", "lleva_a": "mocs-10"},
+        {"accion": "Ver copia en Git/Obsidian", "lleva_a": "mocs-11"},
+        {"accion": "Volver al inbox", "lleva_a": "inbox"}
+      ],
+      "estados": ["vacío (antes de la entrevista)", "cargando", "foco lleno (3+1)", "MoC propuesto sin aprobar", "estancado", "sin Git", "error de lectura del artefacto"]
+    },
+    {
+      "id": "mocs-2",
+      "nombre": "Crear o reorganizar MoC",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Formulario corto: tipo (área o proyecto), nombre, área padre, objetivo o estándar, fecha límite y estatus; en uno existente, acciones de renombrar, mover, pausar, cerrar y archivar.",
+      "opciones": [
+        {"accion": "Guardar", "lleva_a": "mocs-3"},
+        {"accion": "Renombrar", "lleva_a": "mocs-2"},
+        {"accion": "Mover a otra área", "lleva_a": "mocs-2"},
+        {"accion": "Pausar", "lleva_a": "mocs-3"},
+        {"accion": "Cerrar (terminado)", "lleva_a": "mocs-3"},
+        {"accion": "Archivar en Git", "lleva_a": "mocs-1"},
+        {"accion": "Cancelar", "lleva_a": "mocs-1"}
+      ],
+      "estados": ["nombre duplicado", "área sin elegir", "proyecto con pendientes abiertos al cerrar", "espejo activo al cerrar o archivar", "sin Git al archivar", "error al guardar"]
+    },
+    {
+      "id": "mocs-3",
+      "nombre": "Detalle de MoC",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Encabezado (estatus, siguiente paso, fecha límite, siguiente hito, foco, última actualización), resumen, en tu cancha / en cancha de otros (esperando a X desde hace N días), hitos, decisiones con fecha, fuente y extracto, personas, fuentes e ideas con estado.",
+      "opciones": [
+        {"accion": "Editar a mano", "lleva_a": "mocs-4"},
+        {"accion": "Recordar a la otra persona", "lleva_a": "cola-salida"},
+        {"accion": "Ver borrador de recordatorio", "lleva_a": "cola-salida"},
+        {"accion": "Delegar a Claude", "lleva_a": "delegar"},
+        {"accion": "Abrir origen de una decisión", "lleva_a": "inbox"},
+        {"accion": "Abrir mensaje original", "lleva_a": "fuente externa"},
+        {"accion": "Cambiar estado de idea", "lleva_a": "mocs-3"},
+        {"accion": "Abrir ficha de persona", "lleva_a": "mocs-7"},
+        {"accion": "Ver historial y deshacer", "lleva_a": "mocs-5"},
+        {"accion": "Configurar espejo", "lleva_a": "mocs-8"},
+        {"accion": "Renombrar, mover, pausar o cerrar", "lleva_a": "mocs-2"},
+        {"accion": "Aceptar propuesta de estancado", "lleva_a": "inbox"},
+        {"accion": "Volver a áreas y proyectos", "lleva_a": "mocs-1"}
+      ],
+      "estados": ["recién creado (secciones vacías)", "estancado con motivo y propuesta", "en pausa", "terminado", "propuesto sin aprobar", "decisión archivada (enlace a Git)", "fuente borrada (queda extracto)", "esperando permiso", "espejo desactualizado"]
+    },
+    {
+      "id": "mocs-4",
+      "nombre": "Editar a mano",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Campos del MoC editables en el lugar; aviso de que lo que edite el usuario gana sobre la skill.",
+      "opciones": [
+        {"accion": "Guardar cambios", "lleva_a": "mocs-3"},
+        {"accion": "Agregar pendiente, hito o idea", "lleva_a": "mocs-4"},
+        {"accion": "Pasar pendiente a otra cancha", "lleva_a": "mocs-4"},
+        {"accion": "Descartar cambios", "lleva_a": "mocs-3"},
+        {"accion": "Ver propuesta en conflicto", "lleva_a": "inbox"}
+      ],
+      "estados": ["guardando", "la skill escribió mientras editabas", "punto pendiente queda en conflicto", "error al guardar", "celular (pantalla angosta)"]
+    },
+    {
+      "id": "mocs-5",
+      "nombre": "Historial y deshacer",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Cambios aplicados al MoC con fecha, tarjeta y punto de origen; cada uno con botón deshacer si aún es deshacible.",
+      "opciones": [
+        {"accion": "Deshacer un cambio", "lleva_a": "mocs-5"},
+        {"accion": "Ver qué arrastra (cascada)", "lleva_a": "mocs-5"},
+        {"accion": "Elegir qué deshacer de la cascada", "lleva_a": "mocs-5"},
+        {"accion": "Aprobar borrado de evento con invitados", "lleva_a": "cola-salida"},
+        {"accion": "Usar borrador de corrección", "lleva_a": "cola-salida"},
+        {"accion": "Elegir si avisar al espejo", "lleva_a": "mocs-8"},
+        {"accion": "Abrir tarjeta de origen", "lleva_a": "inbox"},
+        {"accion": "Volver al MoC", "lleva_a": "mocs-3"}
+      ],
+      "estados": ["vacío", "cambios encima (aviso)", "ya enviado (no deshacible)", "archivado en Git (restauración manual)", "deshaciendo fuera (pendiente siguiente vuelta)", "revertido", "error al deshacer fuera"]
+    },
+    {
+      "id": "mocs-6",
+      "nombre": "Lo sin asignar",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Lista de cosas que no encajaron en ningún MoC, con su fuente y una sugerencia de destino.",
+      "opciones": [
+        {"accion": "Mover a un MoC", "lleva_a": "mocs-3"},
+        {"accion": "Crear proyecto y mover aquí", "lleva_a": "mocs-2"},
+        {"accion": "Descartar", "lleva_a": "mocs-6"},
+        {"accion": "Abrir fuente", "lleva_a": "fuente externa"},
+        {"accion": "Volver", "lleva_a": "mocs-1"}
+      ],
+      "estados": ["vacío", "muchos acumulados", "error al mover"]
+    },
+    {
+      "id": "mocs-7",
+      "nombre": "Fichas de personas",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Lista de personas; cada ficha con nombre, identificadores (teléfonos, correos, Slack), MoCs donde aparece y lo que espera de ella.",
+      "opciones": [
+        {"accion": "Abrir ficha", "lleva_a": "mocs-7"},
+        {"accion": "Editar nombre o identificadores", "lleva_a": "mocs-7"},
+        {"accion": "Revisar propuesta de unir", "lleva_a": "inbox"},
+        {"accion": "Ir a un MoC", "lleva_a": "mocs-3"},
+        {"accion": "Excluir a esta persona", "lleva_a": "ajustes"},
+        {"accion": "Volver", "lleva_a": "mocs-1"}
+      ],
+      "estados": ["vacío", "posible duplicado", "persona excluida", "error al guardar"]
+    },
+    {
+      "id": "mocs-8",
+      "nombre": "Configurar espejo",
+      "quien": "dueño",
+      "entorno": "claude.ai",
+      "que_ve": "Por proyecto: secciones a compartir, con quién, si se actualiza solo y vista previa de lo que verá el lector (solo estatus aprobado).",
+      "opciones": [
+        {"accion": "Elegir secciones", "lleva_a": "mocs-8"},
+        {"accion": "Elegir con quién", "lleva_a": "mocs-8"},
+        {"accion": "Activar actualizar solo", "lleva_a": "mocs-8"},
+        {"accion": "Ver vista previa", "lleva_a": "mocs-9"},
+        {"accion": "Aprobar primera publicación", "lleva_a": "mocs-8"},
+        {"accion": "Aprobar sección nueva", "lleva_a": "mocs-8"},
+        {"accion": "Copiar enlace para compartir", "lleva_a": "mocs-8"},
+        {"accion": "Dejar de compartir", "lleva_a": "mocs-3"},
+        {"accion": "Cancelar", "lleva_a": "mocs-3"}
+      ],
+      "estados": ["sin espejo", "publicado privado (falta compartir a mano)", "compartido", "pendiente de aprobación", "desactualizado", "error al publicar", "sin permiso de escritura"]
+    },
+    {
+      "id": "mocs-9",
+      "nombre": "Espejo de estatus",
+      "quien": "lector-espejo",
+      "entorno": "claude.ai",
+      "que_ve": "Página de solo lectura con estatus, siguiente paso, hitos y avances aprobados del proyecto, y fecha de última actualización.",
+      "opciones": [
+        {"accion": "Leer estatus e hitos", "lleva_a": "mocs-9"},
+        {"accion": "Pedir un cambio por su canal", "lleva_a": "inbox"},
+        {"accion": "Volver a cargar", "lleva_a": "mocs-9"}
+      ],
+      "estados": ["sin acceso", "desactualizado", "proyecto pausado o cerrado", "dejó de compartirse", "celular"]
+    },
+    {
+      "id": "mocs-10",
+      "nombre": "Revisión semanal",
+      "quien": "dueño",
+      "entorno": "todos",
+      "que_ve": "Vista de 15 min: lo sin asignar, estancados, lo que espera a otros, lo logrado y elección del foco; abajo, diario privado y borrador de reporte externo.",
+      "opciones": [
+        {"accion": "Acomodar lo sin asignar", "lleva_a": "mocs-6"},
+        {"accion": "Decidir sobre un estancado", "lleva_a": "mocs-3"},
+        {"accion": "Recordar a quien debe algo", "lleva_a": "cola-salida"},
+        {"accion": "Elegir foco de la semana", "lleva_a": "mocs-1"},
+        {"accion": "Editar diario privado", "lleva_a": "mocs-10"},
+        {"accion": "Aprobar reporte externo", "lleva_a": "cola-salida"},
+        {"accion": "Decidir reglas que ordenan solas", "lleva_a": "inbox"},
+        {"accion": "Ver ¿está sirviendo?", "lleva_a": "ajustes"},
+        {"accion": "Dejar para después", "lleva_a": "mocs-1"},
+        {"accion": "Apagar revisión semanal", "lleva_a": "ajustes"}
+      ],
+      "estados": ["apagada (por defecto)", "primera revisión", "nada pendiente", "a medias", "sin calendario", "sin reporte configurado"]
+    },
+    {
+      "id": "mocs-11",
+      "nombre": "Copia y sincronización",
+      "quien": "dueño",
+      "entorno": "claude-code",
+      "que_ve": "Estado de la copia Markdown/Obsidian en Git, adjuntos (dónde viven, tamaño) y calendario y gestor de tareas espejados, con última sincronización.",
+      "opciones": [
+        {"accion": "Abrir carpeta como vault", "lleva_a": "fuente externa"},
+        {"accion": "Ver adjunto o su enlace", "lleva_a": "fuente externa"},
+        {"accion": "Cambiar dónde van los adjuntos", "lleva_a": "ajustes"},
+        {"accion": "Ver tareas espejadas", "lleva_a": "mocs-3"},
+        {"accion": "Configurar respaldo", "lleva_a": "ajustes"},
+        {"accion": "Revisar permiso caído", "lleva_a": "permisos"},
+        {"accion": "Volver", "lleva_a": "mocs-1"}
+      ],
+      "estados": ["sin Git (aviso único)", "usuario no técnico (respaldo descargable)", "sincronizando", "adjunto >100 MB", "repo cerca de 1 GB", "repo público (advertencia)", "tarea completada leída de vuelta", "error de Git"]
+    }
+  ],
+  "flujos": [
+    {"nombre": "Ver y elegir foco de la semana", "pasos": ["mocs-1", "mocs-3", "mocs-1"]},
+    {"nombre": "Crear proyecto desde lo sin asignar", "pasos": ["mocs-1", "mocs-6", "mocs-2", "mocs-3"]},
+    {"nombre": "Cerrar o pausar un proyecto", "pasos": ["mocs-3", "mocs-2", "mocs-3"]},
+    {"nombre": "Atender un estancado", "pasos": ["mocs-1", "mocs-3", "inbox", "mocs-3"]},
+    {"nombre": "Recordar a quien debe algo", "pasos": ["mocs-3", "cola-salida", "mocs-3"]},
+    {"nombre": "Rastrear una decisión a su origen", "pasos": ["mocs-3", "inbox", "fuente externa"]},
+    {"nombre": "Editar a mano y gana el usuario", "pasos": ["mocs-3", "mocs-4", "mocs-3"]},
+    {"nombre": "Deshacer un cambio con cascada", "pasos": ["mocs-3", "mocs-5", "cola-salida", "mocs-3"]},
+    {"nombre": "Unir dos fichas de personas", "pasos": ["mocs-7", "inbox", "mocs-7"]},
+    {"nombre": "Compartir espejo por primera vez", "pasos": ["mocs-3", "mocs-8", "mocs-9", "mocs-8"]},
+    {"nombre": "Lector pide un cambio", "pasos": ["mocs-9", "inbox", "mocs-3", "mocs-9"]},
+    {"nombre": "Dejar de compartir", "pasos": ["mocs-3", "mocs-8", "mocs-3"]},
+    {"nombre": "Revisión semanal", "pasos": ["mocs-10", "mocs-6", "mocs-3", "mocs-1", "mocs-10", "cola-salida"]}
+  ],
+  "huecos": [
+    {
+      "id": "H-mocs-1",
+      "pantalla": "mocs-8",
+      "problema": "Las fuentes dicen que el usuario elige con quién compartir y que la skill pide aprobación, pero la skill no puede cambiar quién ve un artefacto: lo publica privado y compartir es a mano. No hay paso que guíe ese compartir ni que confirme que se hizo.",
+      "propuesta": "Tras aprobar, mostrar 'Publicado, aún privado' con el enlace y 3 pasos para compartirlo; el usuario marca 'Ya lo compartí con X' y el estado pasa a compartido.",
+      "prioridad": "alta",
+      "fuente": "propuesta: \"compartirlos lo hace el usuario a mano\""
+    },
+    {
+      "id": "H-mocs-2",
+      "pantalla": "mocs-8",
+      "problema": "No existe 'dejar de compartir': qué pasa con el enlace ya dado, si se borra el espejo o se congela, ni qué ve el lector después. Tampoco qué pasa con el espejo al pausar, cerrar o archivar el proyecto.",
+      "propuesta": "Botón 'Dejar de compartir' con dos opciones: congelar con aviso 'ya no se actualiza' o borrar (con confirmación); al cerrar un proyecto, preguntar qué hacer con su espejo.",
+      "prioridad": "alta",
+      "fuente": "no aparece en ninguna"
+    },
+    {
+      "id": "H-mocs-3",
+      "pantalla": "mocs-2",
+      "problema": "Los MoCs solo nacen de la entrevista o de propuestas aprobadas; no hay forma descrita de crear, renombrar, mover, cerrar o archivar un MoC a mano. Renombrar rompe wikilinks de la copia Obsidian y enlaces de espejos.",
+      "propuesta": "Pantalla de MoC con esas acciones como edición directa (el usuario gana); al renombrar, la skill actualiza wikilinks en la siguiente vuelta y lo registra en el historial.",
+      "prioridad": "alta",
+      "fuente": "pizarra: \"Arma hipótesis; crea proyectos, áreas y MoCs aprobados\""
+    },
+    {
+      "id": "H-mocs-4",
+      "pantalla": "mocs-9",
+      "problema": "El lector 'pide cambios por sus canales normales', pero el espejo no le dice a quién ni cómo escribir. Si no tiene cuenta o acceso, ve un error sin explicación.",
+      "propuesta": "Pie fijo en el espejo: 'Para pedir un cambio, escribe a <dueño> por <canal>' con botón de correo o WhatsApp; texto claro de 'actualizado hace…'.",
+      "prioridad": "alta",
+      "fuente": "prompt: \"Los demás piden cambios por sus canales normales\""
+    },
+    {
+      "id": "H-mocs-5",
+      "pantalla": "mocs-4",
+      "problema": "Si el usuario edita un MoC mientras hay un punto aprobado pendiente sobre ese campo, el punto queda en 'conflicto', pero el MoC no lo muestra; el usuario no se entera de que su aprobación no se aplicó.",
+      "propuesta": "Al guardar, avisar 'Esto deja 1 propuesta en conflicto' con enlace; la skill la re-propone con reemplazaA y lo marca en el detalle del MoC.",
+      "prioridad": "media",
+      "fuente": "propuesta: \"conflicto (final; se re-propone con reemplazaA)\""
+    },
+    {
+      "id": "H-mocs-6",
+      "pantalla": "mocs-1",
+      "problema": "El foco es 'hasta 3 proyectos más 1 área', pero no se dice qué pasa al intentar el cuarto, quién lo elige fuera de la revisión semanal (apagada por defecto) ni si caduca cada semana.",
+      "propuesta": "Al marcar el cuarto, pedir cuál sale; sin revisión semanal, preguntar el foco el lunes en el inbox y conservar el anterior si no responde.",
+      "prioridad": "media",
+      "fuente": "prompt: \"foco de la semana (hasta 3 proyectos más 1 área)\""
+    },
+    {
+      "id": "H-mocs-7",
+      "pantalla": "mocs-6",
+      "problema": "Lo sin asignar se acomoda 'desde el inbox o en la revisión semanal', y esta viene apagada: sin ella, lo sin asignar crece sin aviso ni tope.",
+      "propuesta": "Contador visible en áreas y proyectos y aviso en el inbox cuando pasa de 10 o tiene más de 7 días.",
+      "prioridad": "media",
+      "fuente": "pizarra: \"queda sin asignar hasta que lo acomodes desde el inbox o en la revisión semanal\""
+    },
+    {
+      "id": "H-mocs-8",
+      "pantalla": "mocs-7",
+      "problema": "Unir fichas solo se propone en el inbox; no hay cómo pedir una unión manual, separar dos fichas mal unidas ni deshacer la unión.",
+      "propuesta": "En la ficha: 'Es la misma que…' (genera propuesta) y 'Separar' en el historial de la ficha, usando el deshacer estándar.",
+      "prioridad": "media",
+      "fuente": "prompt: \"propone unir fichas en el inbox, nunca lo hace sola\""
+    },
+    {
+      "id": "H-mocs-9",
+      "pantalla": "mocs-11",
+      "problema": "Las tareas se espejan al gestor y se lee de vuelta lo completado, pero no se dice qué pasa si el usuario edita o borra la tarea en el gestor, o si el gestor se desconecta a medias.",
+      "propuesta": "Leer también ediciones y borrados como propuestas al inbox; si el gestor falla, la tarea queda en el artefacto marcada 'sin espejar' y se reintenta.",
+      "prioridad": "media",
+      "fuente": "prompt: \"las tareas se espejan ahí y se lee de vuelta lo completado\""
+    },
+    {
+      "id": "H-mocs-10",
+      "pantalla": "mocs-3",
+      "problema": "El estándar de un área se mide 'por una fuente o marcado a mano', pero no hay lugar en el detalle para ver el estándar, marcarlo cumplido ni configurar su fuente.",
+      "propuesta": "Bloque 'Estándar' en el encabezado de áreas: meta, cómo se mide, último valor y botón 'Marcar cumplido'.",
+      "prioridad": "baja",
+      "fuente": "prompt: \"estándar a mantener (medido por una fuente o marcado a mano)\""
+    },
+    {
+      "id": "H-mocs-11",
+      "pantalla": "mocs-10",
+      "problema": "Si la revisión semanal queda a medias o el evento se salta, no se dice si se guarda el avance, si el diario se crea igual ni si el reporte externo se envía tarde.",
+      "propuesta": "Guardar avance por bloque; si se salta, ofrecerla en el inbox hasta el siguiente lunes y no generar reporte sin aprobación.",
+      "prioridad": "baja",
+      "fuente": "no aparece en ninguna"
+    },
+    {
+      "id": "H-mocs-12",
+      "pantalla": "mocs-3",
+      "problema": "El detalle de MoC tiene 9 secciones y está pensado para computadora; en celular no se dice qué se ve primero ni cómo se llega a 'en cancha de otros' o al recordatorio.",
+      "propuesta": "En celular: encabezado y las dos canchas primero; el resto en secciones plegadas con contador.",
+      "prioridad": "baja",
+      "fuente": "prompt: \"debe funcionar bien en celular para aprobar, corregir y delegar\""
+    }
+  ]
+}
